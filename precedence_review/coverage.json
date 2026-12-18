@@ -1,0 +1,38 @@
+{
+  "by_index": {
+    "DataCite": {
+      "requests": 22,
+      "returned": 2270
+    },
+    "Zenodo": {
+      "requests": 9,
+      "returned": 64
+    },
+    "Crossref": {
+      "requests": 6,
+      "returned": 285
+    },
+    "OpenAlex": {
+      "requests": 7,
+      "returned": 134
+    },
+    "MathOverflow": {
+      "requests": 5,
+      "returned": 2
+    },
+    "arXiv": {
+      "requests": 7,
+      "returned": 216
+    },
+    "OpenReview": {
+      "requests": 1,
+      "returned": 3
+    }
+  },
+  "n_queries": 57,
+  "n_hits_with_overlap": 2974,
+  "n_links_after_casefold": 2449,
+  "n_deposits": 23,
+  "n_with_matched_files": 21,
+  "n_files_checked": 22
+}

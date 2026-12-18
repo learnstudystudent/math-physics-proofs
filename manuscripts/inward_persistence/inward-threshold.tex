@@ -1,0 +1,852 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{1C3043}
+\definecolor{sea}{HTML}{006962}
+\definecolor{mid}{HTML}{42596E}
+\definecolor{purple}{HTML}{684698}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{mid}\sffamily \runningtitle}
+\fancyhead[R]{\footnotesize\color{sea}\sffamily ANONYMOUS MANUSCRIPT}
+\fancyfoot[L]{\footnotesize\color{mid}\sffamily Public research draft \enspace $\cdot$ \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{mid}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus .6pt minus .6pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{8pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 1pt minus 2pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\headtitle}[3]{%
+ \noindent{\sffamily\small\bfseries\color{sea}#1}\par
+ \vspace{4pt}\noindent{\raggedright\color{ink}\bfseries \fontsize{21}{23}\selectfont #2\par}
+ \vspace{5pt}\noindent{\small\itshape Anonymous}\par\vspace{10pt}
+ \noindent\textbf{\color{sea}Abstract.}\enspace #3\par\vspace{3pt}}
+
+\newcommand{\runningtitle}{Thresholds for inward truncations of rising-binomial squares}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Zed}{\mathcal Z}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wt}{\widetilde p}
+\newcommand{\src}{https://github.com/raqeraw1215/shifted-binomial-squares-lean/blob/b284eb41d03142cb77ed56135af13fd32318df48}
+\hypersetup{pdftitle={Sharp thresholds, persistence and fluctuations for inward truncations of rising-binomial squares},pdfauthor={Anonymous}}
+\begin{document}
+\headtitle{COMBINATORICS \enspace / \enspace COEFFICIENT INEQUALITIES}
+{Sharp thresholds, persistence and\\fluctuations for inward truncations\\of rising-binomial squares}
+{For every positive inward shift $c$, we prove that coefficientwise log-convexity holds on a nonempty terminal interval of rows. Its first row $T(c)$ lies among at most two consecutive integers specified by an explicit quadratic. The leading coefficient $A=29.323669394478\ldots$ is transcendental and equals the supremum of $T(c)/c^2$. At most two individual coefficients decide the ambiguous row. The last failing row has one or two negative coefficients, adjacent in the latter case. We determine the limiting law of the centered threshold and the density $0.1679444728\ldots$ of shifts with two negative coefficients. The proof combines a discrete convolution expansion, exact polynomial certificates and equidistribution. The asymptotic results also admit a proof independent of the large finite checks.}
+\noindent{\small\textbf{Keywords.} Coefficientwise log-convexity, binomial sums, truncation, lattice corrections, equidistribution.}
+
+\section{Main results}
+
+For integers $c,b\ge1$ put $n=b+c$ and
+\begin{equation}\label{eq:def}
+ F_{n,b}(q)=\sum_{i=0}^b\binom{n+i}{i}^{\!2}q^i,\quad
+ C_d(n,c)=[q^d]\left(F_{n-1,b-1}F_{n+1,b+1}-F_{n,b}^2\right).
+\end{equation}
+The shift $c$ stays fixed as the row number $b$ varies. A row \emph{passes} if all the $C_d$ are nonnegative. Write $T(c)$ for the least positive integer from which every row passes. A priori this definition leaves room for isolated earlier successes. We call $r=2b-d$ the deficit. A statement about strict positivity will always be restricted to $1\le d\le2b$.
+
+The diagonal in Sun's polynomial problem \cite[Conjecture 1.1(i)]{sun} has $c=0$. The \href{https://doi.org/10.5281/zenodo.24438493}{known diagonal results} include squares and cubes, with counterexamples for higher powers. An outward shift is studied in \cite{base}. In their public research supplement \cite{orig} the authors investigate inward shifts. They prove $T(c)\le128c^2$ for all $c$ and $T(c)>29c^2$ for $c\ge150$. They also show why checking a block of fixed length at each end cannot suffice. The last section asks for the sharp asymptotic constant and for persistence once a row passes. These are our starting questions. The results below concern $c>0$ and the exponent two only.
+
+\begin{theorem}[Persistence and two candidates]\label{thm:cut}
+For each $c\ge1$, a row passes if and only if $b\ge T(c)$. Every row $b>T(c)$ is strictly positive in the indicated range of degrees. With $Y(c)=Ac^2+Bc$, the constants defined in Section~\ref{sec:profile} satisfy
+\begin{equation}\label{eq:bracket}
+ \boxed{\quad\fl{Y(c)-9/8}+1\ \le T(c)\le\ \cl{Y(c)-3/10}.\quad}
+\end{equation}
+In particular,
+\[
+ \begin{aligned}
+ \sup_{c\ge1}\frac{T(c)}{c^2}
+    &=\lim_{c\to\infty}\frac{T(c)}{c^2}
+    = A=29.32366939447802213\ldots,\\
+ \lim_{c\to\infty}\frac{T(c)-Ac^2}{c}
+    &= B=-4.42934974615489347\ldots .
+ \end{aligned}
+\]
+The supremum is not attained, and $A$ is transcendental.
+\end{theorem}
+
+The two real boundaries in \eqref{eq:bracket} differ by $33/40<1$. Thus there is at most one undecided integer row. The strict positivity assertion allows a zero coefficient at the first passing row. We do not assume or conclude that equality is impossible there.
+
+\begin{theorem}[Two coefficients]\label{thm:algorithm}
+For $c\ge12$ let $y_0\le Y(c)\le y_1$ with $y_1-y_0<1/100$. Replace $Y(c)$ in the lower and upper bounds of \eqref{eq:bracket} by $y_0$ and $y_1$, respectively. If the two resulting candidates differ, they are consecutive. At the smaller candidate $b$, all coefficients with $1\le d\le 2b$ are positive except possibly those with
+\begin{equation}\label{eq:two}
+ \left|r-(2s_*\sqrt n-2.34)\right|<3/4,\qquad d=2b-r,
+\end{equation}
+where $s_*=1.222043654669725\ldots$ is defined in Section~\ref{sec:profile}. Thus at most two tests at the smaller candidate determine $T(c)$. For every $c\ge1$, the last failing row $T(c)-1$ has either one negative coefficient or two adjacent negative coefficients.
+\end{theorem}
+
+The correction to the quadratic has two sources. We must choose an integer deficit and also an integer row. Both effects survive in the limit. Write $d_{\ZZ}(x)=\dist(x,\ZZ)$.
+
+\begin{theorem}[Fluctuations]\label{thm:law}
+For the constants in Section~\ref{sec:lattice}, with $v_2>1$, there are numbers $\xi_c=O(c^{-1})$ such that
+\begin{equation}\label{eq:fluct}
+ T(c)=\cl{Y(c)+v-v_2d_{\ZZ}(\rho c+\eta)^2+\xi_c}.
+\end{equation}
+As $c$ ranges over the positive integers, the limiting distribution of $T(c)-Y(c)$ is the law of
+\[
+ U+v-v_2V^2,\quad
+ U\sim\operatorname{Unif}[0,1],\qquad V\sim\operatorname{Unif}[-1/2,1/2]
+\]
+with $U,V$ independent. In particular the lower and upper limits are respectively
+\[
+ v-v_2/4=-1.0936976072169\ldots,\qquad v+1=0.6505960150237\ldots .
+\]
+The natural density of shifts for which the last failing row has two negative coefficients is
+\begin{equation}\label{eq:freq}
+ \frac1{2v_2}=0.1679444728058878\ldots .
+\end{equation}
+All distribution and density assertions remain valid along each infinite arithmetic progression of positive shifts.
+\end{theorem}
+
+\paragraph{Organization and evidence.}
+Sections~\ref{sec:sum}--\ref{sec:profile} derive the underlying asymptotic mechanism. Sections~\ref{sec:cert}--\ref{sec:sharpproof} give a computer-assisted proof uniform in every positive shift. The only large computations needed there are exact polynomial expansions, rational inequalities, and a finite check through $n=4096$. Sections~\ref{sec:lattice} and \ref{sec:distribution} derive the lattice correction and limiting law. In particular, the proof of the limiting law uses the Siegel--Shidlovskii theorem in a two-dimensional differential system. The tables are reproducible from the accompanying source. All terminating decimals in inequalities are rationals.
+
+\section{A tail bound from the symmetric convolution}\label{sec:sum}
+
+We give the reduction for completeness. The center summation and the quartic lower bound follow the approach of \cite{base,orig}. Write $i+j=d$, $X=n+i$, $Y_0=n+j$, $\Delta=i-j$, $S_0=n^4(n+1)^2$, and put
+\begin{align*}
+ W_{ij}&=\binom{n-1+i}{i}^2\binom{n-1+j}{j}^2,\\
+ U_{ij}&=n^2[X^2(X+1)^2+Y_0^2(Y_0+1)^2]-2(n+1)^2 X^2Y_0^2,\\
+ V_{ij}&=X^2j^2(\Delta+1)-i^2Y_0^2(\Delta-1).
+\end{align*}
+On a common symmetric range for the two products in \eqref{eq:def}, exchange $i,j$ and average. After multiplication by $2S_0$ the resulting difference is $\sum W_{ij}U_{ij}$. The relation $W_{ij}X^2j^2=W_{i+1,j-1}(i+1)^2(n+j-1)^2$ makes the sum of $W_{ij}V_{ij}$ telescope.
+
+If $1\le d<b$, both ranges are $0\le i\le d$ and the latter sum vanishes. With $L=2nd+d+4n^2+4n$, expansion gives
+\begin{align*}
+ 4(dU_{ij}+LV_{ij})={}&2n(d+2n)((n-d)(d+2n)+2n-d)\Delta^2\\
+ &+2n(2dn+d+4n^2+5n+1)\Delta^4 .
+\end{align*}
+This is nonnegative and strictly positive at $i=0$. Hence $C_d>0$. The coefficients at $d=0$ and $d>2b$ vanish.
+
+Now take $b\le d\le2b$, $a=b-r$, $h=d/2$ and $z=i-h$. The common range $a\le i\le b$ gives $\sum W_{ij}V_{ij}=2W_{ab}(r+1)a^2(n+b)^2$. The outer product drops $(b,a)$ and, when $a>0$, adds $(a-1,b+1)$. Set
+\[
+ \begin{aligned}
+ D_0&=(n+a-1)(b+1),& I_0&=a(n+b)(n+b+1)(n+b+2),\\
+ O_0&=D_0(n+a)(n+a+1),& K_0&=a(b+1)(a+b+3n+1)-n^3+n.
+ \end{aligned}
+\]
+Cancelling factorials gives the correction $2W_{ab}n^2(I_0^2-O_0^2)/D_0^2$ to the symmetric expression for $2S_0C_d$. The formula includes $a=0$ since $I_0=0$ in that case. Also $I_0-O_0=(r+1)K_0$. Write
+\begin{align*}
+ f(z)&=hU_{ij}+2(n+1)(n+h)V_{ij}=A_4z^4+B_4z^2+C_4,\\
+ A_4&=2(8hn^2+8hn+h+8n^3+10n^2+2n),\\
+ B_4&=-2(8h^3n+2h^3+10h^2n^2+4h^2n-hn^2-2n^4-2n^3),\\
+ C_4&=2h^3(h+n)^2,\\
+ N_0&=2hn^2K_0(I_0+O_0)-4(n+1)(n+h)a^2(n+b)^2D_0^2 .
+\end{align*}
+We obtain
+\begin{equation}\label{eq:quartic}
+ 2h S_0 C_d=\sum_{i=a}^b W_{ij} f(i-h)+W_{ab}(r+1)N_0/D_0^2.
+\end{equation}
+
+Here $f>0$. For $h\le n/3$ substitute $n/3$ for $h$ in the positive terms inside the parentheses of $B_4$ to get $B_4>0$. For $n/3\le h\le n$ use
+\begin{align*}
+ 4A_4 C_4-B_4^2 &=4n^2(2n^2+2n-2h^2+h)\mathcal J,\\
+ \mathcal J&=16h^4+32h^3n+10h^2n^2+4h^3+(4h^2-n^2)(2n^2+2n+h).
+\end{align*}
+The derivative of $\mathcal J$ in $h$ is positive in this interval, since the negative term $-n^2$ is dominated by $36hn^2$. $\mathcal J(n/3)$ equals $n^3(112n-93)/81>0$.
+The weights are at least $W_{ab}$ by the preceding recurrence and
+$j(n+i)-(i+1)(n+j-1)=(n-1)(j-i-1)$. Averaging $z^2$ and $z^4$ on the grid in \eqref{eq:quartic} now gives the implication
+\begin{equation}\label{eq:tail}
+ \begin{aligned}
+ M_4&=A_4\,\frac{r(r+2)(3r^2+6r-4)}{240}+B_4\,\frac{r(r+2)}{12}+C_4,\\
+ P_7&=240(D_0^2 M_4+N_0)>0\quad\Longrightarrow\quad C_d>0 .
+ \end{aligned}
+\end{equation}
+After substituting $a=b-r$, $P_7$ has degree at most seven in $r$.
+
+One last elementary test will be useful. Write $u=n+b=2n-c$. Comparing the positive square roots of the two products at degree $2b$ shows that $C_{2b}$ has the sign of
+\[
+ 2\big(nb(u+1)(u+2)-u(u-1)(n+1)(b+1)\big)
+ =u(u+2)-(2u+1)c^2 .
+\]
+If $c^2\ge n$, then $c\ge2$. Replacing $c^2$ by $n$ gives an upper bound increasing on $n\le u\le2n-2$, with endpoint value $-n$. All such rows fail.
+
+\section{The critical scale and its continuous profile}\label{sec:profile}
+
+For $0\le r\le b$ use
+\[
+ \begin{gathered}
+ e=n^{-1/2},\quad w=ce,\quad s=re/2,\quad m=s+w,\\
+ y=ke-s,\quad i=b-k,\quad j=b-r+k,\quad 0\le k\le r.
+ \end{gathered}
+\]
+Let $B_i=\binom{n+i}{i}$. In the outer convolution align the indices as $i-1,j+1$, interpreting a term with $i=0$ as zero. Before squaring, the ratios to $B_i,B_j$ are
+\[
+ \frac{ni}{(n+i)(n+i-1)},\qquad
+ \frac{(n+j+1)(n+j+2)}{(n+1)(j+1)} .
+\]
+These equal $L(m+y)$ and $R(m-y)$, where
+\[
+ L(x)=\frac{1-ex}{(2-ex)(2-ex-e^2)},\qquad
+ R(x)=\frac{(2-ex+e^2)(2-ex+2e^2)}{(1+e^2)(1-ex+e^2)} .
+\]
+Averaging the summands at $k$ and $r-k$ now gives
+\begin{align}
+ G&=e^{-4}\left(\frac{L(m+y)^2R(m-y)^2+L(m-y)^2R(m+y)^2}2-1\right),\nonumber\\
+ V(y)&=\frac{B_i^2 B_j^2}{B_a^2 B_b^2},\qquad
+ Z(n,c,r)=\frac{n^2 C_{2b-r}}{(r+1)B_a^2 B_b^2}
+       =\frac1{r+1}\sum_{k=0}^{r} V(y)G . \label{eq:Z}
+\end{align}
+In particular $Z$ has the sign of the tested coefficient. Put
+$\ell(x)=\log((1-ex)/(1-ex/2))$. A single step of the weight ratio gives
+\begin{equation}\label{eq:diff}
+ V(-s)=1,\qquad \log V(y+e)-\log V(y)
+          =2\big(\ell(m+y)-\ell(m-y-e)\big).
+\end{equation}
+For fixed $c,r$ this recurrence and the last mean in \eqref{eq:Z} extend $Z$ smoothly to real $n$ in the ranges used below. In particular for $n\ge4096$, $0\le s\le2$, $0\le w\le1$ one has $|e(m\pm y)|\le5/64$, so the logarithms and denominators cause no ambiguity. The increments reverse sign about the midpoint, so $V(y)=V(-y)$ there too.
+
+\subsection{Expansion near the minimum}
+Here and below the overbar means the integral average on $[-s,s]$. Put $B_0'=s^2-y^2$, $E_y=\exp(B_0')$ and
+\begin{align*}
+ g_0&=1-m^2+(2m^2-1)y^2,\\
+ g_1&=m\left(1-\tfrac32m^2+(6m^2-\tfrac{13}2)y^2+2y^4\right),\\
+ g_2&=\tfrac14(-7m^4+9m^2-2)+\tfrac14(46m^4-78m^2+11)y^2\\
+    &\hspace{18mm}+(10m^2-\tfrac{11}4)y^4+\tfrac12y^6,\\
+ L_1&=\tfrac32m(s^2-y^2),\qquad
+ L_2=\tfrac14(7m^2-3)(s^2-y^2)+\tfrac7{24}(s^4-y^4).
+\end{align*}
+Uniformly on compact ranges of $s,w\ge0$, expansion after clearing denominators gives $G=g_0+e g_1+e^2 g_2+O(e^3)$. The forward difference of $B_0'+e L_1+e^2 L_2$ agrees with \eqref{eq:diff} through order three in $e$ and its value at $-s$ is zero. At most $2s/e$ steps give $\log V=B_0'+e L_1+e^2 L_2+O(e^3)$. Define
+\[
+ \phi_0=E_y g_0,\quad \phi_1=E_y(g_1+L_1g_0),\quad
+ \phi_2=E_y\left(g_2+L_1g_1+(L_2+L_1^2/2)g_0\right).
+\]
+For even smooth functions with uniformly bounded first four derivatives the trapezoid formula with endpoint correction gives
+\[
+ e\sum_{k=0}^r\phi(ke-s)=
+ \int_{-s}^s\phi(y)\,\dd y+e\phi(s)+\frac{e^2}6\phi'(s)+O(e^4).
+\]
+Indeed the ordinary trapezoidal error on one cell is $e^2/12$ times the difference of the two endpoint derivatives up to $O(e^5)$, by Taylor's theorem. Add the two missing half endpoints. Dividing by $2s+e$, for $s$ in a compact subset of $(0,\infty)$ we obtain
+\begin{align}
+ Z&=F(s,w)+eP(s,w)+e^2Q(s,w)+O(e^3),\label{eq:asym}\\
+ F&=\av{\phi_0},\qquad
+ P=\av{\phi_1}+\frac{\phi_0(s)-F}{2s},\qquad
+ Q=\av{\phi_2}+\frac{\phi_1(s)-P}{2s}+\frac{\partial_y\phi_0(s)}{12s}.\nonumber
+\end{align}
+At $s=0$ or in a compact interval including zero the first-order bound $Z=F+O(e)$ suffices. This follows from the uniform Lipschitz bound by comparing equally weighted grid points with the integral, or evaluating directly for $r=0$.
+
+Define
+\[
+ H(s)=\int_0^1 \exp(s^2(1-u^2))\,\dd u,\qquad h(s)=\sqrt{\frac{1+H(s)}2}.
+\]
+Integration by parts gives $M_0=H(s)$ and $M_{2j}=((2j-1)M_{2j-2}-s^{2j-2})/2$, where $M_k=\av{E_y y^k}$. Consequently
+\begin{align}
+ F(s,w)&=h(s)^2-(s+w)^2,\label{eq:F}\\
+ P(s,w)&=H(s)\left(\frac{3ms^2}4-\frac{3m}8-\frac1{4s}\right)
+ -\frac32m^3+m^2s-ms^2+\frac{11m}8-\frac s2+\frac1{4s} .\label{eq:P}
+\end{align}
+Let $U_0$ be zero with probability $1/2$ and have the law of $1-u^2$ for uniform $u$ on $[0,1]$ with the other half of the probability. Then $h^2=\E\exp(s^2U_0)$. Under exponential tilting by this factor,
+$(\log h)''=\E_s U_0+2s^2\Var_s U_0>0$.
+Thus $h-s$ is strictly convex with derivative $-1$ at zero and tends to infinity. Moreover $h^2-s^2\ge1-2s^2/3+2s^4/15>0$ by the first three terms of the series. Define
+\begin{equation}\label{eq:const}
+ \begin{gathered}
+ s_*=\operatorname*{arg\,min}_{s\ge0}(h(s)-s),\qquad
+ \alpha=h(s_*)-s_*>0,\quad m_*=s_*+\alpha,\quad
+ \beta=\frac{P(s_*,\alpha)}{2m_*},\\
+ A=\alpha^{-2},\qquad B=-1-2A\beta .
+ \end{gathered}
+\end{equation}
+We have $F^*=F_s^*=0$, $F_w^*=-2m_*$ and $F_{ss}^*>0$, with stars denoting evaluation at $(s_*,\alpha)$. The proof uses the following rational enclosures.
+\begin{align*}
+ s_0&=1.22204365466972547529629662,&0<s_*-s_0&<10^{-26},\\
+ a_0&=0.18466765858215685055879090,&|\alpha-a_0|&<10^{-24},\\
+ b_0&=0.05847408965128829903621951,&|\beta-b_0|&<10^{-20}.
+\end{align*}
+Indeed integration gives $H=\sum_{j\ge0} u_j$, $u_0=1$, $u_j/u_{j-1}=2s^2/(2j+1)$ and $H'=(2s-1/s)H+1/s$. Bound the tail after $j=51$ by $u_{51}t/(1-t)$ with $t=2s^2/105$. At $s_0$ and $s_0+10^{-26}$, the sign of $H'^2-8(1+H)$ is respectively negative and positive. This is the sign of $h'-1$ there. Monotonicity of $H$, squared bounds for $h$, and termwise interval bounds in \eqref{eq:P} give the stated enclosures. All comparisons are carried out in \texttt{sharp.py}. The resulting bounds for $A$ and $B$ have width $10^{-17}$ with the truncated values in Theorem~\ref{thm:cut} as the lower and upper endpoints, respectively.
+
+\subsection{Why the scale is quadratic}\label{sec:scale}
+
+We include a short route to the localization needed for the asymptotic theorem, independent of the exhaustive range checks. Consider $w\le1$. If $n\to\infty$ and $r/\sqrt n\to\infty$, \eqref{eq:tail} gives positivity. In detail, $D_0$ is bounded below by a positive multiple of $n^2$. In the two terms subtracted in $N_0$, after $a=n-c-r$, $b=n-c$, the $n^{10}$ coefficients are both $128$. The $n^9$ coefficients are $-832c-416r+352$ and $-832c-416r+256$. Total degree is at most ten. Hence $N_0/D_0^2=O(n^5+n^4(c+r)^2)$ while $M_4\ge k n^3r^4-O(n^4r^2)$ for $r\ge1$ with some $k>0$. This proves the claim.
+
+On bounded $s$ the leading term has the sign of $h(s)-s-w$. For $w\le\alpha-\eps$ every row therefore passes for large $n$, by compactness and the preceding tail bound. For $\alpha+\eps\le w\le1$ take $r$ nearest to $2s_*/e$ to get a negative coefficient. Recall that $w\ge1$ forces failure by the top coefficient. Near $w=\alpha$, possible nonpositive coefficients localize to any fixed small neighborhood of $s_*$ after shrinking the allowed range of $w$. These statements follow by contradiction on convergent subsequences, with the noncompact part excluded by the tail bound.
+
+Put $\Delta=w-\alpha$, $z=s-s_*$. In a small fixed neighborhood, Taylor expansion in \eqref{eq:asym} bounds $Z$ from below by
+\[
+ -2m_*\Delta+eP^*+kz^2-O((|\Delta|+e)|z|+\Delta^2+e^2)
+\]
+for some $k>0$. Completing the square and testing a grid point within $e/4$ of $s_*$ bounds the local minimum by
+$-2m_*(\Delta-\beta e)+O((|\Delta|+e)^2)$ from both sides.
+If $|\Delta|\ge2(1+|\beta|)e$, the linear term decides the sign for a sufficiently small neighborhood. Otherwise the error is $O(e^2)$ and
+\[
+ \Delta-\beta e=\frac{\alpha(n_0-n)}{\sqrt n(\sqrt{n_0}+\sqrt n)},
+ \qquad n_0=A(c-\beta)^2 .
+\]
+Here $c$ is large so $c-\beta>0$. Thus all rows below $Y(c)-C$ fail and all above $Y(c)+C$ pass for some constant $C$ and large $c$. In particular $T(c)=Y(c)+O(1)$. For bounded $b-Y(c)$ the lower bound just proved forces $z=O(e)$ for every nonpositive coefficient with $1\le d\le2b$. This also supplies the localization in Section~\ref{sec:lattice}.
+
+\section{Uniform sign certificates}\label{sec:cert}
+
+The rest of the finite-parameter proof uses integer and rational calculations. We describe all the domains, formulas for generating the polynomials, truncations, and error bounds. This makes the signs independently checkable without treating a fit or a floating-point evaluation as a bound.
+
+\begin{lemma}\label{lem:regions}
+Suppose $n\ge4096$. Write $E=1/64$, $W_0=0.1858$. In the first five rows of Table~\ref{tab:box}, use $0<e\le E$ and $0\le r\le n-c$ integral. The derivatives follow the real extension \eqref{eq:diff} with $c,r,k$ fixed, so $\D=n\,\dd/\dd n$ acts on a homogeneous polynomial of degree $j$ in $e,m,y,s,w$ by multiplication by $-j/2$. The last row is needed only for integer $n$. Every sign in the table is strict.
+\end{lemma}
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+Test & $w$ & $s$ & Positive quantity & Error & Lower bound\\
+\midrule
+Witness &$[W_0,1]$&$[1.202,1.210]$&$-Z$&1472&4691255\\
+Derivative &$[0,W_0]$&$[0,1.256]$&$(1+\D)Z$&30&327903461\\
+Small shift &$[0,0.184]$&$[0,1.255]$&$Z$&29&3245597\\
+Middle I &$[0,W_0]$&$[1.255,1.4]$&$Z$&490&2661593\\
+Middle II &$[0,W_0]$&$[1.4,2]$&$Z$&676403400&1250280568\\
+Tail &$[0,W_0]$&$[2,\infty)$&$P_7$&\multicolumn{2}{c}{see \eqref{eq:rescaled}}\\
+\bottomrule
+\end{tabular}
+\caption{First five rows in units of $10^{-10}$. The error is rounded up, the certified polynomial lower bound down. Subtraction gives a strictly positive margin.}\label{tab:box}
+\end{table}
+
+\paragraph{Bernstein tests and the tail.}
+For a polynomial $p$ of degree at most $j$, the coefficient of $x^i$ in
+$(1+x)^j p((l+h x)/(1+x))$, divided by $\binom ji$, is its $i$th Bernstein coefficient on $[l,h]$. Their minimum is a lower bound by the weighted average formula, with the right endpoint by continuity. In several variables apply this rule in each variable, using the degree in that variable. All denominators are cleared before the comparison.
+
+For $s\ge2$ use $t=\sqrt n/r$, $x=r/n$. Substituting $b=n-c$ in $P_7$, a monomial $n^ir^jc^k$ becomes $t^{22-2i-2j-k}x^{18-2i-j-k}w^k$ after multiplying by $t^{22}x^{18}$. All exponents are nonnegative and the computed minimum Bernstein coefficient is
+\begin{equation}\label{eq:rescaled}
+ t^{22}x^{18}P_7\ge\frac{6670877}{625000}
+ \quad\text{on }[0,1/4]\times[0,1]\times[0,W_0].
+\end{equation}
+This proves the last row of Table~\ref{tab:box}.
+
+\subsection{Uniform approximation for the five bounded boxes}\label{sec:approx}
+Let $S,W$ denote upper endpoints for $s,w$ in a box. Use $M=S+W$ and $a_*=E(M+S)<1$. Write $|f|_* =|f|+|\D f|$. This pointwise seminorm is submultiplicative, and for a polynomial $p=\sum a_{ijkl}e^im^jy^ks^l$ it is bounded by
+\begin{equation}\label{eq:norm}
+ \|p\|=\sum |a_{ijkl}|(1+(i+j+k+l)/2) E^i M^j S^{k+l}.
+\end{equation}
+Use the same convention when $y$ is absent. In this section let $K=10$, $J_0=27$ and denote truncation to degree at most $K$ in $e$ by square brackets with subscript $K$.
+
+\paragraph{Rational kernel.}
+For $x=m+y$, $z=m-y$ define
+\begin{align*}
+ A_0(x)&=(1-ex/2)(1-ex/2-e^2/2),\qquad B_1(x)=1-ex+e^2,\\
+ X_0(x,z)&=(1-ex)(1-ez/2+e^2/2)(1-ez/2+e^2)A_0(z)B_1(x),\\
+ Q_0&=[A_0(x)A_0(z)B_1(x)B_1(z)(1+e^2)]^2,\\
+ P_0&=\big((X_0(x,z)^2+X_0(z,x)^2)/2-Q_0\big)/e^4 .
+\end{align*}
+Then $G=P_0/Q_0$. Polynomial expansion checks divisibility by $e^4$, evenness in $y$, and $Q_0(0,m,y)=1$. Take $g=[P_0/Q_0]_K$ by formal division, setting $R_g=P_0-Q_0g$. All powers of $e$ in $R_g$ have degree at least $K+1$. On the box
+\[
+ Q_0\ge q_*=(1-a_*/2)^4(1-a_*/2-E^2/2)^4(1-a_*)^4>0.
+\]
+The quotient rule gives
+\begin{equation}\label{eq:eg}
+ |G-g|_*\le E_g=\|R_g\|(q_*^{-1}+\|Q_0\|q_*^{-2}).
+\end{equation}
+
+\paragraph{Logarithmic weights.}
+It suffices by symmetry to use $k\le r/2$. Expanding \eqref{eq:diff} gives
+\begin{equation}\label{eq:logseries}
+ \log V=2\sum_{j\ge1}\frac{1-2^{-j}}j e^j
+ \sum_{\nu=0}^{k-1}\big[(m+s-(\nu+1)e)^j-(m-s+\nu e)^j\big].
+\end{equation}
+Both bases are nonnegative and at most $M+S$, the first at least the second. The $j=1$ term equals $B_0'=s^2-y^2$. Bounding a difference of powers by $j(M+S)^{j-1}$ times the linear difference shows that the $j$th term is at most $2S^2a_*^{j-1}$. It is homogeneous of degree $2j$ on the fixed grid path, so the derivative adds a factor $-j$. Both series converge uniformly. If $U$ is the sum for $2\le j\le K+1$, then
+\begin{equation}\label{eq:el}
+ |\log V-B_0'-U|_*\le E_L
+ =2S^2 a_*^{K+1}\left(\frac{K+3}{1-a_*}+\frac{a_*}{(1-a_*)^2}\right).
+\end{equation}
+
+For reproducibility, let $\mathcal B_a$ be Bernoulli numbers with $\mathcal B_1=-1/2$. With $\mathcal B_j(x)$ the corresponding polynomials,
+$\mathcal B_j(x+1)-\mathcal B_j(x)=j x^{j-1}$. Summing the two grids in \eqref{eq:logseries} by this difference shows that the $j$th term equals
+\begin{equation}\label{eq:logpol}
+ \frac{4(1-2^{-j})}{j(j+1)}
+ \sum_{a=0}^{j-1}\ \sum_{\substack{2\le t\le j+1-a\\t\ {\rm even}}}
+ \binom{j+1}a\mathcal B_a\binom{j+1-a}t
+ e^{j-1+a}m^{j+1-a-t}(s^t-y^t).
+\end{equation}
+Indeed the four evaluations use arguments $(m\pm s)/e$ and $(m\pm y)/e$, with opposite signs for the two pairs. This also verifies evenness in $y$.
+
+\paragraph{Exponential and truncation errors.}
+For $0\le z<L+2$ use the rational bounds
+\[
+ R_L(z)=\frac{z^{L+1}}{(L+1)!}\frac1{1-z/(L+2)},\qquad
+ U_{20}(z)=\sum_{j=0}^{20}\frac{z^j}{j!}+R_{20}(z).
+\]
+The first bounds the exponential tail by the ratio of successive terms, and the second bounds the exponential itself. The program checks the domain of each call. Put $v_0=1$ and
+\[
+ v_j=[v_{j-1}U]_K/j,\quad D_j=v_{j-1}U-jv_j,\quad
+ v^{\circ}=\sum_{j=0}^K v_j .
+\]
+By induction $|U^j/j!-v_j|_*\le d_j$ where $d_0=0$ and $d_j=(\|U\|d_{j-1}+\|D_j\|)/j$. The integral formula for the difference of two exponentials and submultiplicativity yield
+\[
+ |\exp(\log V-B_0')-v^{\circ}|_*
+ \le E_v=U_{20}(\|U\|+E_L)E_L+R_K(\|U\|)+\sum_{j=1}^K d_j .
+\]
+Set $A_*=[gv^{\circ}]_K$, $D_{\rm cut}=gv^{\circ}-A_*$. Since $|\exp B_0'|_*\le(1+S^2)U_{20}(S^2)$,
+\begin{align}
+ |VG-E_y A_*|_* &\le R_{\rm core},\nonumber\\
+ R_{\rm core}&=(1+S^2)U_{20}(S^2)
+  \big(\|g\|E_v+E_g(\|v^{\circ}\|+E_v)+\|D_{\rm cut}\|\big).\label{eq:core}
+\end{align}
+Replacing $E_y$ by $\sum_{t=0}^{J_0}(B_0')^t/t!$ costs at most
+$R_{\rm base}=R_{J_0}(2S^2)\|g\|\|v^{\circ}\|$, since $|B_0'|_*\le2S^2$.
+
+\subsection{Averaging without an unbounded sum}
+For even $a$, the grid mean $Y_a$ of $y^a$ is a homogeneous polynomial in $e,s$. Indeed
+\begin{align*}
+ (2s+e)Y_a
+ &=\frac{e^{a+1}}{a+1}\left(\mathcal B_{a+1}(s/e+1)-\mathcal B_{a+1}(-s/e)\right)\\
+ &=\frac2{a+1}\sum_{i=0}^{a+1}\binom{a+1}i(-1)^i\mathcal B_i s^{a+1-i} e^i .
+\end{align*}
+The numerator vanishes at $s=-e/2$ and is divisible by $2s+e$. The identity includes $r=0$. Thus a term $y^a(B_0')^t/t!$ has mean
+$\sum_{j=0}^t(-1)^j\binom tj s^{2(t-j)}Y_{a+2j}/t!$.
+Average the product $A_*\sum_{t=0}^{J_0}(B_0')^t/t!$ using these moments. Split into powers at most $K$ and above $K$ in $e$, writing the latter as $p_{\rm hi}$. In the first part substitute $m=s+w$ to obtain $p(e,w,s)$. There are 2679 nonzero monomials of coordinate degrees $(10,12,88)$. Differentiation at fixed deficit commutes with the finite average. We have shown
+\begin{equation}\label{eq:approx}
+ |Z-p|+|\D(Z-p)|\le R_{\rm core}+R_{\rm base}+\|p_{\rm hi}\|.
+\end{equation}
+For the derivative row of Table~\ref{tab:box}, multiply the coefficient of $e^iw^js^k$ by $1-(i+j+k)/2$. For the witness row negate $p$. For the other rows use $p$ directly. Bernstein conversion on the indicated boxes yields the last column and \eqref{eq:approx} gives the preceding one. The procedure is implemented in \texttt{infinite.py}. This proves Lemma~\ref{lem:regions}. \hfill$\square$
+
+\subsection{A direct persistence argument}\label{sec:persist}
+
+Suppose a row with $n\ge4096$ passes. We have $w<1$ from the top coefficient. If $w\ge W_0$, take the nearest integer to $2(1.206)/e$ as $r$. Then $|s-1.206|\le e/4\le1/256<0.004$, and $r\le 2.42\sqrt n\le b$. The witness row in Table~\ref{tab:box} gives a contradiction. Thus passing requires $w<W_0$.
+
+At $n+1$ the value of $w$ is smaller. If any coefficient in the strict range is nonpositive, the tail and middle tests force $s(n+1)<1.255$. Along $x\in[n,n+1]$ at fixed $c,r$ we have $s(x)\le1.255\sqrt{4097/4096}<1.256$, $w(x)<W_0$, and $r<2.512\sqrt n\le b$. The same deficit is legal at both ends. By the derivative test, $\dd(xZ(x,c,r))/\dd x=(1+\D)Z>0$. The old row has $Z\ge0$, forcing $Z>0$ at the next row. This contradiction proves persistence with strictness. We compared coefficients whose degrees differ by two. The small-shift test proves eventual positivity as soon as $n\ge4096$ and $n\ge(125c/23)^2$.
+
+\subsection{The remaining finite rows}\label{sec:finite}
+It remains to cover $n\le4096$ and $c^2<n$. For $t=-1,0,1$ set $a_{t,0}=1$ and
+\[
+ a_{t,j+1}=a_{t,j}\frac{4(b+t-j)^2}{(n+b+2t-j)^2}
+ \quad(0\le j<b+t),
+\]
+putting later terms zero. These are the coefficients in reverse order divided by their leading term, scaled by $4^j$. With $u=n+b$,
+\begin{equation}\label{eq:finite}
+ \frac{4^r C_{2b-r}}{\binom{n+b}{b}^4}
+ =\left(\frac{nb(u+1)(u+2)}{(n+1)(b+1)u(u-1)}\right)^2
+ (a_{-1}*a_1)_r-(a_0*a_0)_r ,
+\end{equation}
+where $*$ denotes ordinary convolution. The multipliers in the recurrence lie in $[0,1]$. Use integer endpoints in units of $2^{-P}$, rounding out at each step. Nonnegativity permits convolution at the corresponding endpoints. Each conclusion requires a strictly signed bound.
+
+First test the highest term, then try one deficit close to $2.4\sqrt n$ at $P=64$ as a negative witness. If still undecided, put $k=\min(b+1,5(\lfloor\sqrt n\rfloor+1))$. When $k\le b$, interpolate $P_7$ at $0,\ldots,7$ and test positivity of all coefficients of $7!(1+x)^7 P_7((k+bx)/(1+x))$. A successful test certifies the tail $k\le r\le b$ by \eqref{eq:tail}. On failure use $k=b+1$. For $0\le r<k$ use $P=84$. Pack the integer sequences as digits of a power of $256$ strictly larger than $k2^{2P}$. Every convolution digit is smaller than that base, so ordinary integer multiplication gives all desired coefficients without carry. If strict positivity of every lower bound fails, a strict negative upper bound is required. Otherwise the verifier reports an error.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Highest term negative&930&All required terms positive&30,457\\
+Trial witness negative&141,226&Other negative term&91\\
+\midrule
+Total&172,704&&\\
+\bottomrule
+\end{tabular}
+\caption{Integer checks in \texttt{finite.py} for $1\le c\le63$ and $c^2+1\le n\le4096$. Each row receives exactly one classification.}\label{tab:finite}
+\end{table}
+
+For each $c$, the verifier rejects any failure following a pass. The total is $\sum_{c=1}^{63}(4096-c^2)=172704$. For $c=1,\ldots,11$ the first passing row numbers are
+\begin{equation}\label{eq:small}
+ 25,\ 108,\ 250,\ 452,\ 711,\ 1029,\ 1405,\ 1841,\ 2336,\ 2888,\ 3499.
+\end{equation}
+For $12\le c\le63$ there is no passing row in this range. The finite check overlaps the continuous argument at $4096$, proving the persistence part of Theorem~\ref{thm:cut} for every shift.
+
+\section{A two-integer bracket for every shift}\label{sec:sharpproof}
+
+\subsection{An error that vanishes on the scale of one row}
+Moving a bounded number of rows near $Y(c)$ changes the normalized minimum by order $e^2$. A fixed small absolute error in \eqref{eq:approx} cannot decide such changes. On
+\begin{equation}\label{eq:box}
+ 1.16\le s\le1.255,\quad 0\le w\le0.1858,\quad 0\le e\le 1/64
+\end{equation}
+define for real or complex arguments near this box
+\begin{align}
+ R_*(y)&=A_*(e,s+w,y,s)\left(\exp(s^2-y^2)
+          -\sum_{j=0}^{27}\frac{(s^2-y^2)^j}{j!}\right),\nonumber\\
+ \wt(e,w,s)&=p(e,w,s)+\left(1-\frac e{2s}\right)\int_0^1R_*(su)\,\dd u .\label{eq:correct}
+\end{align}
+
+\begin{lemma}\label{lem:relative}
+At the genuine grid points in \eqref{eq:box} with $e>0$,
+\begin{equation}\label{eq:rel}
+ |Z-\wt|<0.000014 e^2.
+\end{equation}
+At $e=0$, $\wt(0,w,s)=F(s,w)$ and $\partial_e\wt(0,w,s)=P(s,w)$.
+Throughout the real box,
+\begin{equation}\label{eq:geom}
+ -3<\wt_w<-2,\qquad \wt_{ss}>4.66.
+\end{equation}
+Moreover $Z>0$ on the grids with the same $e,w$ and $0\le s\le1.16$.
+\end{lemma}
+
+\begin{proof}
+At $E=1/64$, $S=1.255$, $W=W_0$, the rational check in \texttt{sharp.py} gives
+$R_{\rm core}+\|p_{\rm hi}\|<13\cdot10^{-6}E^2$. Replacing $E$ in the bounds by any $e\le E$ reduces this estimate by at least a factor $(e/E)^{11}$. Indeed every discarded monomial in $R_g,D_j,D_{\rm cut},p_{\rm hi}$ has $e$-degree at least eleven, the log tail has $a_*^{11}$, and $R_{10}(\|U\|)$ has a factor $\|U\|^{11}$ with $U$ of $e$-order at least one. The other nonnegative upper bounds do not increase and the denominator lower bound does not decrease. We have not yet charged the fixed $R_{\rm base}$.
+
+On $|e|\le0.04, |m|\le1.65, |y|,|s|\le1.4$ the coefficient absolute sum bound gives $|A_*|<40$. If also $|s^2-y^2|\le1.4^2$, we obtain $|R_*(y)|<4\cdot10^{-19}$ since $R_{27}(1.4^2)<10^{-20}$. For each real $|y|\le s\le1.255$, the disc of radius $0.1$ in $y$ satisfies this latter restriction, by $1.255^2+2(1.255)(0.1)+0.01<1.4^2$. Thus $|R_*''|\le 2(4\cdot10^{-19})/0.1^2$ on the real interval. For an even function $\phi$ the grid mean obeys
+\[
+ \left|\langle\phi\rangle-\frac{2s\av\phi+e\phi(s)}{2s+e}\right|
+ \le\frac{e^2}{12}\sup|\phi''|
+\]
+by the trapezoid error with full endpoint weights. Apply this to $R_*$, using
+\[
+ R_*(s)=0,\qquad \left|\frac{2s}{2s+e}-1+\frac{e}{2s}\right|\le\frac{e^2}{4s^2}.
+\] The difference between the grid mean of $R_*$ and the correction in \eqref{eq:correct} is below $10^{-16}e^2$. This proves \eqref{eq:rel}.
+
+For fixed real $s,w$ take $e=2s/r$ through integers $r\to\infty$. The purely algebraic grid mean of $E_yA_*$ differs from $\wt$ by $O(e^2)$ as above, independently of integrality of $c$. The first two terms of $A_*$ are $g_0$ and $e(g_1+L_1g_0)$. Hence the constant and linear terms of $\wt$ are $F,P$ by the same endpoint rule as in \eqref{eq:asym}. Analyticity at zero makes this one sequence sufficient.
+
+The lower Bernstein bounds on this box, rounded down, are
+\[
+ -p_w\ge2.31999999,\qquad p_w\ge-2.93176586,\qquad p_{ss}\ge4.67876005.
+\] The correction has magnitude below $10^{-18}$ on complex discs of radius $0.05$ in either $s$ or $w$ about each real point, since $y=su$ and $|s^2-y^2|\le|s|^2$ there. Cauchy's inequalities give \eqref{eq:geom}. On replacing the $s$ range by $[0,1.16]$, the minimum Bernstein coefficient of $p$ exceeds $0.00535910$. Apply the error of the derivative box in Table~\ref{tab:box}, which controls the value as well.
+\end{proof}
+
+\subsection{Signs along the two boundaries}
+
+Write $w_k=\alpha+\beta e+k e^2$, $s_+=s_*-1.17e$, and $s_-=s_++3e^2/8$. The two paths of interest have $k_+=0.037$, $k_-=0.1131$. These labels refer to passing and failing, respectively. All evaluations in Table~\ref{tab:paths} lie inside \eqref{eq:box} for $0\le e\le1/64$.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Quantity & $k$ in $w_k$ & $s$ & Order $j$ & Lower bound $\times 10^8$\\
+\midrule
+$p$ &0.037 &$s_+$&2&452941\\
+$-p_s$&0.037&$s_+$&1&$-389207$\\
+$p_s$&0.037&$s_+$&1&$-3927893$\\
+$-p$&0.1131&$s_-+e/4$&2&432607\\
+$-p$&0.1131&$s_--e/4$&2&529827\\
+\midrule
+$-p$&0.073&$s_++0.16e$&2&874837\\
+$-p$&0.073&$s_+-0.16e$&2&680620\\
+$p$&0.166&$s_++0.34e$&2&872529\\
+$p$&0.166&$s_+-0.34e$&2&607868\\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds for the Taylor remainders $\R_j$ on the rational paths, rounded down. The last four tests are used for the separation result in Section~\ref{sec:exclusion}.}\label{tab:paths}
+\end{table}
+
+Here is the precise interpretation of the table. Replace $s_*,\alpha,\beta$ by $s_0,a_0,b_0$ given after \eqref{eq:const}. Substitution in the indicated quantity gives a rational polynomial $q(e)$. Apply the Bernstein test on $[0,1/64]$ to
+\[
+ \R_j q(e)=e^{-j}\left(q(e)-\sum_{i=0}^{j-1}q^{(i)}(0)e^i/i!\right).
+\]
+The resulting bounds are for the polynomial after canceling those terms. The rational paths have no exact stationarity property. The next argument is essential to put the low-order terms back correctly.
+
+Let $\widetilde q$ denote the corresponding function on the exact path with $\wt$ in place of $p$. On $|e|\le1/32$ the paths still admit an extra complex perturbation of radius $0.05$ in $s$ with $1<|s|\le1.4$, $|w|\le0.25$, $|m|\le1.65$. The full coefficient absolute sum bounds $|p_s|+|p_w|<100$ on $|e|\le0.04$, $|s|\le1.4$, $|w|\le0.25$. The exact and rational $s,w$ differ by less than $2\cdot10^{-20}$ each. Thus the difference for values is at most $100(2\cdot10^{-20})+10^{-18}$, the last term from \eqref{eq:correct}. For the derivative use Cauchy's inequality on the extra $0.05$ disc. In all cases $|\widetilde q-q|<10^{-14}$ on $|e|\le1/32$. Cauchy bounds on coefficients followed by a geometric sum give
+\begin{equation}\label{eq:pathres}
+ |\R_j(\widetilde q-q)|\le2\cdot32^j\cdot10^{-14}<10^{-9}
+ \quad (|e|\le1/64,\ j=1,2).
+\end{equation}
+By Lemma~\ref{lem:relative} the exact value paths have constant term $F^*=0$ and linear term $P^*+\beta F_w^*+s'(0)F_s^*=0$. The exact derivative path has constant term $F_s^*=0$. Thus $\R_j\widetilde q=\widetilde q/e^j$ for the exact paths when $e\ne0$. In particular, for $0<e\le1/64$,
+\begin{align}
+ \wt(e,w_{k_+},s_+)&>0.004e^2,\qquad
+ |\wt_s(e,w_{k_+},s_+)|<0.05e,\label{eq:path+}\\
+ \wt(e,w_{k_-},s_-\pm e/4)&<-0.004e^2 .\label{eq:path-}
+\end{align}
+
+\paragraph{From the curves to whole rows.}
+For $w\le w_{k_+}$, putting $x=s-s_+$, strong convexity and monotonicity in \eqref{eq:geom} imply
+\[
+ \wt(e,w,s)>0.004e^2-0.05e|x|+2x^2
+ \ge(0.004-0.05^2/8)e^2
+\]
+inside the box. Use \eqref{eq:rel}, the small-$s$ bound and the middle and tail tests to conclude strict passing. When $w_{k_-}\le w\le W_0$, convexity and \eqref{eq:path-} give the negative bound on the interval $s_-\pm e/4$ and throughout the segment between those endpoints. The nearest integer to $2s_-/e$ is a legal deficit and \eqref{eq:rel} gives a negative witness. Larger $w$ were excluded in Section~\ref{sec:persist}.
+
+For $\lambda>0$ the exact conversion is
+\begin{equation}\label{eq:change}
+ b\ge Y(c)-\lambda\quad\Longleftrightarrow\quad
+ w^2-2\beta ew\le\alpha^2(1+\lambda e^2).
+\end{equation}
+The left side of the second inequality is increasing in $w>\beta e$, as holds here. Our rational enclosures verify
+\[
+ 2\alpha k_+>\beta^2+\tfrac3{10}\alpha^2,\qquad
+ 2\alpha k_-+k_-^2/64^2<\beta^2+\tfrac98\alpha^2.
+\]
+Thus for $n\ge4096$ every $b\ge Y(c)-3/10$ passes strictly and every $b\le Y(c)-9/8$ fails. When $c\ge12$, $Y(c)+c-9/8>4096$ by evaluation at twelve and positivity of its derivative thereafter. Both integer boundary tests therefore apply. By persistence we obtain \eqref{eq:bracket}. For $1\le c\le11$, \eqref{eq:small} and the rational bounds verify \eqref{eq:bracket} directly. In fact the width of the undecided real interval is less than one, so these two boundary signs and the finite classification also give persistence without the derivative test. Finally $-9/8<T(c)-Y(c)<7/10$ and $Bc+7/10<0$. This proves the limits and supremum in Theorem~\ref{thm:cut}. Transcendence is proved in Section~\ref{sec:distribution}.
+
+\subsection{Locating individual coefficients}\label{sec:local}
+
+If $b$ is the lower candidate computed with $y_0$, then $b>Y(c)-1.135$. By \eqref{eq:change} and $2\alpha(0.1142)>\beta^2+1.135\alpha^2$, we have $w\le w_{0.1142}<W_0$. For $|x|=|s-s_+|\ge3e/8$ in \eqref{eq:box}, \eqref{eq:geom} and \eqref{eq:path+} give
+\[
+ \wt(e,w,s)>
+ \big(0.004-3(0.1142-0.037)\big)e^2-0.05e|x|+2x^2
+ \ge0.0349e^2 .
+\]
+The margin exceeds the error in \eqref{eq:rel}. The range outside this box is positive as before. This proves \eqref{eq:two}, since $2s_+/e=2s_*\sqrt n-2.34$. The enlarged bracket still has endpoints differing by at most one, since $33/40+1/100<1$.
+
+For $b=T(c)-1$ we only have $b>Y(c)-17/8$. If $c\ge12$, then $n\ge4096$ and $w\le w_{0.21}<W_0$ since $2\alpha(0.21)>\beta^2+(17/8)\alpha^2$. Use the stronger curvature $4.66$ in \eqref{eq:geom}. When $|x|\ge e/2$ the lower bound for $\wt/e^2$ is
+\[
+ 0.004-3(0.21-0.037)-0.025+4.66/8=0.0425 .
+\]
+Consequently every nonpositive coefficient in the strict range has $|r-2s_+/e|<1$. This admits at most two integers, necessarily adjacent. At least one is negative. For the eleven smaller shifts, the negative deficits in order are
+\[
+ \{10\},\{23\},\{36,37\},\{50\},\{63\},\{76\},\{89,90\},
+ \{103\},\{116\},\{129\},\{142,143\}.
+\]
+The same method as \eqref{eq:finite} with a tail check and $140$ bits verifies these lists in \texttt{last\_failure.py}. This proves Theorem~\ref{thm:algorithm}.
+
+\paragraph{Exact evaluation.}
+To implement the bracket, enclose $s_*$ by trisection with outward rounding of the positive series for $H$. If both trial signs are indeterminate, increase precision. At most one trial point can be an exact zero. The recurrence ratios for $H$ are eventually bounded by $1/2$ uniformly on $[6/5,5/4]$. Dyadic rounding of precision $p$ for at most $p$ terms, followed by a geometric tail bound, therefore converges. Integer square roots bound $h$, and interval operations give $A,B$. Refine until the interval for $Y$ has width less than $1/100$. Enclose $2s_*\sqrt n-2.34$ to the same accuracy before expanding by $3/4$ on each side, retaining at most two integers. This avoids deciding exact equality with an integer boundary.
+
+For each such deficit, a term $L_j=a_{-t,j}a_{t,r-j}$ in the convolution at $t=0,1$ has ratio
+\[
+ \frac{L_{j+1}}{L_j}=
+ \left(\frac{(b-t-j)(u+2t-r+j+1)}
+ {(u-2t-j)(b+t-r+j+1)}\right)^2,\qquad u=n+b .
+\]
+Start with $L_0=a_{t,r}$. Compute opposite rounded bounds for each convolution. If two precisions do not decide the sign, multiply all terms by the common denominator $\prod_{i=0}^{r-1}(u-2t-i)^2(u+2t-i)^2$ and compare exactly. Since $r<b$, all denominators are positive. Each coefficient uses $O(r)=O(c)$ arithmetic steps in the interval recurrence. This is not a bound in bit operations. The algorithm returns the larger candidate if and only if a tested coefficient is negative.
+
+\section{The lattice term}\label{sec:lattice}
+Write $b=Y(c)+u$ with $u$ bounded. Recall $m_*=s_*+\alpha$. With all derivatives in $s$ at fixed $w$, put
+\begin{equation}\label{eq:lattice-constants}
+\begin{gathered}
+ K_*=\tfrac12F_{ss}^*=\tfrac14 H''(s_*)-1,\quad
+ J_*=P_s^*-2\beta,\quad D_*=Q^*+\beta P_w^*-\beta^2,\quad
+ \lambda=\alpha m_*,\\
+ v=A\beta^2-\frac{D_*-J_*^2/(4K_*)}{\lambda},\qquad
+ v_2=\frac{K_*}{4\lambda},\qquad
+ \rho=\frac{2s_*}{\alpha},\qquad
+ \eta=-\frac{2s_*\beta}{\alpha}-\frac{J_*}{K_*}.
+\end{gathered}
+\end{equation}
+The constants have the following rational enclosures, verified using the moment recurrence after \eqref{eq:asym} and the positive series for $H$:
+\begin{equation}\label{eq:encl}
+\begin{aligned}
+13.23505874339171418732 &<\rho <13.23505874339171418733,\\
+-3.11516612675716855725 &<\eta <-3.11516612675716855724,\\
+-0.34940398497620948504 &<v <-0.34940398497620948503,\\
+ 2.97717448896282445524 &<v_2<2.97717448896282445525.
+\end{aligned}
+\end{equation}
+The independent script \texttt{lattice.py} uses directed integer arithmetic, $175$ bisections of $[1,3/2]$ and a geometric tail beyond the term of index $100$. Its polynomial checks include multiplication back by the denominators of $G$ through order six and the log-weight difference through order three.
+
+The expansion of $n=A(c-\beta)^2+u-A\beta^2$ gives
+\begin{align*}
+ w-\alpha&=\beta e-\tfrac{\alpha}2(u-A\beta^2)e^2+O(e^3),\\
+ t=\frac{s-s_*}{e}&=\frac{r-\rho c}{2}+\frac{s_*\beta}{\alpha}+O(e).
+\end{align*}
+For bounded $t$, substitute into \eqref{eq:asym} with $F_{sw}=F_{ww}=-2$. The order $e$ coefficient is $P^*-2m_*\beta=0$. Then
+\[
+ Z/e^2=K_* t^2+J_*t+D_*+\lambda(u-A\beta^2)+O(e).
+\]
+Completing the square gives, uniformly for bounded $u$ and $r-\rho c$,
+\begin{equation}\label{eq:lattice}
+ \frac{Z}{\lambda e^2}=b-Y(c)-v+v_2(r-\rho c-\eta)^2+O(c^{-1}).
+\end{equation}
+
+Let $X_c=Y(c)+v-v_2d_{\ZZ}(\rho c+\eta)^2$. For every negative coefficient in the last failing row, Section~\ref{sec:scale} gives $t=O(1)$, hence $r-\rho c=O(1)$ by the expansion of $t$ above. Thus \eqref{eq:lattice} applies. Taking one gives $T(c)-1<X_c+C/c$. In the first passing row take a nearest integer to $\rho c+\eta$. This is a legal deficit for large $c$ and yields $T(c)\ge X_c-C/c$. The closed interval $[X_c-C/c,X_c+C/c]$ therefore meets $(T(c)-1,T(c)]$. This proves \eqref{eq:fluct}, with a possibly larger constant for the remaining finite set. The perturbation is inside the ceiling. Removing it at every shift is not justified.
+
+\section{Transcendence, fluctuations and the last failures}\label{sec:distribution}
+
+\begin{lemma}\label{lem:trans}
+The constants $s_*,\alpha,A,\rho$ are transcendental. Moreover $A\notin\overline{\mathbb Q}(\rho)$ and $1,A,\rho$ are linearly independent over $\overline{\mathbb Q}$. Neither $v_2$ nor its reciprocal belongs to $\overline{\mathbb Q}(\rho)$.
+\end{lemma}
+\begin{proof}
+Consider the entire function
+\[
+ f(z)=\int_0^1\exp(z(1-u^2))\,\dd u
+     =\sum_{j\ge0}a_jz^j/j!,\qquad
+ a_j=\int_0^1(1-u^2)^j\,\dd u.
+\]
+Its rational coefficients in this convention lie in $(0,1]$ and those with $j\le n$ have common denominator dividing $\operatorname{lcm}(1,\ldots,2n+1)$, by binomial expansion. This grows at most exponentially. Indeed $L(2k)$ divides $L(k)\binom{2k}k$ for $L(k)=\operatorname{lcm}(1,\ldots,k)$, as follows from the factorial valuation formula. For each prime $p$ there is at most one $p^a$ in $(k,2k]$. At that power the valuation of the binomial coefficient gains one, supplying the extra factor $p$ in $L(2k)/L(k)$. Iterate at powers of two and use monotonicity. The equations
+\[
+ 2z f'=(2z-1)f+1,\qquad 2zf''+(3-2z)f'-2f=0
+\]
+show that $f$ is an $E$-function. It is nonpolynomial, hence transcendental over $\CC(z)$ since an entire algebraic function has polynomial growth by the root bound away from a large disc. The Siegel--Shidlovskii theorem \cite[Theorem 1.1]{beukers}, applied to the homogeneous first-order system for $(1,f)$ whose only finite pole is zero, implies $f(\zeta)$ is transcendental at every nonzero algebraic $\zeta$.
+
+Write $s=s_*$ and $m=m_*$ temporarily. Stationarity gives $H=2m^2-1$ and $H'=4m$. Substituting in $H'=(2s-1/s)H+1/s$ yields
+\begin{equation}\label{eq:station}
+ 2s^2m^2-(s+m)^2+1=0.
+\end{equation}
+If $s$ were algebraic, $m$ would be algebraic by this nonzero polynomial in $m$, so $f(s^2)=H(s)$ would be algebraic. Similarly, algebraicity of $\alpha$ or of $\rho$ would force algebraicity of $s$ by putting $m=s+\alpha$ or $m=(1+2/\rho)s$ in \eqref{eq:station}. This proves the first assertion including that for $A=\alpha^{-2}$.
+
+Substitute $s=\rho\alpha/2$, $m=(\rho+2)\alpha/2$ in \eqref{eq:station} to obtain
+\[
+ 8A^2-8(\rho+1)^2A+\rho^2(\rho+2)^2=0.
+\]
+The discriminant is $32((\rho+1)^4+2(\rho+1)^2-1)$. Since $\rho$ is transcendental and the quartic is square-free, it is not a square in $\overline{\mathbb Q}(\rho)$. This proves the assertion about $A$ and linear independence. Differentiating the identity for $H'$ and using \eqref{eq:station} gives
+\[
+ K_*=2(s+m)(m-1/s),\qquad
+ v_2=\frac{\rho+1}2\left(1-\frac{4A}{\rho(\rho+2)}\right).
+\]
+The remaining assertions follow immediately.
+\end{proof}
+
+\subsection{Proof of the distribution and frequency statements}
+
+Write $\{x\}=x-\lfloor x\rfloor$ and put
+\[
+ W_c=\{\rho c+\eta+1/2\}-1/2,\qquad
+ \theta_c=\{Y(c)+v-v_2W_c^2\}.
+\]
+Weyl's criterion and polynomial equidistribution \cite{weyl} give joint uniform distribution modulo one of $(Y(c)+v,\rho c+\eta)$. Indeed every nonzero integral projection has irrational quadratic coefficient if its first component is nonzero and irrational linear coefficient otherwise. The same argument works on replacing $c$ by $a+kc$ for any positive integer $k$. Translating the first coordinate conditionally on the second preserves uniform measure. Thus $(\theta_c,W_c)$ has limiting product measure on $[0,1)\times[-1/2,1/2)$.
+
+Away from arbitrarily small neighborhoods of $\theta_c=0,1$, \eqref{eq:fluct} gives
+\[
+ T(c)-Y(c)=v-v_2W_c^2+1-\theta_c
+\]
+for all sufficiently large $c$. The neighborhoods have arbitrarily small limiting frequency. This proves the law in Theorem~\ref{thm:law}, in the sense of convergence against bounded continuous functions. Its support is the full interval $[v-v_2/4,v+1]$. Every neighborhood of either endpoint has positive limiting frequency, and \eqref{eq:fluct} excludes more distant limit points. By boundedness the limiting mean and variance are
+\[
+ v+\frac12-\frac{v_2}{12}=-0.0975018590\ldots,\qquad
+ \frac1{12}+\frac{v_2^2}{180}.
+\]
+
+For the last failing row let $j$ be the displacement of a deficit from the nearest integer to $\rho c+\eta$, using the centered convention above. Away from the same boundary, for each fixed bounded range of $j$, \eqref{eq:lattice} gives the signed test value
+\begin{equation}\label{eq:rule}
+ -\theta_c+v_2\big((j-W_c)^2-W_c^2\big)+O(1/c).
+\end{equation}
+Only bounded $j$ can have nonpositive sign. The nearest grid point contributes one negative. The next nearest contributes another exactly on the side
+$\theta_c>v_2(1-2|W_c|)$, apart from points in arbitrarily small neighborhoods of the equality curve. Every further squared-distance difference is at least one. These assertions are uniform off fixed neighborhoods of the boundary curves and the half-integer tie. All such exceptional sets have limiting measure tending to zero. Thus the density of two negatives is
+\[
+ 2\int_0^{1/2} \max(0,1-v_2(1-2w))\,\dd w=\frac1{2v_2}.
+\]
+This proves Theorem~\ref{thm:law}. The same reasoning shows that the shifts with a zero coefficient in the strict range of either boundary row have density zero, by replacing $-\theta_c$ by $1-\theta_c$ for the passing row. This density statement does not decide whether such exact zeros ever occur.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{threshold-fluctuations.pdf}
+\caption{Left, the displacements $T(c)-Y(c)$ for $1\le c\le 2000$, binned and normalized to density, with the limiting density from Theorem~\ref{thm:law}. Right, centered phase and fractional part for the same shifts. The shaded triangles indicate where two negative coefficients are predicted outside a set of density zero. The sample labels come from the integer tests.}\label{fig:density}
+\end{figure}
+
+\section{Spacing between rows with two negatives}\label{sec:exclusion}
+
+Let $\mathcal B$ be the set of shifts whose last failing row has two negative coefficients. Write $\delta=1/v_2$, $d_h=d_{\ZZ}(h\rho)$ and $x_+=\max(x,0)$. The following refinement describes both conditional repetition and exact exclusions.
+
+\begin{theorem}\label{thm:lag}
+For every fixed integer $h\ge1$, the set of $c\ge1$ with $c,c+h\in\mathcal B$ has natural density
+\begin{equation}\label{eq:lag}
+ L_h=\frac{2v_2^2}{3}\left[(\delta-d_h)_+^3-4(\delta/2-d_h)_+^3\right].
+\end{equation}
+If $d_h>\delta$ there are only finitely many such pairs. If $d_h<\delta$ they occur with bounded gaps. Equality is impossible. For $d_h\ge0.395$ there are no such pairs at all. In particular two shifts differing by two or six cannot both belong to $\mathcal B$. Adjacent pairs have density $L_1=0.00605744156\ldots$.
+\end{theorem}
+
+\begin{proof}
+Consider the triple $(Y(c)+v,Y(c+h)+v,\rho c+\eta)$ modulo one. For an integer projection $(k_1,k_2,k_3)$, the quadratic coefficient is $(k_1+k_2)A$. If this vanishes, the linear coefficient is $2hk_2 A+k_3\rho$, irrational for a nonzero projection by Lemma~\ref{lem:trans}. Hence the triple is equidistributed. Conditional on the last coordinate, the two fractional parts in \eqref{eq:rule} are independent uniforms in the limiting measure. At phase $z$ on the unit circle the conditional probability is
+\[
+ g(z)=\big(1-2v_2 d_{\ZZ}(z-1/2)\big)_+.
+\]
+The joint density is $\int_0^1g(z)g(z+h\rho)\,\dd z$. To evaluate it put $a=\delta/2$ and center the tent at zero. The real tent equals $a^{-1}{\bf1}_{[-a/2,a/2]}*{\bf1}_{[-a/2,a/2]}$. For $0\le d\le2a$ reflect the fourfold convolution of the indicator at the origin and put $t=2a-d$. By inclusion--exclusion the volume in $[0,a]^4$ with coordinate sum at most $t$ is $(t^4-4(t-a)_+^4)/24$. Differentiation gives $\big((2a-d)_+^3-4(a-d)_+^3\big)/6$ at distance $d$, a formula valid also for $d>2a$ by support. Dividing by $a^2$ yields \eqref{eq:lag}. There is no wraparound contribution from another translate since $2a<1/2$.
+
+The inequality $d_h\ne\delta$ follows from Lemma~\ref{lem:trans}. For a pointwise exclusion when $d_h>\delta$, use \eqref{eq:lattice} at the passing row with the nearest integer to obtain $T(c)\ge X_c-O(1/c)$. At a last failure with two negatives at least one has distance at least $1-|W_c|$ from the center. Hence $v_2(1-2|W_c|)\le1+O(1/c)$, even near a ceiling discontinuity. Both phases would have to be within distance $\delta/2+O(1/c)$ of $1/2$, impossible for large $c$.
+
+For $d_h<\delta$ the strict double condition contains a nonempty open set in the triple torus, with closure away from all decision boundaries. To prove bounded gaps, use the state
+$(Y(c)+v,2Ac+B,\rho c+\eta)$ modulo one. Its step is the continuous map
+\[
+ (x,y,z)\longmapsto(x+y+A,\ y+2A,\ z+\rho).
+\]
+Every forward orbit is equidistributed by the same integer-projection argument. The map to the preceding triple is $(x,y,z)\mapsto(x,x+hy+Ah^2,z)$ and is onto. The inverse image of the chosen open set is therefore nonempty. Its inverse iterates cover the compact torus, and finitely many already cover it. This bounds the waiting time until a visit from every starting point. The strict inequalities guarantee genuine membership once $c$ is sufficiently large.
+
+It remains to exclude all exceptional pairs for $d_h\ge0.395$. We prove the stronger necessary phase restriction
+\begin{equation}\label{eq:phase}
+ c\in\mathcal B\quad\Longrightarrow\quad
+ \{\rho(c-\beta)-2.34\}\in(0.32,0.715).
+\end{equation}
+For $c\le11$ substitute $3,7,11$, the only members of $\mathcal B$ in that range. For $c\ge12$ distinguish two cases. Put $R=2s_*\sqrt n-2.34$ for the row presently considered.
+
+If $T(c)\le Y(c)-0.692$, use the passing row $b=T(c)$. Then $w\ge w_{0.073}$ by \eqref{eq:change} since $2\alpha(0.073)+0.073^2/64^2<\beta^2+0.692\alpha^2$. The sixth and seventh tests in Table~\ref{tab:paths} force $\wt<-0.006e^2$ at $s_+\pm0.16e$ on that path. By convexity and monotonicity the interval between them has the same bound at the given $w$, which is below $W_0$ since the row passed. Thus \eqref{eq:rel} forces $d_{\ZZ}(R)>0.32$.
+
+Otherwise use $b=T(c)-1>Y(c)-1.692$. Since $2\alpha(0.166)>\beta^2+1.692\alpha^2$ we have $w\le w_{0.166}$. On the latter path, $\wt>0.006e^2$ at $s_+\pm0.34e$ by the last two tests. It is negative at $s_+$, by the preceding two negative tests and monotonicity. Convexity forces the same positive lower bound beyond either endpoint in the box. Reducing $w$ preserves it. Therefore all negative deficits have $|r-R|<0.68$. For two such integers we again need $d_{\ZZ}(R)>0.32$.
+
+In both cases $-1.692<u=b-Y(c)<0$ and $n\ge4096$. Hence
+\[
+ 0<\rho(c-\beta)-2.34-R
+ =\frac{2s_*(A\beta^2-u)}{\sqrt n+(c-\beta)/\alpha}
+ <\frac{1.223(0.101+1.692)}{64}<0.035 .
+\]
+This proves \eqref{eq:phase}. The open interval there has width $0.395$, giving the asserted absolute exclusions. Use \eqref{eq:encl} for $h=2,6$. The extra rational checks for this proof are in \texttt{lag\_check.py}.
+\end{proof}
+
+\subsection{A sharp distinction at length six}
+
+The spacing calculation admits a finite-pattern extension. It is important here that the row phases at three or more shifts are constrained by a quadratic, since an independence assumption would give the wrong criterion. For $m\ge1$ and $h\ge1$ put
+\[
+ \mathcal B_{m,h}=\{c\ge1:\ c,c+h,\ldots,c+mh\in\mathcal B\}.
+\]
+
+\begin{theorem}\label{thm:block}
+For $1\le m\le4$, the set $\mathcal B_{m,h}$ is infinite if and only if $m d_h<\delta$. In that case it has positive natural density and bounded gaps. For each $m\ge5$, the same condition is necessary, but there is a positive-density family of step sizes $h$ satisfying it for which $\mathcal B_{m,h}$ is finite.
+\end{theorem}
+\begin{proof}
+Use the state in the proof of Theorem~\ref{thm:lag}. Write $x_j=\{Y(c+jh)+v\}$ and $t_j=\{\rho(c+jh)+\eta\}-1/2$. Modulo one,
+\[
+ x_j=x_0+j y'+j^2Ah^2,\qquad y'=h(2Ac+B).
+\]
+The triple $(x_0,y',t_0)$ is equidistributed, since multiplying the second coordinate of the state by a positive integer preserves Haar measure. With $D(t)=v_2(1/4+t^2)+1/2$, the open condition for two negatives at time $j$ is
+\begin{equation}\label{eq:arc}
+ |t_j|<\delta/2,\qquad d_{\ZZ}(x_j-D(t_j))<1/2-v_2|t_j|.
+\end{equation}
+Indeed $|W_{c+jh}|=1/2-|t_j|$ and the fractional part in \eqref{eq:rule} must exceed $2v_2|t_j|$. The two smallest squared distances form the unordered pair $(1/2-|t_j|)^2,(1/2+|t_j|)^2$, including at $t_j=0$. Thus fixed interior margins in \eqref{eq:arc} keep both tests strictly negative for large shifts, even at a tie. To see the necessary closed condition for any subsequential limit of actual visits, let $\theta'_c=X_c-(T(c)-1)$. The nearest-point test at the passing row gives $\theta'_c\le1+O(1/c)$. Two negatives at the last failing row give $\theta'_c\ge2v_2|t_0|-O(1/c)$ by \eqref{eq:lattice}. Reducing modulo one proves the closed version of \eqref{eq:arc}, also at wraparound. The boundary preimages have measure zero by integration first in $x_0$ for the arc endpoints, and in $t_0$ for the phase endpoints. Equidistribution on compact subsets of the simultaneous open constraints and on arbitrarily small neighborhoods of the closed constraints therefore gives the same lower and upper density, namely the Haar measure of the simultaneous open set. Here one may use finite unions of boxes for both approximations. If the open set is nonempty, a smaller open set with closure in its interior gives bounded gaps as before.
+
+All the $t_j$ in the closed arc lie in an interval of length $\delta<1/2$. Thus their increments lift to a common signed step of magnitude $d_h=d$. Necessarily $md\le\delta$, with equality impossible by Lemma~\ref{lem:trans}. Suppose $md<\delta$. Choose $t_0$ to place the endpoints symmetrically about zero, so that $|t_j|=|j-m/2|d$. For $m=1$ choose arbitrary interior endpoint values and realize them by $x_0,y'$. The same works for $m=2$ since the middle arc omits just one point, avoided by a small simultaneous translation. For $m=3$, fixing interior endpoint values leaves three equally spaced choices of $y'$. At each of $j=1,2$ they give three equally spaced positions. Each interior arc has length $1-v_2 d>2/3$ so at most one of the three choices fails each test.
+
+For $m=4$ take the same interior $x_0=x_4$ modulo one and $y'=-4Ah^2+q/2$ for $q=0,1$. Then $x_1=x_3=x_0-3Ah^2+q/2$ modulo one. Their common arc has length $1-2v_2d>1/2$, so one choice lies strictly inside. A small change of $x_0$ avoids the single forbidden point at the center without affecting the other strict tests.
+
+For $m\ge5$ take the closed constraints and put $q_j=x_j-D(t_j)$ modulo one. Since the $t_j$ lie on a real arithmetic progression, the quadratic identity and triangle inequality give
+\begin{align*}
+ d_{\ZZ}\big(2(m-1)(Ah^2-v_2d^2)\big)
+ &=d_{\ZZ}(q_0+q_m-q_1-q_{m-1})\\
+ &\le 2-v_2\big(|t_0|+|t_m|+|t_1|+|t_{m-1}|\big)
+ \le2-(2m-2)d/\delta .
+\end{align*}
+As $d$ approaches $\delta/m$ from below, the last bound tends to $2/m<1/2$. Choose $d$ close enough to this value and the fractional part of $Ah^2$ so that the left side is strictly greater. The strict violation holds in an open rectangle of the pair $(\{\rho h\},\{Ah^2\})$. These pairs are equidistributed by Weyl's theorem. A smaller rectangle of positive area gives a positive-density family of step sizes for which even the closed constraints are impossible. This proves finiteness for those $h$.
+\end{proof}
+
+\section{Reproducibility and scope}\label{sec:repro}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rrll@{}}
+\toprule
+$c$&$T(c)$& Lower candidate & Tested deficits and signs\\
+\midrule
+12&4,169&4,169&$155\ (+),\ 156\ (+)$\\
+13&4,898&4,897&$169\ (-)$\\
+45&59,181&59,180&$592\ (-),\ 593\ (+)$\\
+100&292,793&292,793&$1320\ (+),\ 1321\ (+)$\\
+1,000&29,319,240&29,319,239&$13232\ (-)$\\
+10,000&2,932,322,645&2,932,322,645&$132347\ (+),\ 132348\ (+)$\\
+100,000&293,236,251,010&293,236,251,009&$1323503\ (-)$\\
+\bottomrule
+\end{tabular}
+\caption{Evaluation by Theorem~\ref{thm:algorithm}. A negative lower-candidate test selects the next row. In particular the two adjacent tests can disagree.}\label{tab:data}
+\end{table}
+
+The nine main checks run with \texttt{python -B verify\_all.py} in the source directory. The proof uses Python integer arithmetic and exact rationals. SymPy is used for a few polynomial operations, with further checks using elementary sparse arithmetic. The following division of work separates proof certificates from consistency checks.
+
+\begin{itemize}
+\item \texttt{finite.py} and \texttt{infinite.py} check Table~\ref{tab:finite}, \eqref{eq:rescaled} and Table~\ref{tab:box}. The proof of the finite reduction appears in Sections~\ref{sec:sum} and \ref{sec:cert}.
+\item \texttt{sharp.py} certifies the critical constants, the complex-disc bounds, relative error, curvature and the first five paths in Table~\ref{tab:paths}. The last four paths and the phase interval are checked in \texttt{lag\_check.py}. The extra small rows and margins are checked in \texttt{last\_failure.py}. The second-order constants are enclosed by \texttt{lattice.py}.
+\item \texttt{threshold.py} implements Theorem~\ref{thm:algorithm} and produces Table~\ref{tab:data}. Its self-test compares the returned transition with two whole-row decisions at each of $26$ shifts and exercises the exact fallback.
+\item \texttt{cross\_check.py} uses a second Bernstein conversion, raw binomial convolutions for $3486$ complete small rows, and individual larger coefficients. It shares the polynomial inputs with some of the primary certificates.
+\item Two optional audits use no imports from the generators. \texttt{raw45.py} computes the two unscaled coefficients for $c=45$ in Table~\ref{tab:data} as integers with $142193$ and $142192$ decimal digits, respectively. \texttt{audit\_sample.py} rechecks all $2000$ thresholds and negative-deficit lists, assuming the bracket and localization theorems. It bounds the unsquared, scaled binomial ratios by flooring each recurrence step. With scale $S$, step $j$ has absolute error at most $j$ since the multipliers lie in $[0,1]$. Each four-factor product in the scaled convolution at deficit $r$ thus has error at most $2rS^3$ by telescoping. A separate forward-difference test for \eqref{eq:tail} handles the small shifts.
+\end{itemize}
+
+In the first $2000$ shifts there are $339$ double negatives and $13$ adjacent pairs, first at $232,233$. None occur in pairs at distance two or six. These statistics illustrate the proved laws.
+
+The constants of the frequency law need only the analytic expansion, the small interval calculations in \eqref{eq:encl}, and the cited transcendence and equidistribution theorems. The computer-assisted part is particularly useful for uniformity down to $c=1$, including the absolute exclusions. It would be interesting to determine whether the first passing row is always strictly positive in every nonconstant supported degree and whether the finite checks can be eliminated. None of these results addresses Sun's all-exponent assertion.
+
+\paragraph{Disclosure.}
+This anonymous research draft was prepared with OpenAI Codex assistance in the derivation, computations and writing. The scripts are exact arithmetic certificates with accompanying analytic arguments. The work has not been fully formalized in a proof assistant and requires independent peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{beukers} F. Beukers.
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n1-p08.pdf}{A refined version of the Siegel--Shidlovskii theorem}. \emph{Ann. of Math.} \textbf{163} (2006), 369--379. See Theorem 1.1.
+\bibitem{base} R. Shi, D. Chen and Z. Yu.
+\href{\src/paper/main.tex}{A sharp threshold for coefficientwise log-convexity of shifted rising-binomial squares}. Public preprint, repository revision \texttt{b284eb41}, 2026.
+\bibitem{orig} \href{\src/paper/inward.tex}{Inward truncations of rising-binomial squares}. Research supplement to \cite{base}, same revision, 2026. In particular Sections 1, 3, 4 and the \href{\src/paper/inward.tex\#L302-L310}{closing discussion of the two questions}.
+\bibitem{sun} Z.-W. Sun.
+\href{https://arxiv.org/html/2505.02767v4}{A family of polynomials and related congruences and series}. arXiv:2505.02767v4. See Conjecture 1.1(i).
+\bibitem{weyl} H. Weyl.
+\href{https://doi.org/10.1007/BF01475864}{\"Uber die Gleichverteilung von Zahlen mod. Eins}. \emph{Math. Ann.} \textbf{77} (1916), 313--352.
+\end{thebibliography}
+\endgroup
+\end{document}

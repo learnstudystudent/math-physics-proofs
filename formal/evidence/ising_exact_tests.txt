@@ -1,0 +1,4 @@
+PASS: 729 ordered triples, 704 connected below 1, 46 equality cases.
+PASS: sharp paths, uniform triangles, one triple root, parallel edges and loops.
+PASS: closed bound on all 38 connected four-site graphs and 21 paths.
+Three sites at threshold 1/2: general chord bound 1/6 sharp squared bound 7/4 triangle squared gap 9/4

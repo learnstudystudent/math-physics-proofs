@@ -1,0 +1,15 @@
+Route: spin counts
+Graph 1
+PASS 1 554 competitors 700093 positive 9027 zero
+Graph 15
+PASS 15 578 competitors 721312 positive 18528 zero
+Graph 17
+PASS 17 578 competitors 721312 positive 18528 zero
+Graph 12
+checked 4000 unresolved 0
+checked 8000 unresolved 0
+checked 12000 unresolved 0
+checked 16000 unresolved 0
+checked 20000 unresolved 0
+PASS 12 23943 competitors 42307129 positive 909986 zero
+PASS: all 25653 strict exclusions for all positive couplings.

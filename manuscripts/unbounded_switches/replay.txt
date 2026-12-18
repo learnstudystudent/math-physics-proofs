@@ -1,0 +1,14 @@
+$ python -B verify_covers.py
+PASS  ABAC. Cells/ring = 15999999999936000000000075999999999976 vertices/list = 196607999999213888000000932991999999705695999999999952
+PASS  Window bounds (left, right, gap, derivative) = [['15/64', '17/64', '3631/4096', '643/64'], ['31/64', '33/64', '223/256', '477/64'], ['47/64', '49/64', '3535/4096', '675/64']]
+PASS  Defective-cap permutations through d=8: 46232
+PASS  Ordered clean tuples (degree, rings, transitive, cyclic) = [(2, 4, 15, 4), (3, 4, 1250, 8), (4, 3, 12858, 18), (5, 2, 11064, 48)]
+PASS  Whole-polynomial spin vs transfer comparisons: 24
+PASS  All 16 two-sheet labelings on the reduced ring, including all cap twists.
+PASS  Numerical inequalities for degrees 2..300 (supplement to the analytic bounds).
+PASS  All finite checks. General statements use the written proof.
+
+$ python -B build_graph.py
+PASS  L = 3 base vertices = 136 edges = 204 connected lifts tested = 10
+PASS  L = 4 base vertices = 340 edges = 510 connected lifts tested = 20
+PASS  L = 6 base vertices = 914 edges = 1371 connected lifts tested = 20

@@ -1,0 +1,10 @@
+PASS   integrity of 22 listed files
+PASS   report fragments, formula text and local links (no network)
+PASS   local query and evidence tables (counts only)
+PASS   fourth-power obstruction, scalar separation, 2 sample couplings
+PASS   235 classes, 25 polynomials, 23 exclusions and both exceptional factors
+PASS   36 Laurent identities, 108 floating-point diagnostics
+PASS   1,250 assignments on a different spanning tree, 25 polynomial groups
+PASS   50 Sturm checks of largest-root brackets and 2 critical intervals
+PASS   23 sign-definite and 2 exceptional symbolic resultant identities
+PASS   finite computations only. No test establishes research priority.

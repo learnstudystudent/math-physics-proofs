@@ -1,0 +1,6 @@
+PASS: G 1 connected assignments 7682, classes 165 maximum state count 128
+PASS: G 2 connected assignments 7682, classes 446 maximum state count 256
+PASS: G 3 connected assignments 7682, classes 167 maximum state count 256
+PASS: G 4 connected assignments 7682, classes 73 maximum state count 256
+PASS: G 5 connected assignments 7682, classes 148 maximum state count 256
+PASS: all 1004 spin polynomials, 38410 connected assignments, 61454 transformed inequalities.

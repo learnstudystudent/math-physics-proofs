@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="no-referrer" name="referrer"/><title>先证评审 | 正内移阈值与 Lee–Yang 首零</title><style>
+:root{color-scheme:light;--ink:#163247;--green:#00675f;--rule:#cedeeb}
+*{box-sizing:border-box}body{margin:0;color:#263d4b;background:#f6f7f5;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.88;letter-spacing:.01em;font-size:16px}
+main{max-width:1050px;margin:0 auto;padding:42px 54px 70px;background:#fff;box-shadow:0 0 40px #142f4810}
+h1,h2,h3{color:var(--ink);margin:0;line-height:1.42;font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif}
+h1{font-size:clamp(1.74rem,4vw,2.35rem);letter-spacing:.025em;margin:12px 0 16px}
+h2{font-size:1.6rem;padding-top:23px;margin:46px 0 18px;border-top:2px solid #277873;scroll-margin-top:90px}
+h3{font-size:1.25rem;margin:30px 0 13px}
+p{margin:13px 0}
+strong,.title{color:#103b50;fill:#103b50;font-weight:700}
+a{color:#00675f;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#9ebfbd;overflow-wrap:anywhere}
+a:hover,a:focus{text-decoration-color:var(--green);color:#103b50}
+nav{background:#fff;display:flex;gap:20px;flex-wrap:wrap;font-weight:600;font-size:.92rem;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:2}
+nav a{text-decoration:none}small{font-family:Consolas,monospace;color:#548680;font-size:.8rem;margin-right:6px}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;color:#456175;font-weight:600;letter-spacing:.03em;font-size:.84rem}
+header b{color:var(--green);font-size:.84rem;letter-spacing:.12em}
+.lede{margin-top:19px;color:#435869}
+.verdict{background:#ecf5f2;padding:15px 21px;border-left:4px solid #167567;font-size:1.04rem}
+.tbl{margin:23px 0}
+table{border-collapse:collapse;width:100%;font-size:.94rem;line-height:1.72}
+thead{background:#1a3a50;color:white}td,th{text-align:left;padding:12px 14px;vertical-align:top}th{font-weight:500}td{border-bottom:1px solid #d7e1e5}
+tr:nth-child(even){background:#f5f8f9}td:first-child{width:26%;color:#1b475d}table:has(th:nth-child(4)) td:first-child{width:20%}table:has(th:nth-child(4)) td:nth-child(2){width:12%}
+blockquote{background:#f5f7fb;border-left:3px solid #6d91ac;padding:9px 18px;margin:15px 0;line-height:1.72;overflow-wrap:anywhere;color:#133b51}
+blockquote p{margin:0 0 3px}ul{padding-left:1.4em}li{margin-bottom:10px}figure{margin:20px auto;max-width:730px}svg{display:block;width:100%;font-size:15px}figcaption{font-size:.88rem;color:#62737f;text-align:center;margin-top:7px}
+footer{display:flex;gap:20px;flex-wrap:wrap;padding-top:15px;margin-top:30px;border-top:1px solid var(--rule);font-size:.93rem}
+@media screen and (max-width:760px){main{padding:22px 6% 40px}nav{position:static;gap:8px 14px}h2{margin-top:28px;font-size:1.42rem}h3{font-size:1.13rem}table,tbody,tr,td{display:block}td,td:first-child,table:has(th:nth-child(4)) td:first-child,table:has(th:nth-child(4)) td:nth-child(2){width:100%;border:0}td{padding:7px 13px}td:before{content:attr(data-heading);display:block;font-size:.81rem;color:#516e83;font-weight:bold}tr{border-top:1px solid #c4d3de;padding:8px 0}thead{display:none}blockquote{padding:11px 12px}.verdict{padding:12px 16px}}
+@media print{@page{size:A4;margin:16mm 15mm}body{font-size:10.5pt;background:white}main{max-width:none;box-shadow:none;padding:0}table,tbody{display:table-row-group}table{display:table}tr{display:table-row}td,td:first-child{display:table-cell}td:first-child{width:26%}td:before{display:none}thead{display:table-header-group;color:#133b51;background:#e5edef}nav,footer{display:none}h2,h3{break-after:avoid}tr,figure,blockquote{break-inside:avoid}td,th{padding:5pt}a{text-decoration:none}}
+
+.print-head{display:none}
+@media print{
+@page{size:A4;margin:16mm 17mm 18mm 17mm}
+article{display:block}body,main{color:#163247;line-height:1.58;-webkit-print-color-adjust:exact}
+header{font-size:9.8pt}h1{font-size:22pt;margin:11pt 0 15pt}h2{font-size:16pt;margin:6pt 0;border:0;padding:0}h3{font-size:13pt;margin:9pt 0 6pt}
+.paper{font-size:10.5pt}
+.paper+.paper{break-before:page}
+.print-head{font:600 9pt "Microsoft YaHei",sans-serif;display:block;color:#086961;padding-bottom:6pt;border-bottom:1pt solid #8eb8b2;margin-bottom:12pt;letter-spacing:.025em}
+p,li{margin:7pt 0}ul{margin:5pt 0;padding-left:18pt}
+.lede,.verdict{font-size:11pt}.verdict{padding:10pt 12pt}
+.tbl{margin:9pt 0}table{width:100%;font-size:10pt;line-height:1.55}
+td,th{padding:5pt 7pt;vertical-align:top}th{background:#1a3a50;color:white}
+td:first-child{width:27%}
+table:has(th:nth-child(4)) td:first-child{width:19%}
+table:has(th:nth-child(4)) td:nth-child(2){width:13%}
+blockquote{padding:6pt 10pt;margin:5pt 0;line-height:1.52}blockquote p{margin:3pt 0}
+figure{margin:6pt auto;width:95%}figcaption{font-size:9pt}
+a{color:#00665a}a:not([href^="https://"]){color:#163247}
+.p1 table{font-size:10.4pt}.p1 td,.p1 th{padding:8pt 7pt}
+.p2 .tbl,.p3 .tbl{font-size:9.5pt}.p2 table,.p3 table,.p4 table,.p8 table{font-size:9.3pt;line-height:1.44}
+.p2 td,.p3 td,.p4 td,.p8 td{padding:4.4pt 6pt}
+.p2 p,.p2 li,.p3 p,.p4 p,.p8 p{font-size:10pt;line-height:1.5}
+.p5 p,.p6 p,.p9 p{font-size:11pt;line-height:1.79;margin:10pt 0}
+.p2 td:first-child{width:42%}.p2 td,.p2 th{padding:4pt 6pt}
+.p2 p,.p2 li{margin:4.5pt 0}.p2 table{font-size:9.4pt}
+.p3 table{font-size:9.7pt}.p3 td{padding:6pt 7pt}
+.p4 table{font-size:9.8pt}.p4 td{padding:6pt 7pt}
+.p1 table{font-size:10.8pt}.p1 td{padding:9pt 8pt}
+.p5 p,.p6 p{font-size:11.5pt;line-height:1.86;margin:12pt 0}
+.p5 blockquote,.p6 blockquote{padding:9pt 12pt}
+.p6 h3{margin:15pt 0 8pt}.p7 svg{max-height:115pt}.p9 blockquote p{font:10.7pt Georgia,serif;line-height:1.45}
+}
+</style></head><body><main id="top"><header><b>先证评审　 /　公开研究记录</b><span>2026 年 12 月 16 日　·　版本 1.0</span></header><h1>正内移阈值与最优覆盖的公开先证评审</h1><nav aria-label="章节导航"><a href="#section-1"><small>01</small>正内移平方</a><a href="#section-2"><small>02</small>最优连通覆盖</a><a href="#section-3"><small>03</small>两个临界点</a><a href="#section-4"><small>04</small>时间与检索范围</a><a href="#section-5"><small>05</small>论文写法</a></nav><article>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="paper p1"><p class="lede">以两个问题作为判据。公开材料是否已证明与本稿相同的命题，或者其更强定理只需代入本稿参数就能推出结论？同时逐项核对较弱版本，以免把几个已有结论打包后误判为原创。</p><p class="verdict"><strong>判断</strong>　旧的孙智伟对角三次幂已有明确在先稿。对本轮的正内移平方阈值与连通覆盖最优者交替，两项主结论均未检出同等强度的在先公开证明。数学稿的提问来源和新增结论分界最清楚。物理稿有较多邻近成果，尤其需要补引用和限定措辞。两篇仍需独立数学审稿。公开检索无法确立全球首证，也无法预测录用。</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>审查对象</th>
+<th>找到的最接近结果</th>
+<th>评审意见</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-heading="审查对象">旧稿，对角线上的三次幂</td>
+<td data-heading="找到的最接近结果">11 月 22 日已经能下载同一命题的证明稿。12 月 4 日另有同题预印本</td>
+<td data-heading="评审意见"><strong>已有先稿</strong>。撤下首证定位，可另评独立证明的简短性或形式化价值</td>
+</tr>
+<tr>
+<td data-heading="审查对象">正内移平方的二次量级、端部检查局限</td>
+<td data-heading="找到的最接近结果">12 月 12 日仓库补充稿给出上下界、显式负系数及固定窗口反例</td>
+<td data-heading="评审意见"><strong>已公开</strong>。留作前人结果和推导起点</td>
+</tr>
+<tr>
+<td data-heading="审查对象">正内移下通过后持续、锐常数及线性项</td>
+<td data-heading="找到的最接近结果">同一补充稿末节明确留下前两问</td>
+<td data-heading="评审意见"><strong>未检出先证</strong>。持续性和锐常数可分别作为主要贡献候选</td>
+</tr>
+<tr>
+<td data-heading="审查对象">至多两候选行、少量系数判定、格点分布</td>
+<td data-heading="找到的最接近结果">找到固定次数、标量取值和不同截断的结果</td>
+<td data-heading="评审意见"><strong>未检出等价结论</strong>。需保留小参数处理和量词</td>
+</tr>
+<tr>
+<td data-heading="审查对象">统一耦合下最优连通覆盖反复更换、指定顺序</td>
+<td data-heading="找到的最接近结果">有对子比较、另一张基图上的固定最优者、其他模型中的最优交替、高阶零点的轨迹控制</td>
+<td data-heading="评审意见"><strong>未检出全局交替的先证</strong>。新意应落在比较对象、覆盖约束及同时实现</td>
+</tr>
+<tr>
+<td data-heading="审查对象">物理证明里的磁化率界、星形比较和交叉编码</td>
+<td data-heading="找到的最接近结果">Watanabe 的相位界、Cao 与 Xiao 的更强界、Gordon 与 Jager 的树模型</td>
+<td data-heading="评审意见"><strong>已有直接或方法先例</strong>。不宜单列为首创</td>
+</tr>
+</tbody>
+</table></div></section><section class="paper p2"><div class="print-head">PUBLIC PRIORITY REVIEW    /    02　　正内移平方 · 原问题和新增结论</div><h2 id="section-1">一　正内移平方稿</h2><h3>1. 最接近的公开文献直接提出了同一个问题</h3><p>记 C(a,j) 为二项式系数。固定正整数 c，令 n=b+c，定义</p><blockquote>
+<p>F(n,b) = ∑<sub>j=0</sub><sup>b</sup> C(n+j,j)² q<sup>j</sup><br/>
+D(n,b) = F(n−1,b−1) F(n+1,b+1) − F(n,b)²</p>
+</blockquote><p>一行通过是指 D 的每个系数都非负。T(c) 是从该行开始此后各行都通过的最小正整数。这里 b 是行号，n 比 b 大 c。误把 n 当作行号会改变线性项。</p><p><a href="https://github.com/raqeraw1215/shifted-binomial-squares-lean/blob/b284eb41d03142cb77ed56135af13fd32318df48/paper/main.tex#L16-L35" rel="noopener noreferrer" target="_blank">Shi、Chen、Yu 主文，第 16–35 行</a> 研究向外多保留项的情形 b=n+c，得到以 n 度量的精确阈值。该仓库的<a href="https://github.com/raqeraw1215/shifted-binomial-squares-lean/blob/b284eb41d03142cb77ed56135af13fd32318df48/paper/inward.tex#L27-L57" rel="noopener noreferrer" target="_blank">正内移研究补充稿，第 27–57 行</a> 与本稿用同一 F、D、b、c、T。最关键的<a href="https://github.com/raqeraw1215/shifted-binomial-squares-lean/commit/b284eb41d03142cb77ed56135af13fd32318df48" rel="noopener noreferrer" target="_blank">固定提交 b284eb41</a> 记录时间为 12 月 12 日 04:51:07 UTC。</p><ul>
+<li>补充稿给出 c²+⌈c/2⌉ ≤ T(c) ≤ 128c²。对 c≥150 还证明 T(c)&gt;29c²。</li>
+<li>取 b=29c²，靠近两端的一大批系数非负，次数 2b−13c 的系数却为负。固定长度的两端测试不足以判定整行。</li>
+<li><a href="https://github.com/raqeraw1215/shifted-binomial-squares-lean/blob/b284eb41d03142cb77ed56135af13fd32318df48/paper/inward.tex#L302-L310" rel="noopener noreferrer" target="_blank">补充稿第 302–310 行</a> 明确提出锐渐近常数和一旦通过能否持续两问。定义中的“最终通过”仍允许阈值以前有零星通过行。取最小的最终阈值并不能证明持续性。</li>
+<li>仓库<a href="https://github.com/raqeraw1215/shifted-binomial-squares-lean/blob/b284eb41d03142cb77ed56135af13fd32318df48/paper/inward.tex#L326-L333" rel="noopener noreferrer" target="_blank">第 326–333 行</a> 说明自己的 Lean 和计算验证范围及 AI 参与情况。那些验证并未覆盖本机两项新增结论。补充稿也明确说明未经同行评审。</li>
+</ul><h3>2. 对本稿逐条拆分</h3><div class="tbl"><table>
+<thead>
+<tr>
+<th>本稿的断言</th>
+<th>检索结论及边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-heading="本稿的断言">对任意 c≥1，通过当且仅当 b≥T(c)。b&gt;T(c) 时支撑内的非常数项严格为正</td>
+<td data-heading="检索结论及边界">未找到排除早期孤立成功行的在先一般证明。阈值行仍允许零系数</td>
+</tr>
+<tr>
+<td data-heading="本稿的断言">lim T(c)/c² = sup T(c)/c² = A，A≈29.323669394478。线性项 B≈−4.429349746155</td>
+<td data-heading="检索结论及边界">未检出 A 的同值表达式或能直接代入的定理。旧下界 29 不能当作最优常数。小数仅用于辨识，实际取整需用有保证的区间</td>
+</tr>
+<tr>
+<td data-heading="本稿的断言">Y=Ac²+Bc，⌊Y−9/8⌋+1 ≤ T(c) ≤ ⌈Y−3/10⌉</td>
+<td data-heading="检索结论及边界">区间至多有两个整数。旧稿给出的区间随 c² 增长，不能决定相邻候选</td>
+</tr>
+<tr>
+<td data-heading="本稿的断言">c≥12 时，在较小候选行至多检验两个随参数移动的系数。c≤11 另算</td>
+<td data-heading="检索结论及边界">旧稿排除了固定长度的两端窗口。这一排除不涵盖随 c 变化的系数位置</td>
+</tr>
+<tr>
+<td data-heading="本稿的断言">末次失败行恰有 1 个或相邻 2 个负系数。A 超越，阈值中心化后有极限分布，双负比例约 0.16794447</td>
+<td data-heading="检索结论及边界">未检出相同结果。等分布和超越性工具都有经典来源。新意只可指向其在本阈值上的应用及导出的具体规律</td>
+</tr>
+<tr>
+<td data-heading="本稿的断言">双负事件的间隔 2、6 不可能，长度不超过 5 与长度至少 6 的等差模式有不同判据</td>
+<td data-heading="检索结论及边界">未检出同一集合上的先例。该结论依赖前面的格点分析，不能把它单独算成又一个外部猜想的解决</td>
+</tr>
+</tbody>
+</table></div></section><section class="paper p3"><div class="print-head">PUBLIC PRIORITY REVIEW    /    03　　正内移平方 · 区分相似命题</div><h3>3. 旧三次幂与容易混淆的结果</h3><p><a href="https://arxiv.org/html/2505.02767v4#S1" rel="noopener noreferrer" target="_blank">孙智伟原文，猜想 1.1(i)</a> 有几种不同的多项式。这里讨论第二个断言，指数 m≥2、上限 n、系数 C(n+j,j)ᵐ。取 m=4、n=23，直接展开差的二次项得 −2,999,950。这一个例子已经否定了对全部 m 的说法。对 m=3 的证明则有多份公开先稿。</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>公开记录</th>
+<th>核对结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-heading="公开记录"><a href="https://doi.org/10.5281/zenodo.24437746" rel="noopener noreferrer" target="_blank">11 月 22 日早版</a> 与<a href="https://doi.org/10.5281/zenodo.24438493" rel="noopener noreferrer" target="_blank">同日更新</a></td>
+<td data-heading="核对结果">已查看压缩包内两篇中文稿的命题，明确包括对角平方、三次幂和高次反例。早版本记录创建于 09:14:02 UTC。早于本机 12 月 15 日的旧稿归档</td>
+</tr>
+<tr>
+<td data-heading="公开记录"><a href="https://doi.org/10.5281/zenodo.24647198" rel="noopener noreferrer" target="_blank">11 月 29 日 Takeyama</a> 与<a href="https://doi.org/10.5281/zenodo.24807847" rel="noopener noreferrer" target="_blank">12 月 4 日 He</a></td>
+<td data-heading="核对结果">前者讨论 m≥4 的反例。后者给出三次幂全部次数及平方的部分次数。两者均以各行自身指标截断</td>
+</tr>
+<tr>
+<td data-heading="公开记录"><a href="https://github.com/FlareZ123/sniper/blob/fc8a2e2fea6da42e9cae130deee86bcefad2a650/problems/sun-binomial-q-log-convexity/im-results/r2-complete-agent22.md" rel="noopener noreferrer" target="_blank">FlareZ123 的对角平方</a> 与<a href="https://github.com/QNcm7Qef8A/sun-cubic-q-log-convexity" rel="noopener noreferrer" target="_blank">另一份立方证明</a></td>
+<td data-heading="核对结果">公开的同类证明声明，均属于 c=0。这里只核对命题并确认有公开稿，不以仓库文字替代证明审查</td>
+</tr>
+<tr>
+<td data-heading="公开记录"><a href="https://doi.org/10.5281/zenodo.25033455" rel="noopener noreferrer" target="_blank">He 的数值对数凸性</a> 与<a href="https://github.com/FlareZ123/sniper/blob/4ddccc45b304248c3ba313bb501f75590010c4d0/problems/sun-binomial-q-log-convexity/im-results/rising-critical-prefix-agent47.md#L1-L35" rel="noopener noreferrer" target="_blank">12 月 15 日实指数加权结果</a></td>
+<td data-heading="核对结果">前者取 q=1，后者对 q≥2⁻ᵐ 做数值比较。后者的前缀从高次端计数，也不等价于删掉最高 c 项</td>
+</tr>
+<tr>
+<td data-heading="公开记录"><a href="https://github.com/sntntHb/hadamard-qlogconvex/blob/c5f8efed577ad52bba8a7bf296c0c28730af5d03/paper/main.tex#L78-L88" rel="noopener noreferrer" target="_blank">Takeyama 固定次数渐近，第 78–88 行</a></td>
+<td data-heading="核对结果">先固定次数 r 再令行号增长，余项可依赖 r。本稿控制靠近 2b、随 b 增长的次数，不能交换这两种量词</td>
+</tr>
+<tr>
+<td data-heading="公开记录"><a href="https://arxiv.org/abs/0810.2247" rel="noopener noreferrer" target="_blank">Chen 等关于平方系数的论文</a>、<a href="https://github.com/sontheo/mo-491762-lean" rel="noopener noreferrer" target="_blank">MathOverflow 491762 对应的形式化</a>、<a href="https://doi.org/10.5281/zenodo.25029829" rel="noopener noreferrer" target="_blank">Apéry β 型多项式</a></td>
+<td data-heading="核对结果">依次使用 C(n,j)²、双重和、另一种二项式乘积。题名中的 Sun 和 q-log-convexity 不能代替核对定义</td>
+</tr>
+</tbody>
+</table></div><p><strong>一个可复算的区分例。</strong> c=1、b=24、n=25 时，只有第 38 次系数为负。记第 37 至 39 次系数依次为 x、y、z。直接整数卷积给出 x,z&gt;0、4xz−y²&gt;0。故 q³⁷(x+yq+zq²) 在 q&gt;0 上严格为正，其余项都非负。即使对所有正实数 q 已知 D(q)&gt;0，也不能推出这里的通过判据。完整系数见 <a href="certificates.json">certificates.json</a>。这个例子检验两类命题的差别，不承担一般阈值证明。</p><p><strong>一种通用定理的代入检验。</strong> <a href="https://arxiv.org/pdf/2611.29517#page=5" rel="noopener noreferrer" target="_blank">Gao、Liu、Wang，定理 1.3，第 5 页</a> 的三角递推要求 γ<sub>b</sub> 非负且不减。若把 T<sub>b,j</sub>=C(b+c+j,j)² 直接写成</p><blockquote>
+<p>T<sub>b+1,j</sub> = (a<sub>b</sub>+γ<sub>b</sub>j)T<sub>b,j</sub> + (d<sub>b</sub>−γ<sub>b</sub>(j−1))T<sub>b,j−1</sub></p>
+</blockquote><p>则 j=0 强迫 a<sub>b</sub>=1，j=b+1 强迫 d<sub>b</sub>−bγ<sub>b</sub>=R<sub>b</sub>，其中 R<sub>b</sub>=[(2b+c+2)(2b+c+1)/((b+c+1)(b+1))]² → 16。再取 j=1 得 γ<sub>b</sub>=[2(b+c+1)+1−R<sub>b</sub>]/[(b+c+1)²+b]，其渐近为 2/b，最终为正且趋于零，违反不减条件。这里仅排除了直接代入，未排除更复杂的变换。</p></section><section class="paper p4"><div class="print-head">PUBLIC PRIORITY REVIEW    /    04　　最优连通覆盖 · 逐项比较</div><h2 id="section-2">二　首个 Lee–Yang 零点与最优连通覆盖</h2><h3>1. 先固定比较对象</h3><p>以 τ 表示最小正虚场零点，u=tanh β，所有边耦合相同，所有点场强相同。固定有限基图 G 及层数 d，在<strong>所有连通 d 层覆盖</strong>里选择 τ 最大者。按固定基图上的覆盖同构分类。稿件要求对任意预设有限 D、相邻字母不同的有限顺序和分离窗口，在足够低温的紧区间内构造同一张有限简单平面三正则基图，使 2≤d≤D 每个层数都出现要求的顺序。交替是横截的，临界处恰两类并列。不同 d 的临界位置可在同一窗口内不同。基图可以有桥，不要求覆盖图本身平面，也不主张一个图同时支持无穷层数。</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>在先结果</th>
+<th>它实际比较什么</th>
+<th>与稿件的距离</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-heading="在先结果"><a href="https://arxiv.org/html/2612.02542v1#Thmmainconjecture1" rel="noopener noreferrer" target="_blank">Watanabe，猜想 1</a> 及<a href="https://arxiv.org/html/2612.02542v1#S4.Thmtheorem12" rel="noopener noreferrer" target="_blank">推论 4.12</a></td>
+<td data-heading="它实际比较什么">覆盖和基图的首零。推论已经取全体连通二层覆盖的最大值来定义间隙</td>
+<td data-heading="与稿件的距离">取最大值本身已有先例。界或间隙未指定哪个覆盖在何时取得最大值。本稿不解决一般覆盖猜想</td>
+</tr>
+<tr>
+<td data-heading="在先结果"><a href="https://arxiv.org/html/2612.02542v1#S13.Thmtheorem5" rel="noopener noreferrer" target="_blank">例 13.5</a> 和 <a href="https://rainwangphy.github.io/aftd-platform/problems/#OP-2912" rel="noopener noreferrer" target="_blank">AFTD OP-2912</a></td>
+<td data-heading="它实际比较什么">双边三角形上给定一张三层覆盖，考察交换两条接线的后果。问题库给出两张图在不同参数的顺序反转证据</td>
+<td data-heading="与稿件的距离">固定接线的局部比较、固定两图的比较和全部候选者的最大值是三个问题。第三节给出直接复算</td>
+</tr>
+<tr>
+<td data-heading="在先结果"><a href="https://github.com/aon253286-design/Lee-Yang-Werner/blob/04ab73b50f00d1635d4afdc9ed947d9dcf93e755/Research-Review.md#L12-L28" rel="noopener noreferrer" target="_blank">Lee-Yang-Werner，研究评审第一节</a></td>
+<td data-heading="它实际比较什么">K₃,₄ 的连通三层覆盖。作者报告将 46,466 个编码归到 112 个轨道，验证 111 个结式，所有正耦合下同一最优轨道</td>
+<td data-heading="与稿件的距离">最直接的全局优化先例。其等价允许基图左右两部顶点重排。单个轨道与固定基图上的单个覆盖类有差别。文中最优轨道不随耦合更换</td>
+</tr>
+<tr>
+<td data-heading="在先结果"><a href="https://doi.org/10.5281/zenodo.24801403" rel="noopener noreferrer" target="_blank">Schubr</a>、<a href="https://doi.org/10.6084/m9.figshare.35214409.v2" rel="noopener noreferrer" target="_blank">Badalov 的 K₃,₄ 研究</a> 及<a href="https://doi.org/10.6084/m9.figshare.35214406.v2" rel="noopener noreferrer" target="_blank">轮图研究</a></td>
+<td data-heading="它实际比较什么">特定基图或耦合区域内与基图相比的首零</td>
+<td data-heading="与稿件的距离">与“哪张覆盖的首零最晚”没有直接蕴涵关系</td>
+</tr>
+<tr>
+<td data-heading="在先结果"><a href="https://doi.org/10.5281/zenodo.25181048" rel="noopener noreferrer" target="_blank">He 的温度反转</a>、<a href="https://doi.org/10.5281/zenodo.25167431" rel="noopener noreferrer" target="_blank">Newton 的二层零点计数</a>、<a href="https://doi.org/10.5281/zenodo.25065618" rel="noopener noreferrer" target="_blank">He 的钉扎相位</a></td>
+<td data-heading="它实际比较什么">比较基图阈值以前的零点个数，或相位余量</td>
+<td data-heading="与稿件的距离">计数变化不提供候选覆盖之间的首零排序</td>
+</tr>
+<tr>
+<td data-heading="在先结果"><a href="https://github.com/FlareZ123/sniper/blob/01e5064701cceb6245c08dae2776adfd389fd773/problems/ising-cover-lee-yang-zeros/im-results/star-twist-all-zeros-agent39.md" rel="noopener noreferrer" target="_blank">FlareZ123 的星形扭转</a>、<a href="https://github.com/FlareZ123/sniper/blob/b3309540db9e83b8577016eacb1f1bb8679957aa/problems/ising-cover-lee-yang-zeros/README.md#L1-L24" rel="noopener noreferrer" target="_blank">研究汇总</a></td>
+<td data-heading="它实际比较什么">特定扭转族的多个零点、矩与累积量</td>
+<td data-heading="与稿件的距离">扭转构造已有使用记录。尚未看到它控制其他所有接线并产生指定交替</td>
+</tr>
+<tr>
+<td data-heading="在先结果"><a href="https://doi.org/10.5281/zenodo.24810657" rel="noopener noreferrer" target="_blank">Kang 的反例</a>、<a href="https://doi.org/10.5281/zenodo.25269660" rel="noopener noreferrer" target="_blank">Cao 与 Xiao 的高阶零点轨迹，第 2 页定理 1.1、1.2</a></td>
+<td data-heading="它实际比较什么">当同一张图改变耦合时，第 2 个及以后的零点可以反复改变方向，甚至同时逼近曲线</td>
+<td data-heading="与稿件的距离">与低温编码思路接近。这些定理明确从 j=2 起，用一张图的高阶零点，未给出全体覆盖中第 1 个零点的最大化者</td>
+</tr>
+<tr>
+<td data-heading="在先结果"><a href="https://doi.org/10.5281/zenodo.25269854" rel="noopener noreferrer" target="_blank">单点和双点逆问题</a>、<a href="https://doi.org/10.5281/zenodo.25270017" rel="noopener noreferrer" target="_blank">随机提升的累积量比较</a>、<a href="https://doi.org/10.5281/zenodo.25270058" rel="noopener noreferrer" target="_blank">随机提升的边缘涨落</a></td>
+<td data-heading="它实际比较什么">使用非均匀场识别图，或讨论随机抽样下的典型行为</td>
+<td data-heading="与稿件的距离">逆问题改变了观测场。高概率比较不能排除罕见的极值候选</td>
+</tr>
+</tbody>
+</table></div></section><section class="paper p5"><div class="print-head">PUBLIC PRIORITY REVIEW    /    05　　最优连通覆盖 · 方法来源</div><h3>2. 三处需要主动说明的方法渊源</h3><p><strong>磁化率与首零界。</strong> 稿件第 5.2 节已经引用 <a href="https://arxiv.org/html/2612.02542v1#S11.Thmtheorem2" rel="noopener noreferrer" target="_blank">Watanabe 引理 11.2</a> 的相位导数界。标记自旋星形下界也已引自<a href="https://arxiv.org/html/2612.02542v1#S11.Thmtheorem12" rel="noopener noreferrer" target="_blank">引理 11.12、11.13</a>。建议再引 <a href="https://doi.org/10.5281/zenodo.25156159" rel="noopener noreferrer" target="_blank">Xu Cao、Wenxuan Xiao，定理 1.1 和 4.2</a>。令最大磁化率 χ=k+s，其中 k 为整数，0 ≤ s &lt; 1。后文的上界 r₊ 由 kt+arctan(s tan t)=π/2 确定。arctan 在非负半轴上凹，故 arctan(s tan t)≥st。于是 τ≤r₊≤π/(2χ)≤π/(2χᵥ)。非整数 χ 时中间的界严格改善。这个比较只给各图的上界，无法仅由两个上界决定两图实际首零的次序。</p><p><strong>最优者多次更换。</strong> <a href="https://doi.org/10.1002/net.20363" rel="noopener noreferrer" target="_blank">Gordon 与 Jager 的正式论文</a> 在线时间为 2009 年 12 月 18 日，刊载于 2010 年 Networks 55 卷 181–186 页。<a href="https://webbox.lafayette.edu/~gordong/pubs/GordonJaeger.pdf#page=6" rel="noopener noreferrer" target="_blank">作者稿命题 2.1、2.5</a> 给出树上最优根在两相邻顶点间按预设有理断点轮换。<a href="https://webbox.lafayette.edu/~gordong/pubs/GordonJaeger.pdf#page=8" rel="noopener noreferrer" target="_blank">定理 2.7</a> 实现指定顶点的各种排列。树上根点可达的其他点数期望为 Σ p^dist，与零场铁磁 Ising 树在 p=tanh β 时的局部磁化率减一相同。这是数学上的直接联系。它没有比较不同覆盖的统一外场配分函数零点。</p><p><strong>网络交叉和结式。</strong> <a href="https://archive.dimacs.rutgers.edu/TechnicalReports/abstracts/1998/98-39.html" rel="noopener noreferrer" target="_blank">Kelmans</a> 已在可靠性函数中指定多处交叉及重数。<a href="https://arxiv.org/pdf/1705.06473#page=10" rel="noopener noreferrer" target="_blank">Kündgen 与 Patno，定理 3</a> 构造最优通信协议的任意多个分段断点。独立边网络和 Ising 传递的并联公式不同。仅就两端关联而言，串联相乘，并联 a∥b=(a+b)/(1+ab)，可由固定两端自旋后相乘权重得到，参见 <a href="https://arxiv.org/pdf/math/0503607" rel="noopener noreferrer" target="_blank">Sokal 的串并联化简</a>。由此直接算得</p><blockquote>
+<p>(ac∥bd) − (ad∥bc) = (a−b)(c−d)/(1+abcd)。</p>
+</blockquote><p>以长 k 的链和两条并联的 k+1 链为例，差的符号由 1−2u+u^(2k+2) 决定。该函数在 (0,1) 内严格凸，在 1 处为零且导数正，另有唯一内部单根。不同 k 的内部根不同。反复使用上式可构造多个两两交叉。这个推论是本次评审用于判断方法距离的推导。它不涉及全体覆盖的最优性。另在本次新增的三层有限证明中，去除公共因子和用结式排除候选者的方法直接参考了上列 K₃,₄ 计算，已在短稿中标明。</p></section><section class="paper p6"><div class="print-head">PUBLIC PRIORITY REVIEW    /    06　　新增研究 · 解析证明</div><h2 id="section-3">三　复核 OP-2912 时得到的两个临界点</h2><p><strong>此节是本轮补充工作。</strong> 下列结论写在<a href="switch-note.pdf">单独的四页短稿</a>中。其形成晚于本次审查所针对的两篇匿名稿。问题及极限猜测归公开问题库。对两张指定图的完整推导和三层全局分类，在本次可检索范围内均未找到已经公开的同等结论。</p><h3>1. 登记记录问了什么</h3><p><a href="https://rainwangphy.github.io/aftd-platform/problems/#OP-2912" rel="noopener noreferrer" target="_blank">AFTD 的 OP-2912</a> 按登记字段换算为 12 月 3 日 05:08:26 UTC。已复核<a href="https://github.com/rainwangphy/aftd-platform/blob/498cfdb26781895238ad56353e8a641e43a99a9e/web/data/kb.json.gz" rel="noopener noreferrer" target="_blank">原打包前的 12 月 15 日快照</a>和<a href="https://github.com/rainwangphy/aftd-platform/blob/64d0033289a4ca46551763c00269efc615bdfcf9/web/data/kb.json.gz" rel="noopener noreferrer" target="_blank">次日快照</a>，两条记录一致，标为 open。登记状态可能滞后于别处的论文，He 对其他题的工作就是一个提醒。全部检索以命题为准。</p><p>取有 N=3m 个顶点的环，每条边复制一次得到 H。取 L=3k，m≥3，1≤k≤⌊m/2⌋。从边 {0,1} 与 {L,L+1} 各取一条，改接为 {0,L+1} 与 {L,1}，得到 H′。设 q=exp(2J)&gt;1。问题问两图首零是否只交叉一次，以及固定 k 时临界 q 除以 m 的极限。</p><h3>2. 两张指定图只交叉一次</h3><p>令 x=π/N，正数 Q 由下式确定。</p><blockquote>
+<p>Q² = [cos x − sin x / sin(Lx)] / (1 − cos x)</p>
+</blockquote><p>当 q &lt; Q 时 H′ 的首零更早，q=Q 时相等，q &gt; Q 时 H′ 的首零更晚。穿越时两者导数之差非零。这个结果对 N≥8、2≤L≤⌊N/2⌋ 也成立。代入原题的 N、L 并让 m 增大，Q/m 趋于 √(18−6/k)/π。</p><p><strong>为何是首零。</strong> 未改接环的首零 t₀ 满足 cos t₀ = √(1−q⁻⁴) cos(x/2)。按四个切口自旋展开，改接图在 t₀ 处的配分函数除以正因子后恰为 sin(Lx)(q²−Q²)/(q²+1)。负值保证之前已有零。正值本身不能排除更早的零。短稿进一步证明 q≥Q 时 t₀ &lt; x，并由相反自旋配对得知配分函数在 (0,x) 严格递减，才得到第一正零的比较。完整计算在短稿第 1–2 页。</p></section><section class="paper p7"><div class="print-head">PUBLIC PRIORITY REVIEW    /    07　　新增研究 · 三层覆盖分类</div><h3>3. 全体连通三层覆盖的交替更早</h3><p>取 m=3、k=1，基图为每边各有两条平行边的三角形。T 为仅让一条基边进行三循环、其他边维持层号的覆盖。首零越晚越好。对 6 条基边分别作此操作，在固定基图的等价关系下得到 6 个类。</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>参数范围</th>
+<th>全部最优类</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-heading="参数范围">1 &lt; q &lt; q★</td>
+<td data-heading="全部最优类">仅 H</td>
+<td data-heading="含义">双边九环胜出</td>
+</tr>
+<tr>
+<td data-heading="参数范围">q=q★</td>
+<td data-heading="全部最优类">H 及 6 个 T 类</td>
+<td data-heading="含义">7 个最优类并列</td>
+</tr>
+<tr>
+<td data-heading="参数范围">q &gt; q★</td>
+<td data-heading="全部最优类">6 个 T 类</td>
+<td data-heading="含义">H 与 H′ 此后交换先后时，两者都无法最优</td>
+</tr>
+</tbody>
+</table></div><p>全局交替点 q★ 是 q⁶−3q⁴+1 在 q&gt;1 的唯一实根。两张指定图之间的交叉点 Q 是 3q⁶−27q⁴−3q²+19 在 q&gt;1 的唯一实根。两个严格区间分别为</p><blockquote>
+<p>1.6968751402421 &lt; q★ &lt; 1.6968751402422<br/>
+3.0055093692001 &lt; Q &lt; 3.0055093692002</p>
+</blockquote><figure aria-label="两个不同的临界点"><svg role="img" viewbox="0 0 660 158" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#f2f7f7" height="158" width="660"></rect>
+<text class="title" x="16" y="26">三层覆盖 · 首零最大者</text><text fill="#687885" text-anchor="end" x="640" y="26">q = exp(2J)</text>
+<path d="M36 84H200" stroke="#22567a" stroke-width="8"></path><path d="M200 84H620" stroke="#007465" stroke-width="8"></path>
+<path d="M200 42V112 M506 42V112" stroke="#364957" stroke-dasharray="3 3" stroke-width="1.4"></path>
+<g font-weight="bold" text-anchor="middle"><text fill="#22567a" x="115" y="69">双边九环 H</text><text fill="#007465" x="346" y="69">六个单边扭转类 T</text>
+<text fill="#214559" x="200" y="128">1.696875</text><text fill="#824109" x="506" y="128">3.005509</text></g>
+<g fill="#445765" text-anchor="middle"><text x="36" y="108">1</text><text x="620" y="108">3.5</text>
+<text x="200" y="148">全局最优者更换</text><text x="506" y="148">H 与 H′ 交换先后</text></g>
+<circle cx="36" cy="84" fill="white" r="4" stroke="#22567a" stroke-width="2"></circle><circle cx="200" cy="84" fill="white" r="7" stroke="#233f54" stroke-width="3"></circle>
+<circle cx="506" cy="84" fill="#aa5212" r="6" stroke="white" stroke-width="2"></circle><path d="M620 74L635 84L620 94Z" fill="#007465"></path>
+</svg><figcaption>横轴按 q 等比例绘制。全局交替处共 7 类并列。右侧的两图交叉没有改变最优者。</figcaption></figure><p>在 25 个不同配分多项式中，按首零从晚到早排名。q=2 时 H 第 2、H′ 第 4，q=5 时 H 第 8、H′ 第 4。两个参数下 T 都是第 1。公开例子的两两交叉确实存在，拿它代替全局最优者交替会把临界点算错。</p><p>完整表格见<a href="certificates.json">两个样本的排序及区间</a>和<a href="all_couplings.json">全区间消元证书</a>。<a href="check_all_couplings.py">主核验程序</a>只依赖标准库和<a href="check_examples.py">枚举模块</a>。<a href="independent_sympy.py">独立复核程序</a>使用 SymPy。另附<a href="check_switch.py">两图恒等式复核</a>。</p><p><strong>可重复的证据。</strong> 选定生成树并固定其层号后有 6⁴ 种接线，筛出 1,250 种连通接线。再按同时重标层号归为 235 个类，共 25 个不同配分多项式。主程序在整数上证明 23 个结式平移后同号，另单独处理 H 和 T 的共同线性因子与剩余交叉。独立程序更换生成树，用负自旋集合的内部边计数和二项式展开生成多项式，再用符号消元与 Sturm 根计数核对 50 个最大根区间及两个临界点。一项补充验证直接穷举 8 至 15 点的自旋，完成 36 个 Laurent 多项式恒等式和 108 次浮点抽查。后者只用于发现计算错误。</p><p>这给出一张有平行边的基图、一个层数、一次全局变化。原物理稿要求简单平面三正则基图、同一基图支持多个预先指定的层数、任意顺序和分离窗口。两项结论可独立阅读，有限例的正确性无法替代原稿的一般证明。</p></section><section class="paper p8"><div class="print-head">PUBLIC PRIORITY REVIEW    /    08　　检索过程 · 核查范围</div><h2 id="section-4">四　时间记录与可核查的检索范围</h2><h3>1. 时间怎样解释</h3><p><a href="reviewed_versions.json">旧版本标识及 SHA-256</a> 标出最初两稿和 ZIP 的本机时间。原 ZIP 的最后修改时间为 2026 年 12 月 16 日 05:19:15 UTC，约为北京时间 13:19。该时间只帮助识别审查对象。私有存档、文件哈希、Git 提交时间和数据库创建时间均不足以单独证明公开先后。</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>12 月 16 日的 Zenodo 记录</th>
+<th>创建时间，UTC，省略小数秒</th>
+<th>审查处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-heading="12 月 16 日的 Zenodo 记录"><a href="https://doi.org/10.5281/zenodo.25269660" rel="noopener noreferrer" target="_blank">高阶零点的可指定运动</a></td>
+<td data-heading="创建时间，UTC，省略小数秒">05:18:23，记录修改于 05:22:54</td>
+<td data-heading="审查处理">与本机打包时间非常接近，公开生效时刻未知。列为同期工作</td>
+</tr>
+<tr>
+<td data-heading="12 月 16 日的 Zenodo 记录"><a href="https://doi.org/10.5281/zenodo.25269854" rel="noopener noreferrer" target="_blank">首零逆问题</a></td>
+<td data-heading="创建时间，UTC，省略小数秒">05:19:35</td>
+<td data-heading="审查处理">同期不同命题</td>
+</tr>
+<tr>
+<td data-heading="12 月 16 日的 Zenodo 记录"><a href="https://doi.org/10.5281/zenodo.25270017" rel="noopener noreferrer" target="_blank">随机提升的累积量比较</a></td>
+<td data-heading="创建时间，UTC，省略小数秒">05:23:57</td>
+<td data-heading="审查处理">同期不同命题</td>
+</tr>
+<tr>
+<td data-heading="12 月 16 日的 Zenodo 记录"><a href="https://doi.org/10.5281/zenodo.25270058" rel="noopener noreferrer" target="_blank">随机提升的共同随机位移</a></td>
+<td data-heading="创建时间，UTC，省略小数秒">05:24:53</td>
+<td data-heading="审查处理">同期不同命题</td>
+</tr>
+</tbody>
+</table></div><h3>2. 检索台账</h3><p><a href="queries.csv">查询式与重放链接</a> 记录了 57 个有结果响应的结构化查询，含零命中和分页请求。<a href="index_hits.csv">原始题录索引</a> 将 2,974 条返回记录按链接忽略大小写合并为 2,449 个链接。同一论文的不同 DOI、版本及镜像仍会重复，宽关键词还会命中大量无关题录。<strong>这些数字不能当作精读论文数或统计置信度。</strong> 检索另包括中英文网页、GitHub 的仓库、文件和提交搜索，以及从主文参考文献向前追溯。这些途径没有混进以上计数。</p><div class="tbl"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th style="text-align: right;">请求次数</th>
+<th style="text-align: right;">返回条数，含重复</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-heading="来源">DataCite</td>
+<td data-heading="请求次数" style="text-align: right;">22</td>
+<td data-heading="返回条数，含重复" style="text-align: right;">2,270</td>
+<td data-heading="主要用途">预印本和代码 DOI、关键词、标题、作者交叉检索，含同名作者噪声</td>
+</tr>
+<tr>
+<td data-heading="来源">arXiv</td>
+<td data-heading="请求次数" style="text-align: right;">7</td>
+<td data-heading="返回条数，含重复" style="text-align: right;">216</td>
+<td data-heading="主要用途">题名与摘要、不同术语、近月新增</td>
+</tr>
+<tr>
+<td data-heading="来源">Zenodo</td>
+<td data-heading="请求次数" style="text-align: right;">9</td>
+<td data-heading="返回条数，含重复" style="text-align: right;">64</td>
+<td data-heading="主要用途">记录和版本，部分另取原始附件</td>
+</tr>
+<tr>
+<td data-heading="来源">Crossref</td>
+<td data-heading="请求次数" style="text-align: right;">6</td>
+<td data-heading="返回条数，含重复" style="text-align: right;">285</td>
+<td data-heading="主要用途">按标题相关度取前 35 或 50 条，另查关键期刊 DOI</td>
+</tr>
+<tr>
+<td data-heading="来源">OpenAlex</td>
+<td data-heading="请求次数" style="text-align: right;">7</td>
+<td data-heading="返回条数，含重复" style="text-align: right;">134</td>
+<td data-heading="主要用途">标题、两个起点的被引关系</td>
+</tr>
+<tr>
+<td data-heading="来源">MathOverflow</td>
+<td data-heading="请求次数" style="text-align: right;">5</td>
+<td data-heading="返回条数，含重复" style="text-align: right;">2</td>
+<td data-heading="主要用途">论坛标题和文本</td>
+</tr>
+<tr>
+<td data-heading="来源">OpenReview</td>
+<td data-heading="请求次数" style="text-align: right;">1</td>
+<td data-heading="返回条数，含重复" style="text-align: right;">3</td>
+<td data-heading="主要用途">补充查找 Lee–Yang 预印本</td>
+</tr>
+</tbody>
+</table></div><p><a href="deposits.json">存储库核查记录</a> 包含 23 个直接定位的 Zenodo 或 Figshare 记录，其中 21 个有至少一份用平台摘要值核对过的原始附件，共 22 份附件。记录中保留文件名、校验值、版本和链接。文件完整性校验只说明取得的文件与平台记录相符。另见 <a href="github_files.json">19 项 GitHub 文件索引</a> 与 <a href="problem_snapshot.json">OP-2912 快照校验</a>。</p></section><section class="paper p9"><div class="print-head">PUBLIC PRIORITY REVIEW    /    09　　结论 · 修改建议</div><p><strong>检索路径。</strong> 数学侧用作者、原问题编号、rising binomial、shifted、inward truncation、persistence、eventual cutoff、coefficientwise、q-log-convexity、Turán 等不同组合，并区分幂次、截断方向和常数。物理侧用首零与 principal zero、cover、lift、maximizer、extremal、switch、rewiring、doubled triangle、temperature reversal、reliability 和 optimal root 等英文表达及中文近义词。也查阅了 <a href="https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/CONTENTS.md" rel="noopener noreferrer" target="_blank">OpenAI 数学仓库的固定版本目录</a> 与公开 AI 研究资料。搜索返回的同编号材料以平台、作者、题名一起核对，例如 <a href="https://github.com/Galuisss/papers/blob/12c99b4376a375cdee55bc6a28309f033727e22a/further-contributions/README.md" rel="noopener noreferrer" target="_blank">Hexagon 索引中的同号条目</a> 属于四维流形问题。</p><p><strong>盲区。</strong> 未公开稿、内部报告、付费全文、隐藏分支、尚未被索引的新稿、用完全不同符号写成的等价定理均可能漏检。MathSciNet 的直接网页访问受限，未取得完整的专业引文数据库检索结果。Crossref 的宽检索按相关度截取，GitHub 的代码搜索也可能漏掉新仓库。因此不能承诺“全网无人先证”，也不提供无统计依据的原创概率。</p><h2 id="section-5">五　建议怎样写入论文</h2><p><strong>优先处理数学稿。</strong> 保留最直接补充稿对两个问题的明确提法，主动写出 Θ(c²) 和固定端部测试失败的来源。建议摘要先说“通过的行恰好构成一个终段”，紧跟两行界。把二阶分布单列为进一步结论。正文补充对角线幂次工作的范围说明。稿内“常数为超越数”的证明仍宜交由熟悉 E 函数的评审独立复核。</p><p><strong>物理稿要把最强的量词放在一起。</strong> 由同一有限简单平面三正则基图、全部连通覆盖的首零最大化、预先指定的有限层数范围和交替顺序共同界定贡献。补引 Gordon 与 Jager、Kündgen 与 Patno、Cao 与 Xiao 的磁化率界及同期高阶零点工作。强调温度范围、只要求窗内发生、不同层数临界值可不同。将三层计算放在独立短稿，避免混淆简单图和多重图的结论。</p><p><strong>可直接采用的英文定位。</strong></p><blockquote>
+<p>The inward-truncation supplement established quadratic bounds for the eventual cutoff and asked whether a passing row can be followed by a failure. We address this persistence question and determine the leading and linear terms of the cutoff.</p>
+<p>Our result prescribes the sequence of maximizers of the first positive field zero over all connected covers of a fixed degree. One planar cubic base realizes the prescribed sequence for every degree in a given finite range. Earlier work on optimal roots, network reliability and higher Lee–Yang zeros provides related constructions for other observables.</p>
+</blockquote><p>以上两段均应在使用时保留本报告列出的对应引用。评审针对 12 月 16 日原稿。公开版补充了先例与引用，检索截止日期不变。</p></section></article><footer><a href="#top">回到顶部 ↑</a><a href="switch-note.pdf">四页补充证明</a><a href="review_zh.md">可编辑报告</a><a href="README.md">复算说明</a><a href="queries.csv">检索台账</a><a href="index_hits.csv">题录索引</a></footer></main></body></html>

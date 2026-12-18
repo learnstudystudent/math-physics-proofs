@@ -1,0 +1,14 @@
+m, first failing centre, q^2 before, q^2 at failure
+4 23 1119504 -2999950
+5 7 2458260 -499140
+6 5 10947222 -16768024
+7 4 53563230 -47674410
+8 4 632493570 -9715498338
+9 4 6177319710 -454496397570
+10 4 33849619650 -16427470478298
+11 3 76483280871 -492311528610
+Finite strict window: 30 pairs, 574 strict coefficients.
+20 seed triples, componentwise minima: [116030812608, 47328113088, 15972480]
+Scaled quadratic tests m=4..64 n=3..500: 30378
+Direct coefficients: 54600 centres 1.. 50 exponents 0.. 20
+PASS: strict supports, negative witnesses and transition thresholds.

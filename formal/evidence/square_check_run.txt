@@ -1,0 +1,22 @@
+Interior 4E
+j,m 0 14 factor 64 (3, 0, 0) coefficients [6336, -16, 1841, 3899, 101] cut 5/6 minima 101 6336
+j,m 0 15 factor 64 (4, 0, 1) coefficients [2048, -3160, 1872, 377] cut 5/6 minima 377 2048
+j,m 0 16 factor 128 (5, 0, 0) coefficients [128, -296, 178, 1] cut 5/6 minima 1 128
+j,m 1 14 factor 64 (4, 1, 0) coefficients [768, -376, 564, 5] cut 5/6 minima 5 768
+degree, terms, negative terms, blocks (11, 245, 4, 4)
+unpaired positive coefficients 228 minimum 16
+constant coefficient 3456
+Boundary G
+j,m 0 13 factor 16 (0, 1, 0) coefficients [6144, 215040, -112808, -31088, 9799915, 8285282, 942996] cut 1/1 minima 942996 6144
+j,m 0 14 factor 16 (1, 0, 0) coefficients [37888, 156032, -1462940, 2547506, 9413600, 3148839, 91800] cut 1/2 minima 91800 37888
+j,m 0 15 factor 16 (2, 1, 0) coefficients [100864, -287104, -1565640, 4423724, 4957879, 611988] cut 1/4 minima 611988 100864
+j,m 0 16 factor 32 (3, 0, 0) coefficients [75648, -354944, -222410, 1696125, 731014, 23760] cut 2/7 minima 23760 75648
+j,m 0 17 factor 16 (4, 1, 0) coefficients [139776, -691840, 349312, 1419456, 224817] cut 9/28 minima 224817 139776
+j,m 0 18 factor 32 (5, 0, 0) coefficients [40704, -189712, 177630, 165483, 6912] cut 2/5 minima 6912 40704
+j,m 0 19 factor 64 (6, 1, 0) coefficients [7296, -30592, 33398, 9809] cut 2/5 minima 9809 7296
+j,m 0 20 factor 64 (7, 0, 0) coefficients [1472, -5424, 6021, 432] cut 1/2 minima 432 1472
+j,m 0 21 factor 128 (8, 1, 0) coefficients [64, -204, 215] cut 1/2 minima 22 52
+degree, terms, negative terms, blocks (13, 93, 12, 9)
+unpaired positive coefficients 46 minimum 1728
+X^2 and Y^2 coefficients 17280 1728
+PASS: 13 homogeneous blocks, 26 exact shifts and both positivity witnesses.

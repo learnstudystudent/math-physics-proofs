@@ -1,0 +1,14 @@
+PASS  symbolic low-degree identity and even quartic
+b = 29319239 n = 29320239
+  Tail degree: 7 positive shifted coefficients: 8
+  Tail certificate SHA256: 21ef01ebb886f91ffd082c57171ae6eae715f7525d0a4a07ac8c61030ffaf018
+  d=1..58616478 strictly positive
+  Last 22000 coefficients enclosed twice. Negative degrees: [58625246]
+  Strict positives: 58638477 zeros in 1..2b: 0
+b = 29319240 n = 29320240
+  Tail degree: 7 positive shifted coefficients: 8
+  Tail certificate SHA256: fdfd2915724be8cdf11b20565b8d7157f8e923e47e9c3f36860336733a96398a
+  d=1..58616480 strictly positive
+  Last 22000 coefficients enclosed twice. Negative degrees: []
+  Strict positives: 58638480 zeros in 1..2b: 0
+PASS  two specified rows only. No claim about earlier or later rows.

@@ -1,0 +1,12 @@
+name = "sun_powers"
+version = "1.0.0"
+defaultTargets = ["SunPowers"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "SunPowers"
+roots = ["SquareCore", "SquareBinom", "SquareEndpoint", "SquareSum", "SquareInterior", "SquareEdge", "SquarePositive", "SquareMain", "SquareInteger", "Statement", "SunCubic", "Bridge", "Sharpness", "Results", "Classification", "RisingRows", "RisingSmall", "RisingWindow", "RisingFailure", "RisingClass"]

@@ -1,0 +1,116 @@
+[
+  {
+    "reference": "ss",
+    "url": "https://github.com/raqeraw1215/shifted-binomial-squares-lean/blob/b284eb41d03142cb77ed56135af13fd32318df48/paper/inward.tex",
+    "blob_sha": "af5aa88b5f9bca2a6c4716431e2be17245e7225f",
+    "description": "内移补充稿及末节问题"
+  },
+  {
+    "reference": "ssmain",
+    "url": "https://github.com/raqeraw1215/shifted-binomial-squares-lean/blob/b284eb41d03142cb77ed56135af13fd32318df48/paper/main.tex",
+    "blob_sha": "ea5848ddfa521484481e8301f88df534678fb175",
+    "description": "向外截断的主文"
+  },
+  {
+    "reference": "a47",
+    "url": "https://github.com/FlareZ123/sniper/blob/4ddccc45b304248c3ba313bb501f75590010c4d0/problems/sun-binomial-q-log-convexity/im-results/rising-critical-prefix-agent47.md",
+    "blob_sha": "02058d6eb27661a1dd3a4b36bc6beea6a62204c0",
+    "description": "加权数值比较"
+  },
+  {
+    "reference": "a22",
+    "url": "https://github.com/FlareZ123/sniper/blob/fc8a2e2fea6da42e9cae130deee86bcefad2a650/problems/sun-binomial-q-log-convexity/im-results/r2-complete-agent22.md",
+    "blob_sha": "1b03f49abc94bdd0414ab5d5fadd77309c945852",
+    "description": "对角截断公开候选证明"
+  },
+  {
+    "reference": "a39",
+    "url": "https://github.com/FlareZ123/sniper/blob/01e5064701cceb6245c08dae2776adfd389fd773/problems/ising-cover-lee-yang-zeros/im-results/star-twist-all-zeros-agent39.md",
+    "blob_sha": "ebff4b37ba013b17c7b1cc9b54d5d0f50e692f7a",
+    "description": "星形扭转的全零点问题"
+  },
+  {
+    "reference": "k34",
+    "url": "https://github.com/aon253286-design/Lee-Yang-Werner/blob/04ab73b50f00d1635d4afdc9ed947d9dcf93e755/Research-Review.md",
+    "blob_sha": "cee4bcf0fc62518c64fd2622e13ad524e2d6c59c",
+    "description": "K₃,₄ 单边最优计算声明"
+  },
+  {
+    "reference": "hess",
+    "url": "https://github.com/janahesse580-star/sun-binomial-q-log-convexity/blob/f1a19ea6ef8971a8440e02de5e3bf46cb7401202/README.md",
+    "blob_sha": "7dbc91c4de5566b4852e27416388ad2c99a2d76e",
+    "description": "对角平方、立方和高次反例"
+  },
+  {
+    "reference": "tk",
+    "url": "https://github.com/sntntHb/hadamard-qlogconvex/blob/c5f8efed577ad52bba8a7bf296c0c28730af5d03/paper/main.tex",
+    "blob_sha": "ad55644b360bdfc2ea0230231c0acdf2642e2c13",
+    "description": "固定次数障碍项"
+  },
+  {
+    "reference": "snp",
+    "url": "https://github.com/FlareZ123/sniper/blob/b3309540db9e83b8577016eacb1f1bb8679957aa/problems/ising-cover-lee-yang-zeros/README.md",
+    "blob_sha": "6473064af4c5412ee497b923e94ad1c072bf718c",
+    "description": "Watanabe 问题公开工作记录"
+  },
+  {
+    "reference": "openmapfix",
+    "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/CONTENTS.md",
+    "blob_sha": "19c168eaca27b4f13916b581adbbe99ac37a5bb4",
+    "description": "OpenAI 数学仓库目录"
+  },
+  {
+    "reference": "andyst",
+    "url": "https://github.com/andyst-dev/conjecture-hunting/blob/e7bac065dbb8967c787eab51a97093b84ec91ee2/cases/watanabe-first-zero/CASE.md",
+    "blob_sha": "876a6cf38dfbe654a214c6eaa957910be3fef484",
+    "description": "四个覆盖与基图比较"
+  },
+  {
+    "reference": "sp",
+    "url": "https://github.com/sparklesviii23/solved-conjectures/blob/6c8101923ffa68338bd5ca5a6289ec756cce87c3/research/lee-yang-covering/README.md",
+    "blob_sha": "c555d3c9cfa978e21093272a945b30b0221e70d7",
+    "description": "受限覆盖结果汇编"
+  },
+  {
+    "reference": "aqfront",
+    "url": "https://github.com/rainwangphy/aftd-platform/blob/498cfdb26781895238ad56353e8a641e43a99a9e/README.md",
+    "blob_sha": "0afa209c8ab4f5ffc9a94150f3a35deaf933c7a4",
+    "description": "AFTD 仓库说明"
+  },
+  {
+    "reference": "mo49",
+    "url": "https://github.com/sontheo/mo-491762-lean/blob/main/README.md",
+    "blob_sha": "92857c9ca3605116fc51b1cddce30f40b245ae81",
+    "description": "双重求和题，容易误认"
+  },
+  {
+    "reference": "qnc",
+    "url": "https://github.com/QNcm7Qef8A/sun-cubic-q-log-convexity/blob/main/README.md",
+    "blob_sha": "65cea996912dd39f6838b2a2d5735572928bbf9d",
+    "description": "对角立方候选证明"
+  },
+  {
+    "reference": "sdouble",
+    "url": "https://github.com/QNcm7Qef8A/sun-double-binomial/blob/main/README.md",
+    "blob_sha": "4bd0c30acb17edd6c33bbc5361a084cf0b8e2dba",
+    "description": "双重求和题"
+  },
+  {
+    "reference": "sconf",
+    "url": "https://github.com/xxxxx119/franel-q-log-convexity/blob/main/README.md",
+    "blob_sha": "36d472aca8566765bb4dd68eead95a3943402bc3",
+    "description": "Franel 多项式"
+  },
+  {
+    "reference": "gal",
+    "url": "https://github.com/Galuisss/papers/blob/main/README.md",
+    "blob_sha": "4792f5dbd274fb8c8a72a69017e52b99406e8aca",
+    "description": "独立数学仓库索引"
+  },
+  {
+    "reference": "galsub",
+    "url": "https://github.com/Galuisss/papers/blob/12c99b4376a375cdee55bc6a28309f033727e22a/further-contributions/README.md",
+    "blob_sha": "ddf30a6e391d3d9b6d5fa3b542e222d3d2730255",
+    "description": "Hexagon 与 arXiv 的编号碰撞"
+  }
+]

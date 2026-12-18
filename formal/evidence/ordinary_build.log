@@ -1,0 +1,129 @@
+$ lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SHA256 f3a3b74353726326409b9c40f2174078f4bc51edbf04edef1023dfb35fee7b38 FranelCore.lean
+$ lean -j 2 -s 65536 -M 7200 -o FranelCore.olean FranelCore.lean
+$ leanchecker --verbose FranelCore
+replaying FranelCore
+SHA256 8b7638d13bf19236b55a3c4285f9eecf60d0469d2868e57c36ce5a88b27fd3b9 FranelBinom.lean
+$ lean -j 2 -s 65536 -M 7200 -o FranelBinom.olean FranelBinom.lean
+$ leanchecker --verbose FranelBinom
+replaying FranelBinom
+SHA256 549e6e84ed868fe6d75bc0ed7e9bffd8e79ed0e278d01bbb14ef527405133f53 FranelSum.lean
+$ lean -j 2 -s 65536 -M 7200 -o FranelSum.olean FranelSum.lean
+$ leanchecker --verbose FranelSum
+replaying FranelSum
+SHA256 77a3e4c33d79435fd06a582f77965ad6b1429e60459d1d0746448d2dc6143add FranelNear.lean
+$ lean -j 2 -s 65536 -M 7200 -o FranelNear.olean FranelNear.lean
+$ leanchecker --verbose FranelNear
+replaying FranelNear
+SHA256 f4aee8e2a4dd69fa2541cba99b903cc85b3f1b88a77b06d27bdd8545ed169078 FranelLayers.lean
+$ lean -j 2 -s 65536 -M 7200 -o FranelLayers.olean FranelLayers.lean
+$ leanchecker --verbose FranelLayers
+replaying FranelLayers
+SHA256 5a589a522590554cc591069d5187e2e82e8d8a9740c8457ecd40d3a9cef9678b FranelHom.lean
+$ lean -j 2 -s 65536 -M 7200 -o FranelHom.olean FranelHom.lean
+$ leanchecker --verbose FranelHom
+replaying FranelHom
+SHA256 7434d39c345c4f3dfc57d5f46a3abbbc7ca576e3d060d87de187f799dd8f14a5 FranelTables.lean
+$ lean -j 2 -s 65536 -M 7200 -o FranelTables.olean FranelTables.lean
+$ leanchecker --verbose FranelTables
+replaying FranelTables
+SHA256 f022d044e0d7be610d2564ac1c9a7b4bc4f8d6b1a8637fb6c58ce0cd04d7e664 FranelFar.lean
+$ lean -j 2 -s 65536 -M 7200 -o FranelFar.olean FranelFar.lean
+$ leanchecker --verbose FranelFar
+replaying FranelFar
+SHA256 46ffc7ac80c5458d4f857cbff864d2a7622f87c7a7923fff9acd6a7bda165ec2 FranelPos.lean
+$ lean -j 2 -s 65536 -M 7200 -o FranelPos.olean FranelPos.lean
+$ leanchecker --verbose FranelPos
+replaying FranelPos
+SHA256 ba88c0a90e0302632b48acfa18eedd3f00b7f9438793114a0e6dcb422ea361d0 FranelMain.lean
+$ lean -j 2 -s 65536 -M 7200 -o FranelMain.olean FranelMain.lean
+$ leanchecker --verbose FranelMain
+replaying FranelMain
+SHA256 c512c8b763e12ee125aac817d8e7308f0acd71f636c83bf2d043f80603a7b0e7 FranelInteger.lean
+$ lean -j 2 -s 65536 -M 7200 -o FranelInteger.olean FranelInteger.lean
+def Franel.F : ℕ → Polynomial ℤ :=
+fun n => ∑ k ∈ Finset.Icc 0 n, (Polynomial.monomial k) (↑(n.choose k) ^ 3)
+def Franel.Tail : ℕ → Prop :=
+fun s => ∀ (n j : ℕ), s < n → 0 ≤ (Franel.F (n - 1) * Franel.F (n + 1) - Franel.F n ^ 2).coeff j
+Franel.franel (n j : ℕ) (hn : 9 ≤ n) :
+  have t := (Franel.F (n - 1) * Franel.F (n + 1) - Franel.F n ^ 2).coeff j;
+  0 ≤ t ∧ (0 < t ↔ 0 < j ∧ j < 2 * n) ∧ (t = 0 ↔ j = 0 ∨ 2 * n ≤ j)
+Franel.at_two (n : ℕ) (hn : 2 ≤ n) :
+  4 * (Franel.F (n - 1) * Franel.F (n + 1) - Franel.F n ^ 2).coeff 2 = 3 * ↑n * (↑n - 1) * (↑n ^ 2 - 9 * ↑n + 6)
+Franel.obstruction : (Franel.F 7 * Franel.F 9 - Franel.F 8 ^ 2).coeff 2 = -84
+Franel.tail_iff (s : ℕ) : Franel.Tail s ↔ 8 ≤ s
+Franel.sun_first (r j : ℕ) : 0 ≤ (Franel.F (r + 8) * Franel.F (r + 10) - Franel.F (r + 9) ^ 2).coeff j
+Franel.threshold (s : ℕ) :
+  (∀ (r j : ℕ), s ≤ r → 0 ≤ (Franel.F r * Franel.F (r + 2) - Franel.F (r + 1) ^ 2).coeff j) ↔ 8 ≤ s
+'Franel.franel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Franel.at_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Franel.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Franel.tail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Franel.sun_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Franel.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose FranelInteger
+replaying FranelInteger
+SHA256 cbe3f7b2690b4ee89201f8e3c0793292e724208bb9e6f2901811c5fafbb9a44d OrdinaryKernel.lean
+$ lean -j 2 -s 65536 -M 7200 -o OrdinaryKernel.olean OrdinaryKernel.lean
+$ leanchecker --verbose OrdinaryKernel
+replaying OrdinaryKernel
+SHA256 7f3300a91e72e69af289c5d072a46688d62a82741fb6f9817f1d61d7715a1bd5 OrdinarySum.lean
+$ lean -j 2 -s 65536 -M 7200 -o OrdinarySum.olean OrdinarySum.lean
+$ leanchecker --verbose OrdinarySum
+replaying OrdinarySum
+SHA256 5d2d74b2dfe684e5af45b9f3dae5f246fd5516e6897e2e6932837fc1e1a4304c OrdinarySquare.lean
+$ lean -j 2 -s 65536 -M 7200 -o OrdinarySquare.olean OrdinarySquare.lean
+OrdinarySquare.square (n j : ℕ) (hn : 0 < n) :
+  have t := (OrdinarySquare.F (n - 1) * OrdinarySquare.F (n + 1) - OrdinarySquare.F n ^ 2).coeff j;
+  0 ≤ t ∧ (0 < t ↔ 0 < j ∧ j < 2 * n ∧ ¬(n = 2 ∧ j = 2)) ∧ (t = 0 ↔ j = 0 ∨ 2 * n ≤ j ∨ n = 2 ∧ j = 2)
+'OrdinarySquare.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose OrdinarySquare
+replaying OrdinarySquare
+SHA256 76c5da8651a72c09599fbddad4b6c677eba40840ad427b2d20e430802919d794 OrdinaryHigh.lean
+$ lean -j 2 -s 65536 -M 7200 -o OrdinaryHigh.olean OrdinaryHigh.lean
+$ leanchecker --verbose OrdinaryHigh
+replaying OrdinaryHigh
+SHA256 101e4d37a7a2f5fe8086afcb19c57d5bb11becc19e05a329c02cd5b8fe2845bb OrdinaryGeneral.lean
+$ lean -j 2 -s 65536 -M 7200 -o OrdinaryGeneral.olean OrdinaryGeneral.lean
+$ leanchecker --verbose OrdinaryGeneral
+replaying OrdinaryGeneral
+SHA256 b683d9a1047dc4ff94ace0723c0b39de129eeb64380d0d11f83a72aa2765d5b1 OrdinaryClass.lean
+$ lean -j 2 -s 65536 -M 7200 -o OrdinaryClass.olean OrdinaryClass.lean
+def Ordinary.F : ℕ → ℕ → Polynomial ℤ :=
+fun m n => ∑ k ∈ Finset.Icc 0 n, (Polynomial.monomial k) (↑(n.choose k) ^ m)
+def Ordinary.delta : ℕ → ℕ → Polynomial ℤ :=
+fun m n => Ordinary.F m (n - 1) * Ordinary.F m (n + 1) - Ordinary.F m n ^ 2
+def Ordinary.Good : ℕ → ℕ → Prop :=
+fun m n => ∀ (j : ℕ), 0 ≤ (Ordinary.delta m n).coeff j
+def Ordinary.Tail : ℕ → ℕ → Prop :=
+fun m s => ∀ (n j : ℕ), s < n → 0 ≤ (Ordinary.delta m n).coeff j
+Ordinary.zero_power (n : ℕ) (hn : 0 < n) : (Ordinary.delta 0 n).coeff n = -1
+Ordinary.first_power (n : ℕ) (hn : 0 < n) : Ordinary.delta 1 n = 0
+Ordinary.squares (n j : ℕ) (hn : 0 < n) :
+  have t := (Ordinary.delta 2 n).coeff j;
+  0 ≤ t ∧ (0 < t ↔ 0 < j ∧ j < 2 * n ∧ ¬(n = 2 ∧ j = 2)) ∧ (t = 0 ↔ j = 0 ∨ 2 * n ≤ j ∨ n = 2 ∧ j = 2)
+Ordinary.cubic_bad (n : ℕ) (hn : 2 ≤ n) (hu : n ≤ 8) : (Ordinary.delta 3 n).coeff 2 < 0
+Ordinary.cubes (n j : ℕ) (hn : 9 ≤ n) :
+  have t := (Ordinary.delta 3 n).coeff j;
+  0 ≤ t ∧ (0 < t ↔ 0 < j ∧ j < 2 * n) ∧ (t = 0 ↔ j = 0 ∨ 2 * n ≤ j)
+Ordinary.high_powers (m n : ℕ) (hm : 4 ≤ m) (hn : 2 ≤ n) : (Ordinary.delta m n).coeff 2 < 0
+Ordinary.rows (m n : ℕ) (hn : 0 < n) : Ordinary.Good m n ↔ 0 < m ∧ n = 1 ∨ m = 1 ∨ m = 2 ∨ m = 3 ∧ 9 ≤ n
+Ordinary.tails (m s : ℕ) : Ordinary.Tail m s ↔ m = 1 ∨ m = 2 ∨ m = 3 ∧ 8 ≤ s
+Ordinary.classification (m s : ℕ) :
+  (∀ (r j : ℕ), s ≤ r → 0 ≤ (Ordinary.F m r * Ordinary.F m (r + 2) - Ordinary.F m (r + 1) ^ 2).coeff j) ↔
+    m = 1 ∨ m = 2 ∨ m = 3 ∧ 8 ≤ s
+'Ordinary.zero_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinary.first_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinary.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinary.cubic_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinary.cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinary.high_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinary.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinary.tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinary.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose OrdinaryClass
+replaying OrdinaryClass
+PASS: 17 modules rebuilt and replayed. 16 targets checked.
+$ leanexport OrdinaryClass -- Franel.franel Franel.at_two Franel.obstruction Franel.tail_iff Franel.sun_first Franel.threshold OrdinarySquare.square Ordinary.zero_power Ordinary.first_power Ordinary.squares Ordinary.cubic_bad Ordinary.cubes Ordinary.high_powers Ordinary.rows Ordinary.tails Ordinary.classification
+Exported ordinary.ndjson 316930235 bytes.

@@ -1,0 +1,12 @@
+name = "ising_zeros"
+version = "1.0.0"
+defaultTargets = ["IsingZeros"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "IsingZeros"
+roots = ["IsingBase", "IsingCircle", "IsingPeel", "IsingBounds", "IsingClosed", "IsingFront", "IsingAngle", "IsingDerivative", "IsingRemainder", "IsingGap", "IsingConnect", "IsingExample", "IsingThreeCore", "IsingThree", "IsingThreeSharp", "IsingThreeEnd", "IsingMass", "IsingFast"]

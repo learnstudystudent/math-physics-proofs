@@ -1,0 +1,4 @@
+# Only needed for the optional full Python checks. See README.md for Lean.
+sympy==1.14.0
+mpmath==1.3.0
+networkx==3.3

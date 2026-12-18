@@ -1,0 +1,15 @@
+far terms 1011 min 1572864 constant 14024360067072000 degree 17 sum 707194515487954305024
+one terms 126 min 1179648 constant 84934656 degree 15 sum 133485660647424
+two terms 126 min 1572864 constant 9420205071532032 degree 15 sum 4019384469159936000
+three terms 126 min 1572864 constant 1424739110154043392 degree 15 sum 207365793887110238208
+jThree terms 12 min 254803968 constant 4725681010937856000 degree 11 sum 15657564854815690752
+jFour terms 12 min 217055232 constant 2471631053370949632 degree 11 sum 9139121814578921472
+jFive terms 12 min 1189478400 constant 5066907374592000000 degree 11 sum 21775753369078784000
+jSeven terms 12 min 3052142592 constant 3809186010701824000 degree 11 sum 21686076928014520320
+PASS: all eight strictly positive tables; 1437 total nonzero coefficients.
+shifted 0 terms 125 min 48 constant 645504
+shifted 1 terms 126 min 48 constant 2205184
+shifted 2 terms 126 min 12 constant 2809856
+shifted 3 terms 113 min 288 constant 1582080
+shifted 4 terms 102 min 432 constant 331776
+PASS: a lower-memory proof of the far region split into five layers and a square.

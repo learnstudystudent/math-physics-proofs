@@ -1,0 +1,4 @@
+near count 112 min 288768 const 9820764 X^3 6922239600 Y^3 704272392 max_degree 14 sum 14379592963212
+far count 768 min 393216 const 90593427456 X^3 9273659424768 Y^3 840398143488 max_degree 15 sum 406305643900207104
+edge count 125 min 77856768 const 0 X^3 268959744 Y^3 77856768 max_degree 15 sum 1842872669962240
+PASS: two polynomial identities and three positive-coefficient certificates.

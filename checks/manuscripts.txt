@@ -1,0 +1,18 @@
+PASS  SHA-256 for 45 archived files.
+PASS  CSV counts. Rows = 2000, double negatives = 339, pairs = {1: 13, 2: 0, 6: 0}.
+RUN   inward_persistence / threshold.py 12 45
+PASS  threshold.py / c=1000 T=29319240 candidates=(29319239, 29319240) tests(r,sign,precision)=[(13232, -1, 132)]
+RUN   unbounded_switches / verify_covers.py
+PASS  verify_covers.py / PASS  All finite checks. General statements use the written proof.
+RUN   unbounded_switches / build_graph.py
+PASS  build_graph.py / PASS  L = 6 base vertices = 914 edges = 1371 connected lifts tested = 20
+RUN   inward_persistence / verify_all.py
+PASS  verify_all.py / PASS  All nine replay stages completed.
+RUN   inward_persistence / raw45.py
+PASS  raw45.py / PASS  Both unscaled convolution signs at c=45.
+RUN   inward_persistence / last_failure.py --limit 2000
+PASS  last_failure.py / PASS  Last-row check. Frequency limits are proved analytically.
+PASS  Byte-identical 2000-row regeneration, SHA256 9c1e706ad7d71674d768c82f471cd43c2d085bfa7de3d6e09b0a4b1dd810d5fd
+RUN   inward_persistence / audit_sample.py
+PASS  audit_sample.py / PASS  All 2000 threshold and last-failure entries checked independently.
+PASS  All requested checks completed. Analytic proofs require separate reading.

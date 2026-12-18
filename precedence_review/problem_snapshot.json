@@ -1,0 +1,18 @@
+{
+  "commit": "498cfdb26781895238ad56353e8a641e43a99a9e",
+  "sha256": "b75e7c2cf27ff39c351d913085d91c14688c5e0b695b33c652da03d08622aa59",
+  "generated": "2026-12-15T20:03:23Z",
+  "status": "open",
+  "ref": "OP-2912",
+  "added": 1796274506,
+  "statement_sha256": "b8a3b18897becb5ef993a265fcc6774eafe97a34721fad72992d36a65abbe91b",
+  "added_utc": "2026-12-03T05:08:26+00:00",
+  "title": "ising doubled cycle switch crossover asymptotic",
+  "url": "https://github.com/rainwangphy/aftd-platform/blob/498cfdb26781895238ad56353e8a641e43a99a9e/web/data/kb.json.gz",
+  "commit_time_utc": "2026-12-15T20:18:49Z",
+  "query": "literature[].ref == OP-2912",
+  "hash_convention": "sha256 over the gzip bytes and UTF-8 of the JSON-decoded statement field respectively",
+  "second_commit": "64d0033289a4ca46551763c00269efc615bdfcf9",
+  "second_commit_utc": "2026-12-16T05:35:00Z",
+  "second_record_identical": true
+}

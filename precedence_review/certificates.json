@@ -1,0 +1,1493 @@
+{
+  "scalar": {
+    "diagonal_m4_n23_q2": -2999950,
+    "c": 1,
+    "b": 24,
+    "n": 25,
+    "only_negative_index": 38,
+    "coefficients_37_38_39": [
+      151577950994283658148909522223641382858568128,
+      -153608656335180787325808865551032019814444416,
+      5074844544034479907340842680431374937784277440
+    ],
+    "4xz-y^2": 3053342531095965089173584458235592022980222846776175871397528909704083325923511003220148224,
+    "at_q=1": 41527009756998980183011854788676453449591141335693904,
+    "first_row_tested_after_24": 25,
+    "coefficients_1_to_50_at_b25_strictly_positive": true
+  },
+  "covers": {
+    "normalized_connected_assignments": 1250,
+    "joint_spectra": 25,
+    "assignments_are_not_isomorphism_classes": true,
+    "root_variable": "x=cos(t)^2, smaller largest root wins",
+    "polynomial_order": "constant to x^4",
+    "samples": {
+      "2": {
+        "distinct_polynomials": 25,
+        "selected": {
+          "one_twist": {
+            "rank_among_polynomials": 1,
+            "number_of_assignments": 12,
+            "largest_root_bracket": [
+              "0.90495667666978",
+              "0.90495667666979"
+            ],
+            "polynomial": [
+              1458000,
+              -25090560,
+              99090432,
+              -141557760,
+              67108864
+            ],
+            "labels": [
+              "one_twist"
+            ]
+          },
+          "H": {
+            "rank_among_polynomials": 2,
+            "number_of_assignments": 2,
+            "largest_root_bracket": [
+              "0.90923091599339",
+              "0.90923091599340"
+            ],
+            "polynomial": [
+              1822500,
+              -25920000,
+              99532800,
+              -141557760,
+              67108864
+            ],
+            "labels": [
+              "H"
+            ]
+          },
+          "H_prime": {
+            "rank_among_polynomials": 4,
+            "number_of_assignments": 36,
+            "largest_root_bracket": [
+              "0.91530863616739",
+              "0.91530863616740"
+            ],
+            "polynomial": [
+              1684800,
+              -25539840,
+              99237888,
+              -141557760,
+              67108864
+            ],
+            "labels": [
+              "H_prime"
+            ]
+          }
+        },
+        "maximizing_assignments": [
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        ],
+        "all_brackets": [
+          {
+            "rank_among_polynomials": 1,
+            "number_of_assignments": 12,
+            "largest_root_bracket": [
+              "0.90495667666978",
+              "0.90495667666979"
+            ],
+            "polynomial": [
+              1458000,
+              -25090560,
+              99090432,
+              -141557760,
+              67108864
+            ],
+            "labels": [
+              "one_twist"
+            ]
+          },
+          {
+            "rank_among_polynomials": 2,
+            "number_of_assignments": 2,
+            "largest_root_bracket": [
+              "0.90923091599339",
+              "0.90923091599340"
+            ],
+            "polynomial": [
+              1822500,
+              -25920000,
+              99532800,
+              -141557760,
+              67108864
+            ],
+            "labels": [
+              "H"
+            ]
+          },
+          {
+            "rank_among_polynomials": 3,
+            "number_of_assignments": 18,
+            "largest_root_bracket": [
+              "0.91399912410959",
+              "0.91399912410960"
+            ],
+            "polynomial": [
+              1563300,
+              -25263360,
+              99090432,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 4,
+            "number_of_assignments": 36,
+            "largest_root_bracket": [
+              "0.91530863616739",
+              "0.91530863616740"
+            ],
+            "polynomial": [
+              1684800,
+              -25539840,
+              99237888,
+              -141557760,
+              67108864
+            ],
+            "labels": [
+              "H_prime"
+            ]
+          },
+          {
+            "rank_among_polynomials": 5,
+            "number_of_assignments": 72,
+            "largest_root_bracket": [
+              "0.91596589729655",
+              "0.91596589729656"
+            ],
+            "polynomial": [
+              1529280,
+              -25104384,
+              98942976,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 6,
+            "number_of_assignments": 144,
+            "largest_root_bracket": [
+              "0.92338548059297",
+              "0.92338548059298"
+            ],
+            "polynomial": [
+              1587600,
+              -25083648,
+              98795520,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 7,
+            "number_of_assignments": 72,
+            "largest_root_bracket": [
+              "0.92696453109036",
+              "0.92696453109037"
+            ],
+            "polynomial": [
+              1574640,
+              -24959232,
+              98648064,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 8,
+            "number_of_assignments": 36,
+            "largest_root_bracket": [
+              "0.92737023001193",
+              "0.92737023001194"
+            ],
+            "polynomial": [
+              1722060,
+              -25394688,
+              98942976,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 9,
+            "number_of_assignments": 12,
+            "largest_root_bracket": [
+              "0.92780966419269",
+              "0.92780966419270"
+            ],
+            "polynomial": [
+              1632960,
+              -25028352,
+              98648064,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 10,
+            "number_of_assignments": 36,
+            "largest_root_bracket": [
+              "0.92940307556437",
+              "0.92940307556438"
+            ],
+            "polynomial": [
+              1726920,
+              -25415424,
+              98942976,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 11,
+            "number_of_assignments": 6,
+            "largest_root_bracket": [
+              "0.93016008396037",
+              "0.93016008396038"
+            ],
+            "polynomial": [
+              1773900,
+              -25608960,
+              99090432,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 12,
+            "number_of_assignments": 72,
+            "largest_root_bracket": [
+              "0.93140522198570",
+              "0.93140522198571"
+            ],
+            "polynomial": [
+              1574640,
+              -24855552,
+              98500608,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 13,
+            "number_of_assignments": 36,
+            "largest_root_bracket": [
+              "0.93322156533261",
+              "0.93322156533262"
+            ],
+            "polynomial": [
+              1658880,
+              -25097472,
+              98648064,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 14,
+            "number_of_assignments": 72,
+            "largest_root_bracket": [
+              "0.93391997248946",
+              "0.93391997248947"
+            ],
+            "polynomial": [
+              1705860,
+              -25291008,
+              98795520,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 15,
+            "number_of_assignments": 72,
+            "largest_root_bracket": [
+              "0.93404396246002",
+              "0.93404396246003"
+            ],
+            "polynomial": [
+              1632960,
+              -24938496,
+              98500608,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 16,
+            "number_of_assignments": 48,
+            "largest_root_bracket": [
+              "0.93495490787670",
+              "0.93495490787671"
+            ],
+            "polynomial": [
+              1671840,
+              -25125120,
+              98648064,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 17,
+            "number_of_assignments": 24,
+            "largest_root_bracket": [
+              "0.93581196218726",
+              "0.93581196218727"
+            ],
+            "polynomial": [
+              1671840,
+              -25132032,
+              98648064,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 18,
+            "number_of_assignments": 36,
+            "largest_root_bracket": [
+              "0.93623201606652",
+              "0.93623201606653"
+            ],
+            "polynomial": [
+              1701000,
+              -25166592,
+              98648064,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 19,
+            "number_of_assignments": 144,
+            "largest_root_bracket": [
+              "0.93834486545925",
+              "0.93834486545926"
+            ],
+            "polynomial": [
+              1658880,
+              -25000704,
+              98500608,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 20,
+            "number_of_assignments": 72,
+            "largest_root_bracket": [
+              "0.93835716422531",
+              "0.93835716422532"
+            ],
+            "polynomial": [
+              1632960,
+              -24834816,
+              98353152,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 21,
+            "number_of_assignments": 36,
+            "largest_root_bracket": [
+              "0.94063402340461",
+              "0.94063402340462"
+            ],
+            "polynomial": [
+              1679940,
+              -25042176,
+              98500608,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 22,
+            "number_of_assignments": 144,
+            "largest_root_bracket": [
+              "0.94170697710265",
+              "0.94170697710266"
+            ],
+            "polynomial": [
+              1645920,
+              -24876288,
+              98353152,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 23,
+            "number_of_assignments": 16,
+            "largest_root_bracket": [
+              "0.94342382712395",
+              "0.94342382712396"
+            ],
+            "polynomial": [
+              1632960,
+              -24738048,
+              98205696,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 24,
+            "number_of_assignments": 24,
+            "largest_root_bracket": [
+              "0.94423657713428",
+              "0.94423657713429"
+            ],
+            "polynomial": [
+              1632960,
+              -24744960,
+              98205696,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 25,
+            "number_of_assignments": 8,
+            "largest_root_bracket": [
+              "0.94583907908108",
+              "0.94583907908109"
+            ],
+            "polynomial": [
+              1632960,
+              -24758784,
+              98205696,
+              -141557760,
+              67108864
+            ],
+            "labels": []
+          }
+        ]
+      },
+      "5": {
+        "distinct_polynomials": 25,
+        "selected": {
+          "one_twist": {
+            "rank_among_polynomials": 1,
+            "number_of_assignments": 12,
+            "largest_root_bracket": [
+              "0.96503549903909",
+              "0.96503549903910"
+            ],
+            "polynomial": [
+              32801034240000,
+              -453615552000000,
+              1642410000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": [
+              "one_twist"
+            ]
+          },
+          "H_prime": {
+            "rank_among_polynomials": 4,
+            "number_of_assignments": 36,
+            "largest_root_bracket": [
+              "0.96751674671780",
+              "0.96751674671781"
+            ],
+            "polynomial": [
+              33664514457600,
+              -454851072000000,
+              1642500000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": [
+              "H_prime"
+            ]
+          },
+          "H": {
+            "rank_among_polynomials": 8,
+            "number_of_assignments": 2,
+            "largest_root_bracket": [
+              "0.96829455629632",
+              "0.96829455629633"
+            ],
+            "polynomial": [
+              34113075609600,
+              -455569920000000,
+              1642680000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": [
+              "H"
+            ]
+          }
+        },
+        "maximizing_assignments": [
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ]
+        ],
+        "all_brackets": [
+          {
+            "rank_among_polynomials": 1,
+            "number_of_assignments": 12,
+            "largest_root_bracket": [
+              "0.96503549903909",
+              "0.96503549903910"
+            ],
+            "polynomial": [
+              32801034240000,
+              -453615552000000,
+              1642410000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": [
+              "one_twist"
+            ]
+          },
+          {
+            "rank_among_polynomials": 2,
+            "number_of_assignments": 18,
+            "largest_root_bracket": [
+              "0.96643280522355",
+              "0.96643280522356"
+            ],
+            "polynomial": [
+              33227167334400,
+              -454199616000000,
+              1642410000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 3,
+            "number_of_assignments": 72,
+            "largest_root_bracket": [
+              "0.96647657437359",
+              "0.96647657437360"
+            ],
+            "polynomial": [
+              33199994880000,
+              -454089024000000,
+              1642320000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 4,
+            "number_of_assignments": 36,
+            "largest_root_bracket": [
+              "0.96751674671780",
+              "0.96751674671781"
+            ],
+            "polynomial": [
+              33664514457600,
+              -454851072000000,
+              1642500000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": [
+              "H_prime"
+            ]
+          },
+          {
+            "rank_among_polynomials": 5,
+            "number_of_assignments": 144,
+            "largest_root_bracket": [
+              "0.96779648363621",
+              "0.96779648363622"
+            ],
+            "polynomial": [
+              33588172800000,
+              -454540032000000,
+              1642230000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 6,
+            "number_of_assignments": 72,
+            "largest_root_bracket": [
+              "0.96789357434793",
+              "0.96789357434794"
+            ],
+            "polynomial": [
+              33577390080000,
+              -454451904000000,
+              1642140000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 7,
+            "number_of_assignments": 72,
+            "largest_root_bracket": [
+              "0.96808265225634",
+              "0.96808265225635"
+            ],
+            "polynomial": [
+              33577390080000,
+              -454384512000000,
+              1642050000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 8,
+            "number_of_assignments": 2,
+            "largest_root_bracket": [
+              "0.96829455629632",
+              "0.96829455629633"
+            ],
+            "polynomial": [
+              34113075609600,
+              -455569920000000,
+              1642680000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": [
+              "H"
+            ]
+          },
+          {
+            "rank_among_polynomials": 9,
+            "number_of_assignments": 36,
+            "largest_root_bracket": [
+              "0.96897968368639",
+              "0.96897968368640"
+            ],
+            "polynomial": [
+              34036302643200,
+              -455213952000000,
+              1642320000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 10,
+            "number_of_assignments": 12,
+            "largest_root_bracket": [
+              "0.96899904668676",
+              "0.96899904668677"
+            ],
+            "polynomial": [
+              33965568000000,
+              -454968576000000,
+              1642140000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 11,
+            "number_of_assignments": 36,
+            "largest_root_bracket": [
+              "0.96912558713907",
+              "0.96912558713908"
+            ],
+            "polynomial": [
+              34041478348800,
+              -455234688000000,
+              1642320000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 12,
+            "number_of_assignments": 6,
+            "largest_root_bracket": [
+              "0.96918869081684",
+              "0.96918869081685"
+            ],
+            "polynomial": [
+              34079433523200,
+              -455367744000000,
+              1642410000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 13,
+            "number_of_assignments": 72,
+            "largest_root_bracket": [
+              "0.96920348749919",
+              "0.96920348749920"
+            ],
+            "polynomial": [
+              33965568000000,
+              -454902912000000,
+              1642050000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 14,
+            "number_of_assignments": 36,
+            "largest_root_bracket": [
+              "0.96921402696434",
+              "0.96921402696435"
+            ],
+            "polynomial": [
+              33987133440000,
+              -455013504000000,
+              1642140000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 15,
+            "number_of_assignments": 72,
+            "largest_root_bracket": [
+              "0.96927708995323",
+              "0.96927708995324"
+            ],
+            "polynomial": [
+              34025088614400,
+              -455146560000000,
+              1642230000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 16,
+            "number_of_assignments": 48,
+            "largest_root_bracket": [
+              "0.96931315726129",
+              "0.96931315726130"
+            ],
+            "polynomial": [
+              33997916160000,
+              -455035104000000,
+              1642140000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 17,
+            "number_of_assignments": 36,
+            "largest_root_bracket": [
+              "0.96931916274280",
+              "0.96931916274281"
+            ],
+            "polynomial": [
+              34019912908800,
+              -455058432000000,
+              1642140000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 18,
+            "number_of_assignments": 24,
+            "largest_root_bracket": [
+              "0.96932132823927",
+              "0.96932132823928"
+            ],
+            "polynomial": [
+              33997916160000,
+              -455035968000000,
+              1642140000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 19,
+            "number_of_assignments": 72,
+            "largest_root_bracket": [
+              "0.96939138926699",
+              "0.96939138926700"
+            ],
+            "polynomial": [
+              33965568000000,
+              -454835520000000,
+              1641960000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 20,
+            "number_of_assignments": 144,
+            "largest_root_bracket": [
+              "0.96940996069623",
+              "0.96940996069624"
+            ],
+            "polynomial": [
+              33987133440000,
+              -454946976000000,
+              1642050000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 21,
+            "number_of_assignments": 36,
+            "largest_root_bracket": [
+              "0.96947064436258",
+              "0.96947064436259"
+            ],
+            "polynomial": [
+              34003523174400,
+              -454970304000000,
+              1642050000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 22,
+            "number_of_assignments": 144,
+            "largest_root_bracket": [
+              "0.96950678671955",
+              "0.96950678671956"
+            ],
+            "polynomial": [
+              33976350720000,
+              -454858848000000,
+              1641960000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 23,
+            "number_of_assignments": 16,
+            "largest_root_bracket": [
+              "0.96958731566255",
+              "0.96958731566256"
+            ],
+            "polynomial": [
+              33965568000000,
+              -454768992000000,
+              1641870000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 24,
+            "number_of_assignments": 24,
+            "largest_root_bracket": [
+              "0.96959547588886",
+              "0.96959547588887"
+            ],
+            "polynomial": [
+              33965568000000,
+              -454769856000000,
+              1641870000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          },
+          {
+            "rank_among_polynomials": 25,
+            "number_of_assignments": 8,
+            "largest_root_bracket": [
+              "0.96961179376061",
+              "0.96961179376062"
+            ],
+            "polynomial": [
+              33965568000000,
+              -454771584000000,
+              1641870000000000,
+              -2193750000000000,
+              976562500000000
+            ],
+            "labels": []
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,512 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\definecolor{ink}{HTML}{1C3043}
+\definecolor{sea}{HTML}{006962}
+\definecolor{mid}{HTML}{42596E}
+\definecolor{purple}{HTML}{684698}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{mid}\sffamily \runningtitle}
+\fancyhead[R]{\footnotesize\color{sea}\sffamily ANONYMOUS MANUSCRIPT}
+\fancyfoot[L]{\footnotesize\color{mid}\sffamily Public research draft \enspace $\cdot$ \enspace December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{mid}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt plus .6pt minus .6pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{8pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 1pt minus 2pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\headtitle}[3]{%
+ \noindent{\sffamily\small\bfseries\color{sea}#1}\par
+ \vspace{4pt}\noindent{\raggedright\color{ink}\bfseries \fontsize{21}{23}\selectfont #2\par}
+ \vspace{5pt}\noindent{\small\itshape Anonymous}\par\vspace{10pt}
+ \noindent\textbf{\color{sea}Abstract.}\enspace #3\par\vspace{3pt}}
+
+\newcommand{\runningtitle}{First Lee--Yang zeros of optimal connected covers}
+\newcommand{\sg}{\sigma}
+\newcommand{\arccot}{\operatorname{arccot}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\tcrit}{\tau}
+\hypersetup{pdftitle={Prescribed changes of the optimal cover for the first Lee-Yang zero},pdfauthor={Anonymous}}
+\begin{document}
+\headtitle{STATISTICAL MECHANICS \enspace / \enspace GRAPH COVERINGS}
+{Prescribed changes of the optimal cover\\ for the first Lee--Yang zero}
+{Among connected covers of a fixed degree, which one has the latest first positive Lee--Yang zero? We prove that the answer can follow any prescribed finite sequence as a common ferromagnetic coupling increases. A single finite simple planar cubic base realizes the sequence simultaneously in every degree from two to a prescribed bound. On a compact interval sufficiently far into the low-temperature regime each exchange occurs once, transversely, in a specified open window. Only two classes tie there. The construction encodes order through two-terminal Ising correlations, excludes all other wirings by a bound on a marked-spin polynomial, and transfers the comparison to uniform field by attaching a large planar graph. Control of a first derivative prevents additional exchanges.}
+\noindent{\small\textbf{Keywords.} Ising model, Lee--Yang zeros, graph covers, planar cubic graphs, extremal problems.}
+
+\section{An inverse problem for the leading zero}
+For a finite graph $G$ and $\beta>0$ write
+\begin{equation}\label{eq:z}
+ Z_G(t,\beta)=
+ \sum_{\sg\in\{-1,1\}^{V(G)}}\exp\left(\beta\sum_{xy\in E(G)}\sg_x\sg_y+
+                  \ii t\sum_{x\in V(G)}\sg_x\right),
+ \qquad u=\tanh\beta .
+\end{equation}
+Let $\tau_G(u)$ be the least positive zero in $t$. All edges and all sites have the same parameters. In the circle coordinate $\exp(2\ii t)$ the angle is twice ours. The Lee--Yang theorem \cite{lee} gives real field zeros in this parametrization. We recall the facts we need below.
+
+A $d$-sheeted cover replaces every vertex by a fibre of $d$ vertices and every edge by a perfect matching of the two fibres. We identify covers by isomorphisms over $G$. Write $\mathcal C_d(G)$ for the finite set of connected classes, and put
+\[
+ \mathcal A_d(G,u)=
+ \operatorname*{arg\,max}_{Y\in\mathcal C_d(G)} \tau_Y(u).
+\]
+Throughout, an exchange means an actual change of the maximizing class as $u$ increases. Our examples have bridges. Planarity is required of the base alone.
+
+\begin{theorem}[Prescribed order]\label{thm:main}
+Fix an integer $D\ge2$. Put $\delta_D=10^{-6}/D^3$. Choose any nondegenerate compact interval $I\subset(1-\delta_D,1)$, a nonempty finite word $j_0j_1\ldots j_m$ with adjacent letters distinct, and $m$ ordered open windows $W_1,\ldots,W_m$ with disjoint closures inside $\operatorname{int} I$.
+
+There is a finite simple connected planar cubic graph $G$ with a designated edge $e_j$ for each distinct letter. For every $2\le d\le D$, let $Y_{j,d}$ use a $d$-cycle on $e_j$ and identity matchings on every other edge. These are connected covers. There are points $v_{\ell,d}\in W_\ell$ such that the unique maximizer runs through
+\[
+ Y_{j_0,d},\,Y_{j_1,d},\,\ldots,\,Y_{j_m,d}
+\]
+in that order, changing exactly at the $v_{\ell,d}$. At each such point precisely the two adjacent classes maximize and their derivatives in $u$ differ. There are no further ties for the maximum on $I$.
+\end{theorem}
+
+The choice of $\delta_D$ is deliberately conservative. The proof of the stated value uses Watanabe's pin-phase inequality \cite[Lemma 11.2(iv)]{wat}. Section~\ref{sec:independent} gives a separate proof for a smaller explicit interval using only the elementary arguments in this paper. A common graph and common windows do not entail identical crossing coordinates across degrees. The statement allows a label to return arbitrarily often. The restriction to windows is natural since finite graphs only give countably many isolated crossing locations.
+
+\begin{corollary}\label{cor:unbounded}
+For every fixed $d\ge2$, there is no finite bound, independent of the order of the base, on the number of changes of the maximizing connected $d$-cover, even on simple planar cubic bases. Two specified single-edge cyclic covers can alternate as the only winners arbitrarily many times on a compact interval.
+\end{corollary}
+\begin{proof}
+Use a word alternating two letters. Distinct winning letters cannot even be isomorphic as abstract lifts, since at some parameter their first zeros differ. This also prevents their identification by a base automorphism.
+\end{proof}
+
+\subsection{Context and contribution}
+Watanabe's covering conjecture \cite[Conjecture 1]{wat} compares a lift with its base. Our question compares different lifts of the same base. It is compatible with strict comparison with the base at every coupling. A maximum over double covers occurs in \cite[Corollary 4.12]{wat}. Example 13.5 there treats local changes of wiring. Problem OP-2912 in the AFTD register \cite{aftd} records a pairwise reversal on a doubled cycle. A public computation for $K_{3,4}$ \cite{k34} reports one maximizing orbit for all positive uniform couplings. The temperature reversal of a count of earlier zeros \cite{he} concerns a different observable.
+
+Related crossings occur in reliability \cite{kelmans,brown}, including optimal tree roots \cite{gj} and communication protocols \cite{kp}. On a tree the expected size of a root's open cluster at edge probability $u$ equals its zero-field susceptibility. Related Ising results give susceptibility bounds \cite{cx} and prescribe motion of higher zeros \cite{motion}. Our task requires ordering the first zeros while excluding all other connected covers. Watanabe's Appendix A transports specified lifts through large cubic blocks. We need a construction that excludes every unintended lift of the new blocks. We use a spherical dual graph with short facial generators. Its role is to concentrate the field and to make any internal change of sheets costly.
+
+\subsection{Order of construction}
+First we study the zero-field measure of a graph with marked vertices. The relevant number is the largest root of a degree-$d$ polynomial. We then build an exterior consisting of a tree and rings. Integer multiplicities in the rings encode the word. A long common path ensures a strict gap to all unwanted exterior wirings. Only after the exterior has been fixed do we enlarge the planar part carrying most of the spins. This order of choices allows very small positive gaps and gives no economical bound on the size of the graph.
+
+\section{Marked spins and a correlation bound}\label{sec:marked}
+
+Let $\E$ denote expectation at zero field on a finite Ising graph with positive couplings. Given distinct marks $z_1,\ldots,z_d$, write
+\[
+ p(x_1,\ldots,x_d)=\E\prod_{a=1}^d(x_a+\ii\sg_{z_a}),\qquad
+ p(x)=p(x,\ldots,x),\qquad c_{ab}=\E\sg_{z_a}\sg_{z_b}.
+\]
+The following special case of \cite[Lemmas 11.12 and 11.13]{wat} uses the star as the comparison forest. We include a proof by partial fractions, along with the simplicity needed for varying $u$. For simplicity of field zeros see also \cite{ng,wat}.
+
+\begin{lemma}\label{lem:row}
+The monic polynomial $p(x)$ has real roots. On a connected graph all of them are simple. If $R$ denotes its largest root, then
+\begin{equation}\label{eq:row}
+ R^2\ge\max_{a}\sum_{b\ne a} c_{ab},\qquad
+ \E e^{\ii\theta\sum_a\sg_{z_a}}=\sin^d\theta\,p(\cot\theta).
+\end{equation}
+The trigonometric identity is interpreted by continuity at multiples of $\pi$. In particular the first positive zero in the marked angle is $\arccot R$, using values in $(0,\pi)$.
+\end{lemma}
+\begin{proof}
+Give a negative spin activity $w_v$ and a positive spin activity one. The edge factor on separate incidence variables is $1+q(s+t)+st$ with $q=e^{-2\beta_e}<1$. It does not vanish in the open bidisc, since $|1+qs|^2-|q+s|^2=(1-q^2)(1-|s|^2)>0$. Contraction
+$A+Bs+Ct+Dst\mapsto A+Dw$ preserves open polydisc nonvanishing. Indeed, with other variables fixed there, the diagonal polynomial in $s=t$ has no zero of modulus less than one. Thus $A\ne0$ and $|D|\le|A|$, by the product of its roots when $D\ne0$. Repeated contractions enforce consistency of incident spins. An isolated vertex contributes $1+w_v$.
+
+For a connected graph, nonvanishing holds also if all $|w_v|\le1$ and one $|w_v|<1$. Write the polynomial as $A+w_v B$ at that vertex. The interior result and continuity give $|B|\le|A|$. Up to a positive constant $A$ is the partition polynomial of the graph with $v$ removed, each neighboring activity reduced by the corresponding factor $q$. Each component has such a neighbor. Induction starting with a single vertex gives $A\ne0$.
+
+At a mark take $w_a=(x_a-\ii)/(x_a+\ii)$, multiplying by $(x_a+\ii)$, and set other activities equal to one. The result, after normalization, is the polynomial above. On a connected graph it is nonzero whenever the $x_a$ are in the closed upper half-plane and at least one is interior. This gives open-half-plane stability for general graphs by factorization. Spin reversal makes the diagonal real and gives $p(-x)=(-1)^d p(x)$, proving real-rootedness and symmetry. The trigonometric identity follows directly.
+
+Let $p_{-a}(x)$ omit one marked factor with the same spin law. For $\operatorname{Im} z>0$, stability applied to the remaining marks gives $p_{-a}(z)\ne0$. The zero in $w$ of $p(z)+(w-z)p_{-a}(z)$ lies outside the open upper half-plane. Hence $p_{-a}(z)/p(z)$ has negative imaginary part there. At any pole the leading Laurent term is $b r^{-k}e^{-\ii k\phi}$ on an upper semicircle, with $b$ real and nonzero. The sign forces $k=1$ and $b>0$. On a connected graph a real root of $p$ cannot be shared by $p_{-a}$, since selecting $w=\ii$ in the affine expression gives a nonzero value. This proves simplicity.
+
+After cancellation, expansion at infinity yields
+\[
+ \frac{p_{-a}(z)}{p(z)}
+ =\sum_\nu\frac{\alpha_\nu}{z-r_\nu}
+ =\frac1z+\frac{\sum_{b\ne a}c_{ab}}{z^3}+O(z^{-5}).
+\]
+Indeed $[z^{d-2}]p=-\sum_{a<b}c_{ab}$. Since $\alpha_\nu>0$, $\sum\alpha_\nu=1$ and $|r_\nu|\le R$, comparison of the third coefficients gives \eqref{eq:row}.
+\end{proof}
+
+\paragraph{Zero-field facts.}
+All spin-product expectations are nonnegative and pair correlations cannot increase on deleting edges. For clarity, expand each Boltzmann factor as
+\[
+ e^\beta\big(1-p_0+p_0{\bf1}_{\sg_x=\sg_y}\big),\qquad p_0=1-e^{-2\beta}.
+\]
+The random-cluster law on edge sets has independent Bernoulli weights tilted by $2^{\#\text{components}}$. Conditional on the bonds, give components independent fair signs. Spin products have conditional means zero or one, and pair correlations are connection probabilities. A bond given the others opens with probability $p_0$ if its endpoints are already joined, and $p_0/(2-p_0)=u$ otherwise. Thus this law dominates independent $u$-bonds, by sequential exposure. It is monotone under edge addition, for example by coupling single-bond updates with the same uniforms and keeping absent edges closed in the smaller graph. The finite updates converge to their stationary laws by irreducibility and aperiodicity. See \cite{grimmett,gks}.
+
+At zero field a two-terminal network reduces to a constant times $1+a ss'$ at terminal spins $s,s'$, where $a$ is their correlation. In series the parameters multiply, and in parallel the result is $(a+b)/(1+ab)$, by summation and multiplication of these factors \cite{tutte}. A network attached at only one vertex contributes a constant. We use these reductions at zero field throughout.
+
+\section{The exterior and its competing covers}\label{sec:exterior}
+
+Take a full rooted binary tree of height $H\ge1$ with root $z$, and $q=2^H$ leaves, called docks. Each dock receives a ring, using both of its remaining incidences. The root has degree two until Section~\ref{sec:reservoir}. A \emph{cap} consists of $K_4$ with one edge subdivided once, attached by an edge from the subdivision point to a vertex needing one extra neighbor. A cell $B_k$, $k\ge2$, consists of two internally disjoint paths of length $k$ between two ports, with one cap on every internal vertex. Its ports have degree two.
+
+On ring $j$, take a list of cells and then $n\ge2$ individual capped vertices. Join successive pieces by single edges, starting at the dock and ending there. A cell is entered at its left port and left at its right. An individual capped vertex is both entry and exit. There is a common $n$ for all rings. This construction is simple even for the empty list. The ports of a cell can be drawn on a common outer face by placing the pendant caps in small neighborhoods of the paths. Each ring can be embedded at its own leaf without intersections. All vertices other than $z$ are trivalent. Figure~\ref{fig:parts} illustrates these conventions.
+
+\begin{figure}[htbp]
+ \centering\includegraphics[width=\linewidth]{cover-structure.pdf}
+ \caption{The base and its two-terminal pieces. In (a) each loop symbol denotes an entire ring. In (b) squares are cells and dots on the return path are capped sites. In (c) the small flags denote copies of the cap drawn at right. The exterior omits the large part joined to $z$ by one edge.}
+ \label{fig:parts}
+\end{figure}
+
+If the list has $m_{jk}$ cells of type $B_k$, the transmission of the ring cut at the dock is
+\begin{equation}\label{eq:P}
+ f_k(u)=\frac{2u^{k+1}}{1+u^{2k}},\qquad
+ P_j=u^{n+1}\prod_{k\ge2} f_k^{\,m_{jk}} .
+\end{equation}
+Indeed, a cap contributes a constant. Both paths have transmission $u^k$, and $f_k$ includes one connector. All transmissions lie strictly between zero and one. For fixed lists on $I$ we have $P_{\max}=\max_jP_j\to0$ uniformly as $n\to\infty$. Put $P_{\min}=\min_jP_j$.
+
+\paragraph{Equivalence and connectivity.}
+Orient each edge and assign it a permutation of sheets, inverted on reversal. Changing the numbering in each fibre can make all labels on a fixed spanning tree identities. The residual action is simultaneous conjugation. Reachable sheets over one vertex form the orbits of permutations of its closed walks, so connectivity amounts to transitivity \cite{gross}. A restriction to a connected piece is \emph{trivial} if it is a disjoint union of copies, equivalently all its closed walks have identity permutation. In a \emph{clean} exterior all cells, including their caps, and all caps of the $n$ separate sites have trivial restrictions. In this case the only data up to conjugation are one permutation $\pi_j$ around each ring. One can place it on the last edge returning to the dock. We call a class \emph{cyclic at $j$} if $\pi_j$ is a $d$-cycle and all other permutations are identities.
+
+For a connected lift $Y$ of the exterior let $R_Y$ denote the largest root in Lemma~\ref{lem:row}, marking exactly the $d$ copies of $z$. Write
+\[
+ b=u^H,\qquad c_d=\cos\frac{\pi}{2d},\qquad
+ \eta_d=1-\frac1{2d^2},\qquad \gamma_d=\frac{c_d^2+\eta_d}2 .
+\]
+We have $c_d^2<\gamma_d<\eta_d$ since $\sin(\pi/(2d))\ge1/d$. Also $u^{6d-1}>\eta_d$ for $2\le d\le D$ by Bernoulli's inequality.
+
+\begin{proposition}[Strict exterior comparison]\label{prop:outside}
+Fix $I,H$ and the lists of cells. For all sufficiently large $n$, simultaneously on $I$ and for $2\le d\le D$, the minimizers of $R_Y$ are exactly the cyclic classes at rings of minimum $P_j$. For those classes the value tends uniformly to zero as $n$ grows. Every connected class other than a cyclic class at one ring satisfies
+\begin{equation}\label{eq:exclude}
+ R_Y^2 \ge 4\gamma_d b^2 P_{\min}.
+\end{equation}
+\end{proposition}
+
+\subsection{Clean exteriors}
+Summing out the clean rings leaves $d$ independent copies of the tree reweighted by the factors
+\[
+ 1+P_j s_{j,i}s_{j,\pi_j(i)}\qquad(1\le j\le q,\ 1\le i\le d),
+\]
+where $s_{j,i}$ is a dock spin. Ignore fixed points, which contribute constants. On the sheets put an undirected edge for each remaining ordered pair $i\to\pi_j(i)$, retaining multiplicity. This multigraph is connected and every moved sheet contributes two incidences per permutation that moves it. If all degrees are two, the nonempty supports are disjoint and connectedness forces a single $d$-cycle at one ring. Otherwise some vertex has degree at least four.
+
+For a vertex $i$ of degree at least four, expand the numerator of each correlation of $z_i$ with $z_\ell$, $\ell\ne i$. Keep the linear terms for the edges joining these sheets. Each gives $b^2 P_j$ by independence and the two paths of length $H$. Every omitted term is nonnegative, and the common denominator is at most $(1+P_{\max})^{dq}$. Thus \eqref{eq:row} gives
+\[
+ R_Y^2\ge\frac{4b^2P_{\min}}{(1+P_{\max})^{dq}},
+\]
+which implies \eqref{eq:exclude} for large $n$.
+
+In a cyclic class at $j$ let $P=P_j$. Conditional on the active dock spins $s_i$, the central spins are independent with means $b s_i$. The marked polynomial is a positive constant times
+\[
+ \sum_{s_1,\ldots,s_d}\prod_{i=1}^d(x+\ii b s_i)(1+P s_i s_{i+1})
+ =\tr(T^d),\qquad T_{s,s'}=(x+\ii b s)(1+Pss'),
+\]
+where $s_{d+1}=s_1$. Both factors are present for $d=2$. We have $\tr T=2(1+P)x$ and $\det T=4P(x^2+b^2)$. The two-by-two trace recurrence expresses the right side as $2(\det T)^{d/2}$ times the Chebyshev polynomial of degree $d$ evaluated at $(1+P)x/(2\sqrt{P(x^2+b^2)})$. The argument is strictly increasing through $[-1,1]$. The largest root is
+\begin{equation}\label{eq:cyclic}
+ R_{j,d}=\frac{2b c_d\sqrt{P_j}}{\sqrt{(1+P_j)^2-4c_d^2P_j}}.
+\end{equation}
+At fixed $u$ this has positive derivative in $P_j$, since the derivative of $P/((1+P)^2-4c_d^2P)$ is $(1-P^2)/((1+P)^2-4c_d^2P)^2$. Consequently a cyclic class at a ring of minimum transmission has $R_{j,d}^2<4\gamma_d b^2P_{\min}$ for large $n$ uniformly. It remains to exclude changes of sheets inside individual pieces.
+
+\subsection{Excluding every internal change of sheets}\label{sec:cap}
+By deleting edges we may retain just one ring and the $d$ disjoint paths from its dock copies to the root copies. Any off-diagonal dock correlation is multiplied by $b^2$ at the root. If a cell has a nontrivial restriction, two lifts of its left port are joined within the lifted cell. Lift the same fixed path from that port back to the dock through the list in both sheets. The dock endpoints are distinct, since every path induces a bijection of fibres. The resulting walk has length bounded independently of $n$, even if previous cells are nontrivial. Independent bond domination gives a positive uniform lower bound for the correlation. This implies \eqref{eq:exclude} for large $n$.
+
+Now suppose all cells are trivial but a cap at one of the $n$ separate sites is nontrivial. Keep that cap and delete all other caps on these separate sites. The two arms from dock to selected site have transmissions $a,a'>0$, with $aa'=P_j=P$. Index the site spins according to arrival from the two arms, as $L_i$ and $R_i'$. They are the same set in two orders, so $L_k=R'_{f(k)}$ for a permutation $f$. Use $\E_0$ for the isolated lifted sites with the selected caps and their attaching edges. The spins at the dock enter through two factors $(1+a s_iL_i)(1+a's_iR'_i)$ per index. Summing them out gives the dock correlation $d_{ij}$ for $i\ne j$ as
+\[
+ d_{ij}=
+ \frac{\E_0[(aL_i+a'R'_i)(aL_j+a'R'_j)
+           \prod_{k\ne i,j}(1+P L_k R'_k)]}
+      {\E_0\prod_k(1+P L_k R'_k)} .
+\]
+All terms of the expanded numerator have nonnegative expectation. In particular
+\begin{equation}\label{eq:dock}
+ (1+P)^d d_{ij}\ge
+ a^2\E_0 L_i L_j+(a')^2\E_0 R'_i R'_j+
+ P\E_0(L_iR'_j+L_jR'_i).
+\end{equation}
+
+Two distinct site lifts in a pair $A$ are joined through the selected cap. The subsystem has $6d$ vertices. A path gives correlation at least $u^{6d-1}>\eta_d$ for this pair in the $L$ labeling, and for $A'=f(A)$ in the $R'$ labeling. In units of $\eta_d P$ on the right of \eqref{eq:dock}, the first two terms contribute at least $\lambda=a/a'$ to the row of each member of $A$ and $1/\lambda$ to each member of $A'$, respectively. In addition, every distinct ordered nonloop pair in
+\[
+ \{(k,f(k)):1\le k\le d\}\ \cup\ (A\times A')
+\]
+contributes at least one to the row of each endpoint. Both orientations count if both occur, since the last two summands in \eqref{eq:dock} are separate.
+
+If the pairs intersect, a shared vertex has an incoming and an outgoing nonloop pair in $A\times A'$. Its row is at least $\lambda+\lambda^{-1}+2\ge4$. If they are disjoint and $\lambda\ge1$, a member $k$ of $A$ has two outgoing terms to $A'$ and an incoming term from $f^{-1}(k)\ne k$. Its row is at least $\lambda+3\ge4$. For disjoint pairs and $\lambda<1$, take a member of $A'$ and reverse the count. Thus the maximum dock row is at least $4\eta_d P/(1+P)^d$. As $P_{\max}\to0$, deletion monotonicity, the paths to the root and \eqref{eq:row} give \eqref{eq:exclude}. This completes the proof of Proposition~\ref{prop:outside}. \hfill$\square$
+
+\section{Encoding the order of the winners}\label{sec:word}
+
+Choose $H$ large enough for the distinct letters, one per dock. Write $X=u^2$ and select rational $\xi_\ell$ in the image of $W_\ell$ under this map. For each used label put
+\begin{equation}\label{eq:score}
+ Q_j(X)=s_j\prod_{\ell:\ j\in\{j_{\ell-1},j_\ell\}}(X-\xi_\ell).
+\end{equation}
+The sign $s_j\in\{-1,1\}$ is chosen to give a negative value on the first interval only for $j_0$. Unused labels have $Q_j=1$. Each knot flips exactly the outgoing and incoming signs. Thus between knots the designated polynomial is the unique negative one. At a knot the indicated pair vanish with nonzero opposite derivatives, and all others are positive. Clear denominators with one positive multiplier and write $Q_j=\sum_{\ell=0}^m q_{j\ell} X^\ell$, $q_{j\ell}\in\ZZ$, for the rescaled polynomials.
+
+Put $F_k=\log f_k$ with $f_k$ from \eqref{eq:P}. Its second difference
+\[
+ D_k=F_k-2F_{k+1}+F_{k+2}
+     =-\log(1+X^k)+2\log(1+X^{k+1})-\log(1+X^{k+2})
+\]
+removes both affine terms in $k$. For each fixed $\ell$,
+\begin{equation}\label{eq:limit}
+ -\frac{D_{K+\ell}}{X^K(1-X)^2}\ \longrightarrow\ X^\ell
+       \quad\text{in }C^1(X(I))\quad(K\to\infty).
+\end{equation}
+Indeed $-D_k=X^k(1-X)^2+O(X^{2k})$, with derivative error $O((k+2)X^{2k-1})$. After division and differentiation the errors vanish uniformly since $X(I)$ is compact in $(0,1)$.
+
+Write $-\sum_\ell q_{j\ell} D_{K+\ell}=\sum_k v_{jk} F_k$. The integer vector $v_{j\cdot}$ can have negative entries. At each $k$ add a common integer $b_k=\max(0,-\min_jv_{jk})$ and take $m_{jk}=v_{jk}+b_k$ cells. Then
+\begin{equation}\label{eq:encoded}
+ \frac{\log P_j-(n+1)\log u-\sum_k b_kF_k}{X^K(1-X)^2}
+ \ \longrightarrow\ Q_j(X)\quad\text{in }C^1(X(I)).
+\end{equation}
+Subtraction and division are common to all labels, and the divisor is positive. In fact all lists have the same number of cells and the same sum of lengths $k$ counted with multiplicity, since second differences annihilate constants and linear functions.
+
+We record the stability argument twice used here. Around each knot choose a small closed interval inside its window. The two relevant scores are strictly below every other score on that interval, their difference has derivative of fixed nonzero sign, and their difference at the endpoints has opposite signs. Off the interiors of these intervals the unique winner has a uniform gap by compactness. These strict conditions persist under small $C^1$ perturbations. Hence for large finite $K$ the $P_j$ have just the prescribed changes of minimum, independently of $n$. Fix $K$ and the lists. Now fix $n$ large enough for Proposition~\ref{prop:outside}. By \eqref{eq:cyclic} the same transverse exchanges hold among the smallest marked roots for every indicated $d$. At a tie the derivative from the common $b$ cancels.
+
+\begin{example}\label{ex:word}
+For the word $A,B,A,C$ take three knots $\xi_1<\xi_2<\xi_3$. Before clearing denominators one may use
+\[
+ Q_A=(X-\xi_1)(X-\xi_2)(X-\xi_3),\qquad
+ Q_B=(X-\xi_1)(X-\xi_2),\qquad Q_C=\xi_3-X.
+\]
+A fourth leaf can carry the constant one. The same occurrence of $A$ is used twice, so its optimizing cover returns. Figure~\ref{fig:word} shows the sign argument. Only the sign of the selected score and its separation from the others are used.
+\end{example}
+\begin{figure}[htbp]
+ \centering\includegraphics[width=.96\linewidth]{word-example.pdf}
+ \caption{Example~\ref{ex:word} in an increasing affine coordinate on $X(I)$. The curves are the polynomial scores, rescaled by positive factors for readability. The diagram represents the encoding step.}
+ \label{fig:word}
+\end{figure}
+
+\section{A planar graph carrying the uniform field}\label{sec:reservoir}
+
+We now attach a graph to $z$ by one bridge. Call this graph $R_L$ and its port $r$. The full base is $G$. The designated cyclic covers are trivial over $R_L$. Competing connected covers may restrict nontrivially to $R_L$, and we must exclude all of them.
+
+\subsection{Construction and two-point estimate}
+Triangulate the surface of the cube $[0,L]^3$, $L\ge3$ an integer, by cutting each unit square along one diagonal. The spherical dual has one vertex per triangle. It is cubic and simple since distinct triangles share at most one side and each triangle has three distinct neighbors. Subdivide one dual edge once to make the port $r$. Then
+\[
+ M=|V(R_L)|=12L^2+1.
+\]
+The dual $D_L$ of $R_L$ is the triangulation with one duplicated edge. Its maximum degree, counting multiplicity, is at most nine. Its edges can be embedded with span at most two in each coordinate. For instance embed the primal using triangle centroids and edge midpoints and draw the two duplicate arcs on opposite sides of the original edge, each crossing one half of the subdivided edge. This also bounds every face length of $R_L$ by nine. The bridge to $z$ is drawn in a face incident to $r$. Consequently $G$ is planar, simple, connected and cubic.
+
+\begin{lemma}\label{lem:geo}
+For independent bonds of density at least $u^d$ on $R_L$, any two vertices fail to connect with probability at most
+\begin{equation}\label{eq:geo}
+ \epsilon_d=2\sum_{\ell\ge2}(4\ell+5)^3[9(1-u^d)]^\ell
+ \ \le\ 10^6d^2(1-u)^2 .
+\end{equation}
+The bound is uniform in $L$ and holds for $1\le d\le D$ in the interval of Theorem~\ref{thm:main}.
+\end{lemma}
+\begin{proof}
+When $v$ and $w$ are disconnected, take the open component of $v$. Its boundary edges are closed. In the dual they form an even subgraph, since each facial boundary changes sides an even number of times. Decompose it into simple cycles, allowing a digon. If the two vertices are separated, a primal path between them has an odd total number of crossings, so a dual cycle separates them.
+
+A cycle of length $\ell$ has coordinate spans at most $2\ell$. Enlarge its bounding box by one on each side. If $L>2\ell+2$, a face from each opposite pair of cube faces misses the enlarged box. The three chosen faces meet. The complement of the box on the surface is connected, since a point outside can keep a coordinate witnessing this fact and one boundary coordinate fixed and move another coordinate to the chosen face in that direction. A separating cycle therefore has one of the two given vertices in the enlarged box. Every vertex of that cycle lies within sup distance $2\ell+2$ of this point. For $L\le 2\ell+2$ the same distance estimate is automatic.
+
+There are at most $2(4\ell+5)^3$ possible starting vertices and at most $9^\ell$ walks from each. This gives the series. The ratio of consecutive terms is at most $(17/13)^3\,9d(1-u)<1/2$. Twice the first term is at most $4\cdot13^3\cdot9^2d^2(1-u)^2$, proving the bound.
+\end{proof}
+
+\subsection{An early zero for an internally nontrivial lift}\label{sec:early}
+
+For a vertex $v$ of a connected graph $B$ define its zero-field susceptibility by $\chi_v=\sum_w\E_B\sg_v\sg_w$. We use the following consequence of \cite[Lemma 11.2(i),(iv)]{wat}:
+\begin{equation}\label{eq:chi}
+ \tau_B\le \frac{\pi}{2\chi_v}.
+\end{equation}
+Indeed, up to the first zero, the argument $\psi_v(t)$ of the sum with $\sg_v=+1$, continuous from zero, is below $\pi/2$ because its real part is $Z_B(t,\beta)/2>0$. The field vector is in the first zero-free region. The cited inequality bounds each angular partial derivative of $\psi_v$ from below by the corresponding zero-field correlation, with derivative one at $v$ itself. Integrate $\psi_v'(t)\ge\chi_v$.
+
+A nontrivial restriction to $R_L$ has a face whose closed walk acts nontrivially on the sheets. To see this, trivialize a spanning tree. The remaining dual edges form a tree of faces by Euler's formula and absence of a dual cycle missing the primal tree. If all facial products were identities, peeling leaves in the dual tree would force all remaining permutations to be identities.
+
+Fix a lift $v$ of a vertex $v_0$ moved by this facial walk. Couple the full lifted graph's bonds at zero field above independent $u$-bonds as in Section~\ref{sec:marked}. In $R_L$ retain edges all of whose $d$ lifts are open in the independent sample. This is independent percolation of density $u^d$. For each vertex $w$ of $R_L$, the probability that the entire face is open and that $v_0$ connects to $w$ is at least $1-9d(1-u)-\epsilon_d$. On that event two distinct lifts of $v_0$ are joined to $v$. Transport along a path to $w$ gives two distinct lifts of $w$ in the same component. Taking expectations,
+\[
+ \chi_v\ge 2M(1-9d(1-u)-\epsilon_d)>\tfrac32 M.
+\]
+This covers disconnected restrictions to $R_L$ as well. For every connected full lift with such a restriction, \eqref{eq:chi} yields
+\begin{equation}\label{eq:early}
+ \tau<\frac{\pi}{3M}.
+\end{equation}
+
+\subsection{A common phase for the trivial restriction}\label{sec:phase}
+When the restriction to $R_L$ is trivial, its copies and their bridges can be numbered to match the sheets at $z$. The full lift is connected precisely when its exterior is connected. This extension is unique up to equivalence. On one isolated copy put
+\[
+ X_L=\frac{\sg_r}{M}\sum_{v\in R_L}\sg_v,\qquad -1\le X_L\le1.
+\]
+The cluster representation and Lemma~\ref{lem:geo} give
+$\E|1-X_L|=1-M^{-1}\sum_v\E\sg_r\sg_v\le\epsilon_1$. Write $h=Mt$. Summing the copy and bridge at fixed central spin $s=\pm1$, including the central field, gives, up to $Z_{R_L}(0,\beta)\cosh\beta$,
+\begin{align}
+ w_s(h)&=e^{\ii s h/M}\big(\E\cos(hX_L)+\ii s u \E\sin(hX_L)\big)
+        =\rho_L(h)e^{\ii s\theta_L(h)} . \label{eq:weight}
+\end{align}
+Indeed the Boltzmann factor of the bridge, after division by $\cosh\beta$, is $1+us\sg_r$, and odd parts vanish by spin reversal. All these functions may also depend on $\beta$.
+
+Take $\theta_L(0)=0$ continuously and put $g=\E\cos(hX_L)+\ii u\E\sin(hX_L)$. On $0\le h\le2$,
+\[
+ |g-e^{\ii h}|\le2\epsilon_1+1-u,\qquad
+ |g_h-\ii e^{\ii h}|\le3\epsilon_1+1-u.
+\]
+Consequently $\rho_L>0.999$ and
+\[
+ \left|\partial_h\theta_L-1-M^{-1}\right|
+ \le\frac{5\epsilon_1+2(1-u)}{1-2\epsilon_1-(1-u)}<10^{-5}.
+\]
+For sufficiently large $L$, $\theta_L(\pi/3)<1.1$ and the phase has a smooth inverse $h_L(\theta,\beta)$ on $0\le\theta\le\pi/2$. We must control the dependence of this inverse on the coupling. Pointwise approximation would give no bound on additional crossings.
+
+\begin{lemma}\label{lem:energy}
+On the isolated graph $R_L$ at zero field,
+$\Var_\beta(\mathcal E)=O(M)$ uniformly in $u\in I$, where
+$\mathcal E=\sum_{xy\in E(R_L)}\sg_x\sg_y$.
+Consequently $h_L(\theta,\beta)/M\to0$ in $C^1([0,\pi/2]\times I)$, upon changing variables between $\beta$ and $u$.
+\end{lemma}
+\begin{proof}
+Put $x=e^{-2\beta}$. For a subgraph $B$ induced in $D_L$ write
+$Q(B;x)=\sum_{A\subseteq E(B),\ \partial A=\varnothing} x^{|A|}$, with $\partial A$ the set of odd-degree vertices. Disagreement edges give an even dual subgraph. Conversely one prescribed spin and these disagreements fix all spins consistently, since facial boundaries span the primal cycle space over $\mathbb F_2$ on the sphere. Thus
+\[
+ Z_{R_L}(0,\beta)=2e^{\beta |E(R_L)|}Q(D_L;x),\qquad
+ \Var_\beta(\mathcal E)=4(x\partial_x)^2\log Q(D_L;x).
+\]
+This is a low-temperature expansion. We give the needed small-disc estimate directly, allowing parallel dual edges.
+
+For $|x|\le1/36$ all the $Q(B;x)$ are nonzero and
+$|Q(B;x)/Q(B-v;x)-1|\le1/2$. Induct on vertex count, starting with $Q(\varnothing;x)=1$. A nonempty connected even component $\Gamma$ through $v$ with $\ell$ edges has $\ell\ge2$, at most $\ell$ vertices, and admits an Euler tour starting at $v$. There are at most $9^\ell$ choices, counting parallel edges separately. The decomposition at $v$ gives
+\[
+ \frac{Q(B;x)}{Q(B-v;x)}-1
+ =\sum_{\Gamma\ni v} x^{|E(\Gamma)|}
+       \frac{Q(B-V(\Gamma);x)}{Q(B-v;x)} .
+\]
+Deleting the remaining vertices one by one, the induction bound gives
+$\sum_{\ell\ge2}(9|x|)^\ell 2^{\ell-1}\le1/4$. This proves the claim.
+
+Adding principal logarithms of successive ratios constructs the analytic logarithm vanishing at zero with modulus at most $|V(D_L)|\log2$. Cauchy's coefficient bound gives
+\[
+ \Var_\beta(\mathcal E)
+ \le4|V(D_L)|\log2 \sum_{k\ge1} k^2(36x)^k=O(M),
+\]
+as $|V(D_L)|=6L^2+2$ and $x=(1-u)/(1+u)<10^{-7}$.
+At fixed $h$ the derivative $\partial_\beta g$ is the covariance of $\cos(hX_L)+\ii u\sin(hX_L)$ with $\mathcal E$, plus $\ii(1-u^2)\E\sin(hX_L)$. Its magnitude is $O(\sqrt M)$ by Cauchy--Schwarz. Since $|g|>0.999$, at fixed $h$ we have $|\partial_\beta\theta_L|=|\operatorname{Im}((\partial_\beta g)/g)|=O(\sqrt M)$. Implicit differentiation bounds $|\partial_\beta h_L|$ by $O(\sqrt M)$ and $|\partial_\theta h_L|$ by $O(1)$. Division by $M$ gives the assertion. The change of variables is smooth with bounded derivatives on the fixed compact interval.
+\end{proof}
+
+\section{Transfer of the exact order}\label{sec:transfer}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Keep the exterior fixed after Section~\ref{sec:word}. Increase $n$ beforehand, if necessary, so that every cyclic class has $\arccot R_{j,d}>1.3$ on $I$. For a connected exterior lift $Y$ put $S=\sum_i\sg_{z_i}$ and $T=\sum_{v\in V(Y)}\sg_v-S$. Use \eqref{eq:weight} and divide the full partition sum by the positive factor
+\[
+ Z_Y(0,\beta)\big[Z_{R_L}(0,\beta)\cosh\beta\,\rho_L(h)\big]^d .
+\]
+In the common phase coordinate the normalized real sum becomes
+\begin{equation}\label{eq:conv}
+ F_{Y,L}(\theta,u)=\E_{Y,u}\exp\!\left(\ii\theta S+\ii\frac{h_L}{M}T\right)
+ \longrightarrow f_Y(\theta,u)=\sin^d\theta\,p_Y(\cot\theta).
+\end{equation}
+At zero the last expression is interpreted by continuity. The expectation uses the zero-field law on $Y$. Since this is a fixed finite sum with smooth probabilities, Lemma~\ref{lem:energy} gives uniform $C^1$ convergence on $[0,\pi/2]\times I$. There are finitely many exterior lifts and degrees under consideration.
+
+Each first root $\phi_Y(u)=\arccot R_Y$ lies strictly inside $(0,\pi/2)$ by positivity of pair correlations and \eqref{eq:row}. It is simple by connectedness and Lemma~\ref{lem:row}. The angular derivative there is negative because $f_Y$ starts positive. By compactness there are narrow neighborhoods of these root graphs where this derivative stays uniformly negative. The functions have a positive lower bound from zero to the lower boundaries and negative values on the upper boundaries. By \eqref{eq:conv} these statements persist. Hence the true first phases $\phi_{Y,L}$ converge uniformly to $\phi_Y$. Applying the implicit derivative formula
+\[
+ \phi_{Y,L}'(u)=-\frac{\partial_u F_{Y,L}}{\partial_\theta F_{Y,L}}
+                   \big(\phi_{Y,L}(u),u\big)
+\]
+gives $C^1$ convergence.
+
+By \eqref{eq:early} all covers nontrivial over $R_L$ lose, because the cyclic classes have phases greater than $1.2$ for large $L$, while $\theta_L(\pi/3)<1.1$. Among trivial restrictions, maximizing $\phi_Y$ is minimizing $R_Y$. Proposition~\ref{prop:outside} and Section~\ref{sec:word} give exactly the required transverse exchanges. The compact stability argument following \eqref{eq:encoded} transfers them to $\phi_{Y,L}$. Returning to $t=h_L/M$ preserves order. At a tie the derivative of the difference is multiplied by the positive number $\partial_\theta h_L/M$, since the common partial derivative in $u$ cancels.
+
+All choices are finite. The polynomials and $K$ are independent of the degree, and $n$ and then $L$ can be chosen to satisfy finitely many uniform requirements for $2\le d\le D$. Each designated edge is the final connector of its ring. This proves all assertions.
+\end{proof}
+
+\section{An elementary alternative and limitations}\label{sec:independent}
+
+\begin{proposition}\label{prop:elementary}
+Theorem~\ref{thm:main} holds with $\delta_D$ replaced by
+$10^{-6}e_D/D^2$, where $e_D=D!/(10D)^D$, without invoking the pin-phase inequality.
+\end{proposition}
+\begin{proof}
+Only \eqref{eq:early} needs replacement. The smaller threshold satisfies the previous estimates since $De_D<1$. Let $N_{\rm ext}$ denote the number of exterior vertices in a full $d$-lift, and choose $M$ so large that $N_{\rm ext}/M\le e_D/20$ for all the degrees. Let $V$ be the sum of the spins over the fibre of $v_0$ on a nontrivial facial walk. Write $S_{\rm all}$ for the full spin sum. If projected open edges join $v_0$ to $w$, the fibre sums at these vertices agree under cluster coloring. The bound \eqref{eq:geo} therefore implies
+\[
+ \E|S_{\rm all}/M-V|\le 2d\epsilon_d+N_{\rm ext}/M,\qquad
+ \sup_{0\le h\le2}\big|\E e^{\ii h S_{\rm all}/M}-\E e^{\ii h V}\big|
+ \le 2(2d\epsilon_d+N_{\rm ext}/M)<e_D/3 .
+\]
+Here $\epsilon_d\le10^{-6}e_D^2 d^2/D^4$. The face itself joins two fixed lifts with probability at least $u^{9d}$. By \eqref{eq:row} the marked polynomial $p_V$ has largest root $R\ge u^{9d/2}>0.9$. Thus $f(h)=\E e^{\ii hV}$ vanishes at $h_*=\arccot R$.
+
+Consider $x_j=3/5+3j/(10d)$, $0\le j\le d$, and $h_j=\arccot x_j$. All these angles are strictly between $h_*$ and $\pi/3$. The $d$th finite difference of a monic degree-$d$ polynomial on these points is $d!(3/(10d))^d$. Hence
+\[
+ \max_j|p_V(x_j)|\ge d!\left(\frac3{20d}\right)^d,\qquad
+ \max_j|f(h_j)|\ge e_d\ge e_D,
+\]
+using $\sin h_j>2/3$ and monotonicity of $e_d$.
+
+The normalized full characteristic function decreases until its first positive zero. Indeed, applying Lemma~\ref{lem:row} with all sites marked and pairing roots $\pm r$, it factors in the field $t$ as a power of $\cos t$ times factors $1-(1+r^2)\sin^2 t$. Each is positive and nonincreasing before that zero. If the full first zero were at least $\pi/(3M)$, its normalized value at $t=h_*/M$ would be positive and at most $e_D/3$, and so would all the later test values at $h_j/M$. The uniform approximation would force $|f(h_j)|<2e_D/3$ for every $j$, a contradiction.
+\end{proof}
+
+
+\section{An explicit finite example}\label{sec:explicit}
+
+Here is a size certificate that avoids a search for the large parameters in Example~\ref{ex:word}. The deliberately large values make the estimates short. No enumeration of this graph is required. Use $D=3$, $H=2$ and
+\[
+ N=10^{12},\quad K=1024N,\quad n=10^{65},\quad
+ L=2^{n^3},\qquad X=u^2=1-(5-4t')/N,\quad 0\le t'\le1 .
+\]
+In this section primes on functions denote derivatives in $t'$, a coordinate unrelated to the field $t$. This interval obeys even Proposition~\ref{prop:elementary}. Put $v=4t'=NX-N+5$ and use integer polynomials in $X$
+\[
+ Q_A=(v-1)(v-2)(v-3),\quad Q_B=(v-1)(v-2),\quad
+ Q_C=3-v,\quad Q_D=1 .
+\]
+Use the counts after \eqref{eq:limit}, taking cells in increasing order of $k$. The desired windows have radius $1/64$ in $t'$ around $1/4,1/2,3/4$. We verify all three size choices.
+
+\paragraph{Encoding.}
+Write $B=X^K(1-X)^2$. For $k=K,\ldots,K+3$, the error in replacing $-D_k/B$ by $X^{k-K}$ has absolute value at most $4N^2 X^K$. Indeed $0\le y-\log(1+y)\le y^2$ for $y\ge0$. Differentiating the error gives a bound $10^6 N^2 X^K$ since $|X'|=4/N$, $X>1/2$, $|(X^k)'|\le 10^4 X^k$ also for $k\le K+5$ in this range, and $|B'/B|\le10^4$. Each polynomial has coefficient absolute sum at most $(2N)^3$. As $X^K\le e^{-1024}<2^{-1024}$, each normalized score in \eqref{eq:encoded} is within $2^{-500}$ of its target in value and derivative. On the complement of the windows, each factor $v-i$ has magnitude at least $1/16$, so the unique negative score is separated by at least $16^{-3}$. In each window the prescribed two polynomials are below both others by more than $1/4$, and their difference has derivative of constant sign and magnitude greater than one. These last bounds follow by expansion about $v=i$, $|v-i|\le1/16$, or by the rational Bernstein checks in \texttt{verify\_covers.py}.
+
+\paragraph{Exterior.}
+Each list has fewer than $10^{39}$ cells since the absolute sum per signed list is at most $4(2N)^3$ and the common counts need at most four such sums. A cell uses $12k-10$ vertices. The encoding on each ring thus has fewer than $10^{56}$ vertices. Any detected internal change in a cell gives a walk of length below $10^{58}$ back to a different dock copy, by the construction in Section~\ref{sec:cap}. It gives correlation at least $u^{10^{58}}$, greater than $4P_{\max}$ since $u\le1-1/(2N)$ and $P_{\max}\le u^{n+1}$. In particular $P_{\max}<10^{-4}$ and by \eqref{eq:P}, $P_j\ge u^{n+1+\sum_k m_{jk}(k+1)}\ge u^{2n}>2^{-2n}$ since $\sum_k m_{jk}(k+1)<10^{56}<n-1$. For $d=2,3$, the bounds in Section~\ref{sec:exterior} give a gap of at least $b^2P_{\min}/10$ in squared largest roots between any noncyclic competitor and the best cyclic class. Indeed $4\gamma_d\ge 2.75$, the clean and cap estimates exceed $4\gamma_d$, and $4\gamma_d-4c_d^2\ge 7/18$ before the denominator correction in \eqref{eq:cyclic}.
+
+\paragraph{Transfer.}
+Each exterior lift has $N_{\rm ext}\le100n$ vertices. For $d=2,3$, set $C_Y=R_Y^2=\sum_{a<b}c_{ab}$. In view of connectivity and a simple path we have $2^{-100n}\le C_Y\le3$. For $x=\cot\theta\in[0,2]$ define
+\[
+ U_{Y,L}(x,t')=(1+x^2)^{d/2}F_{Y,L}(\arccot x,u(t')).
+\]
+Then
+\begin{equation}\label{eq:expliciterror}
+ \|U_{Y,L}-x^{d-2}(x^2-C_Y)\|_{C^1}
+ \le 10^{12} n^2/\sqrt M <2^{-n^2}.
+\end{equation}
+Here and below a $C^1$ bound controls each of the first partials and the function separately. To check the constants, $|\beta'|=2/(Nu(1-X))\le4$. The proof of Lemma~\ref{lem:energy} gives $\Var(\mathcal E)\le M$, $|\partial_{t'}h_L|\le 30\sqrt M$, $|\partial_x h_L|\le2$. The exterior energy has magnitude at most $150n$, so differentiation of its probability weights costs at most $1200n$ in total variation norm (sum of absolute derivatives), and $|C'_Y|\le3600n$. In \eqref{eq:conv} use $|T|\le100n$, $|S|\le3$, $|h_L|\le2$ and $|e^{\ii y}-1|\le|y|$. Differentiating the prefactor costs at most $20$. These bounds give \eqref{eq:expliciterror}. For $0\le\theta\le\arccot 2$ the limiting function is at least $1/10$ since $C_Y\le3$, and the unscaled error is at most $200n/M$.
+
+We detail the sensitivity of the remaining root test. Write $a=2^{-100n}$ and $r=\sqrt{C_Y}$. On $[r-r/8,r+r/8]$ the derivative of $p=x^{d-2}(x^2-C_Y)$ is at least $a$, the endpoint magnitudes are at least $a^2/8$, and above the interval up to $2$ the polynomial increases. Thus the first zero has coordinate $r_L$ with $|r_L-r|\le 2^{-n^2}/a$. On this rectangle $|p_{xx}|\le12$, $|p_{xt'}|\le3600n$ and $|p_{t'}|\le7200n$. Substitution in $r_L'=-U_{t'}/U_x$, using $|U_x|\ge a/2$, gives
+\[
+ \|r_L^2-C_Y\|_{C^1}\le10^8 n^2 a^{-4}2^{-n^2}<2^{-n^2/2}.
+\]
+In particular the gap to noncyclic classes persists. The size condition in Proposition~\ref{prop:elementary} is immediate and cyclic roots have phase above $1.2$, excluding internal reservoir changes.
+
+Finally invert the cyclic relation $C=kP/(1+lP+P^2)$ in \eqref{eq:cyclic}, where $k=4u^4c_d^2$, $l=2-4c_d^2$. On $0\le P\le1/100$ we have $1<k\le3$, $|k'|<1$, $|l|\le1$. The derivative in $P$ exceeds $1/2$ and all first and second partials in $(P,t')$ have magnitude below $100$. Thus the inverse in $C$ on its image has first and second partials bounded by $10^8$, by implicit differentiation. Both the exact and perturbed values are interior there because $P_{\min}>2^{-2n}$ and $P_{\max}<10^{-4}$. Applying the inverse to $r_L^2$ in each cyclic class gives $\widehat P_j$ with
+\[
+ \|\widehat P_j-P_j\|_{C^1}<2^{-n^2/3}.
+\]
+Here the bound follows by the chain rule using $|C_Y'|\le3600n$. In particular $|P_j'|\le10^{12}n$. Replacing $P_j$ by $\widehat P_j$ in \eqref{eq:encoded} changes each normalized score by less than $2^{-100}$ in $C^1$, using $B\ge2^{-K}N^{-2}$, $|B'/B|\le10^4$ and $\widehat P_j>2^{-2n-1}$. The common inverse is strictly increasing. The certified score gaps and derivative signs therefore give exactly the three indicated transverse exchanges, for the same graph in degrees two and three.
+
+\paragraph{Scope.}
+The construction prescribes lower-temperature behavior in a fixed compact interval. We do not prescribe behavior elsewhere, determine the smallest base that realizes a word, or construct one graph for infinitely many degrees. The small parameter range and the size of the auxiliary graphs are costs of quantitative separation. It remains natural to ask whether bridges can be excluded or whether a fixed interval away from $u=1$ works for all degrees. The result concerns a finite-volume extremum and does not assert an infinite-volume phase transition.
+
+\paragraph{Reproducibility and disclosure.}
+The proofs do not rely on numerical calculations. The accompanying programs test finite instances of the identities, ordering mechanism and graph construction. This anonymous draft was developed with OpenAI Codex assistance, including mathematical derivation, programming and writing. Independent mathematical review is still required.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{aftd} AFTD problem register. \href{https://rainwangphy.github.io/aftd-platform/problems/\#OP-2912}{OP-2912, doubled cycles and a comparison reversal}. Public problem statement, consulted 16 December 2026.
+\bibitem{brown} J. I. Brown, Y. Ko\c{c} and R. E. Kooij.
+\href{https://www.nas.ewi.tudelft.nl/Publications/2011_Brown.pdf}{Reliability polynomials crossing more than twice}. In \emph{ICUMT}, IEEE (2011), 1--6.
+\bibitem{cx} X. Cao and W. Xiao. \href{https://doi.org/10.5281/zenodo.25156159}{Sharp susceptibility bounds for Lee--Yang zeros}. Zenodo, 2026.
+\bibitem{motion} X. Cao and W. Xiao. \href{https://doi.org/10.5281/zenodo.25269660}{Programmable motion of Lee--Yang zeros beyond the first}. Zenodo, 2026.
+\bibitem{gj} G. Gordon and E. Jager. \href{https://doi.org/10.1002/net.20363}{Distinguished vertices in probabilistic rooted graphs}. \emph{Networks} \textbf{55} (2010), 181--186.
+\bibitem{grimmett} G. R. Grimmett. \href{https://arxiv.org/abs/1412.2522}{The Potts and random-cluster models}. arXiv:1412.2522, especially Theorems 1.3.4, 1.3.5 and 1.4.2.
+\bibitem{gross} J. L. Gross and T. W. Tucker.
+\href{https://doi.org/10.1016/0012-365X(77)90131-5}{Generating all graph coverings by permutation voltage assignments}. \emph{Discrete Math.} \textbf{18} (1977), 273--283.
+\bibitem{he} Z. He. \href{https://doi.org/10.5281/zenodo.25181048}{Temperature reversals of early Lee--Yang zero counts in graph covers}. Zenodo, 2026. Deposit abstract.
+\bibitem{gks} D. G. Kelly and S. Sherman. \href{https://doi.org/10.1063/1.1664600}{General Griffiths' inequalities on correlations in Ising ferromagnets}. \emph{J. Math. Phys.} \textbf{9} (1968), 466--484.
+\bibitem{kelmans} A. K. Kelmans. \href{https://archive.dimacs.rutgers.edu/TechnicalReports/abstracts/1998/98-39.html}{Crossing properties of graph reliability functions}. DIMACS Technical Report 98-39 (1998).
+\bibitem{kp} A. K\"undgen and J. Patno. \href{https://arxiv.org/abs/1705.06473}{Expected reliability of communication protocols}. arXiv:1705.06473, Theorem 3.
+\bibitem{lee} T. D. Lee and C. N. Yang.
+\href{https://doi.org/10.1103/PhysRev.87.410}{Statistical theory of equations of state and phase transitions. II. Lattice gas and Ising model}. \emph{Phys. Rev.} \textbf{87} (1952), 410--419.
+\bibitem{k34} Lee-Yang-Werner project.
+\href{https://github.com/aon253286-design/Lee-Yang-Werner/blob/04ab73b50f00d1635d4afdc9ed947d9dcf93e755/Research-Review.md}{Research review, Sections I--II}. Public repository, revision \texttt{04ab73b5}. Computational claims for $K_{3,4}$, consulted 16 December 2026.
+\bibitem{ng} H. Nishimori and R. B. Griffiths.
+\href{https://doi.org/10.1063/1.525638}{Structure and motion of the Lee--Yang zeros}. \emph{J. Math. Phys.} \textbf{24} (1983), 2637--2647.
+\bibitem{tutte} A. D. Sokal.
+\href{https://arxiv.org/abs/math/0503607}{The multivariate Tutte polynomial (alias Potts model) for graphs and matroids}. arXiv:math/0503607, Sections 4.4--4.5.
+\bibitem{wat} Y. Watanabe.
+\href{https://arxiv.org/html/2612.02542v1}{A covering conjecture for the first Lee--Yang zero of the ferromagnetic Ising model}. arXiv:2612.02542v1, 1 December 2026. In particular Sections 2, 11 and 13 and Appendix A.
+\end{thebibliography}
+\endgroup
+\end{document}

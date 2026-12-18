@@ -1,0 +1,244 @@
+$ lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SHA256 71901143233bf9769ba85712b4c37cba1be7075c62be20359a187f1e51b3f4f1 IsingBase.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingBase.olean IsingBase.lean
+$ leanchecker --verbose IsingBase
+replaying IsingBase
+SHA256 d4f4bf6dc8e04cbb5f37a85fb5138cfbc3ad5d6600ae3da4a06483ba08843199 IsingCircle.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingCircle.olean IsingCircle.lean
+Ising.inside_nonzero.{u_1} {ι : Type u_1} [DecidableEq ι] (V : Finset ι) (E : List (Ising.Bond ι)) (hE : Ising.Good E)
+  (z : ι → ℂ) : Ising.Inside V z → Ising.Z V E z ≠ 0
+Ising.outside_nonzero.{u_1} {ι : Type u_1} [DecidableEq ι] {V : Finset ι} {E : List (Ising.Bond ι)} (hE : Ising.Good E)
+  (hV : Ising.Internal V E) {z : ι → ℂ} (hz : ∀ i ∈ V, 1 < Complex.normSq (z i)) : Ising.Z V E z ≠ 0
+Ising.circle.{u_1} {ι : Type u_1} [DecidableEq ι] {V : Finset ι} {E : List (Ising.Bond ι)} (hE : Ising.Good E)
+  (hV : Ising.Internal V E) {z : ℂ} (h : (Ising.Z V E fun x => z) = 0) : Complex.normSq z = 1
+'Ising.inside_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.outside_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose IsingCircle
+replaying IsingCircle
+SHA256 a42a0ed2dfe9712b5655bbe11bc621def8097f4d1b4a531750a39eba9cc52774 IsingPeel.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingPeel.olean IsingPeel.lean
+$ leanchecker --verbose IsingPeel
+replaying IsingPeel
+SHA256 15ea634832c122129cadd0b841a0c0d43dc03e6aea72d1a74dfe86b0ef595e9f IsingBounds.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingBounds.olean IsingBounds.lean
+Ising.eliminate.{u_1} {ι : Type u_1} [DecidableEq ι] {V : Finset ι} {u : ι} (hu : u ∈ V) {E : List (Ising.Bond ι)}
+  (hE : Ising.Good E) {z : ι → ℂ} (hz : Ising.Inside V z) :
+  ∃ B,
+    Complex.normSq B ≤ Complex.normSq (Ising.Z (V.erase u) E z) ∧
+      Ising.Z V E z = Ising.Z (V.erase u) E z + ↑(Ising.atten V u E) * z u * B
+Ising.enclosure.{u_1} {ι : Type u_1} [DecidableEq ι] (L : List ι) (hL : L.Nodup) {E : List (Ising.Bond ι)}
+  (hE : Ising.Good E) {z : ι → ℂ} {r : ι → ℝ} (hr : Ising.Radii L.toFinset z r) :
+  0 < Ising.bound E r (-1) L ∧
+    Ising.bound E r (-1) L ^ 2 ≤ Complex.normSq (Ising.Z L.toFinset E z) ∧
+      Complex.normSq (Ising.Z L.toFinset E z) ≤ Ising.bound E r 1 L ^ 2
+Ising.improvement.{u_1} {ι : Type u_1} [DecidableEq ι] (L : List ι) {E : List (Ising.Bond ι)} (hE : Ising.Good E)
+  {z : ι → ℂ} {r : ι → ℝ} (hr : Ising.Radii L.toFinset z r) :
+  0 < (List.map (fun u => 1 - r u) L).prod ∧ (List.map (fun u => 1 - r u) L).prod ≤ Ising.bound E r (-1) L
+'Ising.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose IsingBounds
+replaying IsingBounds
+SHA256 3f23697bcb62413dcef6f4e84481455486d20d427ff6653b6027773015bb81ee IsingClosed.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingClosed.olean IsingClosed.lean
+$ leanchecker --verbose IsingClosed
+replaying IsingClosed
+SHA256 cb7dabc655865e86e26222819d165e747296dfe7471820e08af74ee7b1e01cff IsingFront.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingFront.olean IsingFront.lean
+Ising.closed_enclosure.{u_1} {ι : Type u_1} [DecidableEq ι] (L : List ι) (hL : L.Nodup) {E : List (Ising.Bond ι)}
+  (hE : Ising.Good E) {z : ι → ℂ} {r : ι → ℝ} (hr : Ising.Disks L.toFinset z r) :
+  0 ≤ Ising.bound E r (-1) L ∧
+    Ising.bound E r (-1) L ^ 2 ≤ Complex.normSq (Ising.Z L.toFinset E z) ∧
+      Complex.normSq (Ising.Z L.toFinset E z) ≤ Ising.bound E r 1 L ^ 2
+Ising.closed_nonzero.{u_1} {ι : Type u_1} [DecidableEq ι] (L : List ι) (hL : L.Nodup) {E : List (Ising.Bond ι)}
+  (hE : Ising.Good E) {z : ι → ℂ} {r : ι → ℝ} (hr : Ising.Disks L.toFinset z r) (h : Ising.Rooted E r L) :
+  Ising.Z L.toFinset E z ≠ 0
+'Ising.closed_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.closed_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.closed_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose IsingFront
+replaying IsingFront
+SHA256 09861383b04fc7fdf3e06225474360dda37270e92813db911581282be686f9c3 IsingAngle.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingAngle.olean IsingAngle.lean
+Ising.align.{u_1} {ι : Type u_1} [DecidableEq ι] {V : Finset ι} {E : List (Ising.Bond ι)} (hE : Ising.Good E)
+  {z : ι → ℂ} (hz : Ising.Closed V z) (h0 : Ising.Z V E z = 0) (u : ι) {v : ι} (hv : v ∈ V) :
+  have x := Ising.Z (V.erase u) E z;
+  have y := Ising.Z (V.erase v) E z;
+  0 ≤ Ising.dot x y ∧ Ising.dot x y ^ 2 = Complex.normSq x * Complex.normSq y
+'Ising.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose IsingAngle
+replaying IsingAngle
+SHA256 9fbbc471fbe7198a5eef0e3589b70c58e09364cbd27055a9a6824ac8b2722a26 IsingDerivative.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingDerivative.olean IsingDerivative.lean
+def Ising.poly.{u_1} : {ι : Type u_1} → [DecidableEq ι] → Finset ι → List (Ising.Bond ι) → Polynomial ℂ :=
+fun {ι} [DecidableEq ι] V E => ∑ S ∈ V.powerset, Polynomial.C (Ising.weight E S) * Polynomial.X ^ S.card
+Ising.euler.{u_1} {ι : Type u_1} [DecidableEq ι] (V : Finset ι) (E : List (Ising.Bond ι)) (z : ℂ) :
+  z * Polynomial.eval z (Polynomial.derivative (Ising.poly V E)) =
+    ∑ u ∈ V, ((Ising.Z V E fun x => z) - Ising.Z (V.erase u) E fun x => z)
+Ising.derivative_bound.{u_1} {ι : Type u_1} [DecidableEq ι] {V : Finset ι} {E : List (Ising.Bond ι)} (hE : Ising.Good E)
+  (hv : Ising.Internal V E) (orders : ι → List ι) (ho : ∀ i ∈ V, (orders i).Nodup ∧ (orders i).toFinset = V.erase i)
+  {z : ℂ} (h : Polynomial.eval z (Ising.poly V E) = 0) :
+  (∑ i ∈ V, Ising.bound E (fun x => 1) (-1) (orders i)) ^ 2 ≤
+    Complex.normSq (Polynomial.eval z (Polynomial.derivative (Ising.poly V E)))
+Ising.simple.{u_1} {ι : Type u_1} [DecidableEq ι] {V : Finset ι} {E : List (Ising.Bond ι)} (hV : V.Nonempty)
+  (hE : Ising.Good E) (hv : Ising.Internal V E) (orders : ι → List ι)
+  (ho : ∀ i ∈ V, (orders i).Nodup ∧ (orders i).toFinset = V.erase i)
+  (hp : ∀ i ∈ V, Ising.Rooted E (fun x => 1) (orders i)) {z : ℂ} (h : Polynomial.eval z (Ising.poly V E) = 0) :
+  Polynomial.eval z (Polynomial.derivative (Ising.poly V E)) ≠ 0
+'Ising.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.root_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.derivative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose IsingDerivative
+replaying IsingDerivative
+SHA256 a46259c33a03f33541557eda999eed140d7ea3599b64d12bf69cbd2515b49648 IsingRemainder.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingRemainder.olean IsingRemainder.lean
+'Ising.centered_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose IsingRemainder
+replaying IsingRemainder
+SHA256 4d48871c9f7fc2714d2358f1adb4cb3a6175fb5c03a61dc685b19130bf9adc5d IsingGap.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingGap.olean IsingGap.lean
+def Ising.cost : ℕ → ℕ → ℝ :=
+fun k c => (↑k - ↑c) * (↑k - ↑c - 1) / 2
+def Ising.mass.{u_1} : {ι : Type u_1} → [DecidableEq ι] → Finset ι → List (Ising.Bond ι) → ℕ → ℝ :=
+fun {ι} [DecidableEq ι] V E c => ∑ S ∈ V.powerset, Ising.realWeight E S * Ising.cost S.card c
+def Ising.slopeCert.{u_1} : {ι : Type u_1} → [DecidableEq ι] → Finset ι → List (Ising.Bond ι) → (ι → List ι) → ℝ :=
+fun {ι} [DecidableEq ι] V E orders => ∑ i ∈ V, Ising.bound E (fun x => 1) (-1) (orders i)
+Ising.separation.{u_1} {ι : Type u_1} [DecidableEq ι] {V : Finset ι} {E : List (Ising.Bond ι)} (hE : Ising.Good E)
+  (hv : Ising.Internal V E) (orders : ι → List ι) (ho : ∀ i ∈ V, (orders i).Nodup ∧ (orders i).toFinset = V.erase i)
+  (c : ℕ) {z w : ℂ} (hz : Polynomial.eval z (Ising.poly V E) = 0) (hw : Polynomial.eval w (Ising.poly V E) = 0)
+  (hne : w ≠ z) : Ising.slopeCert V E orders ^ 2 ≤ Ising.mass V E c ^ 2 * Complex.normSq (w - z)
+Ising.separation_ratio.{u_1} {ι : Type u_1} [DecidableEq ι] {V : Finset ι} {E : List (Ising.Bond ι)} (hV : V.Nonempty)
+  (hE : Ising.Good E) (hv : Ising.Internal V E) (orders : ι → List ι)
+  (ho : ∀ i ∈ V, (orders i).Nodup ∧ (orders i).toFinset = V.erase i)
+  (hp : ∀ i ∈ V, Ising.Rooted E (fun x => 1) (orders i)) (c : ℕ) {z w : ℂ} (hz : Polynomial.eval z (Ising.poly V E) = 0)
+  (hw : Polynomial.eval w (Ising.poly V E) = 0) (hne : w ≠ z) :
+  0 < Ising.mass V E c ∧
+    0 < Ising.slopeCert V E orders ∧ (Ising.slopeCert V E orders / Ising.mass V E c) ^ 2 ≤ Complex.normSq (w - z)
+'Ising.slope_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.separation_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose IsingGap
+replaying IsingGap
+SHA256 173af2b5f871c166371936fcd66fb166bc749b905e743ac6d064ce73d2c49c61 IsingConnect.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingConnect.olean IsingConnect.lean
+Ising.uniform_slope.{u_1} {ι : Type u_1} [DecidableEq ι] {V : Finset ι} {E : List (Ising.Bond ι)} (he : Ising.Good E)
+  (hv : Ising.Internal V E) {t : ℝ} (ht : t < 1) (hc : Ising.ConnectedAt V E t) {z : ℂ}
+  (hz : Polynomial.eval z (Ising.poly V E) = 0) :
+  (↑V.card * (1 - t) ^ (V.card - 1)) ^ 2 ≤ Complex.normSq (Polynomial.eval z (Polynomial.derivative (Ising.poly V E)))
+Ising.connected_simple.{u_1} {ι : Type u_1} [DecidableEq ι] {V : Finset ι} {E : List (Ising.Bond ι)} (hV : V.Nonempty)
+  (he : Ising.Good E) (hv : Ising.Internal V E) {t : ℝ} (ht : t < 1) (hc : Ising.ConnectedAt V E t) {z : ℂ}
+  (hz : Polynomial.eval z (Ising.poly V E) = 0) : Polynomial.eval z (Polynomial.derivative (Ising.poly V E)) ≠ 0
+Ising.uniform_gap.{u_1} {ι : Type u_1} [DecidableEq ι] {V : Finset ι} {E : List (Ising.Bond ι)} (he : Ising.Good E)
+  (hv : Ising.Internal V E) {t : ℝ} (ht : t < 1) (hc : Ising.ConnectedAt V E t) (c : ℕ) {z w : ℂ}
+  (hz : Polynomial.eval z (Ising.poly V E) = 0) (hw : Polynomial.eval w (Ising.poly V E) = 0) (hne : w ≠ z) :
+  (↑V.card * (1 - t) ^ (V.card - 1)) ^ 2 ≤ Ising.mass V E c ^ 2 * Complex.normSq (w - z)
+'Ising.uniform_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.connected_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose IsingConnect
+replaying IsingConnect
+SHA256 14d3a95ccfbd4dc20c0471aba687343945a6abf0404ca4585787a347154e3094 IsingExample.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingExample.olean IsingExample.lean
+Ising.Example.triangle_gap {z w : ℂ} (hz : Polynomial.eval z (Ising.poly Ising.Example.V Ising.Example.E) = 0)
+  (hw : Polynomial.eval w (Ising.poly Ising.Example.V Ising.Example.E) = 0) (hne : w ≠ z) :
+  (9 / 16) ^ 2 ≤ Complex.normSq (w - z)
+'Ising.Example.triangle_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.Example.triangle_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.Example.decoupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.Example.sharp_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose IsingExample
+replaying IsingExample
+SHA256 279a39bdeb1872f6006a385f4b01873a7ee15300e34023b8416b49b127b34e65 IsingThreeCore.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingThreeCore.olean IsingThreeCore.lean
+$ leanchecker --verbose IsingThreeCore
+replaying IsingThreeCore
+SHA256 d7e68305840a22e62a8fee92fbdc8318eb6f32acbe577b34ce6ac01808293772 IsingThree.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingThree.olean IsingThree.lean
+def Ising.Three.distances : List (Ising.Bond ℕ) → Set ℝ :=
+fun E =>
+  {d |
+    ∃ z w,
+      Polynomial.eval z (Ising.poly Ising.Example.V E) = 0 ∧
+        Polynomial.eval w (Ising.poly Ising.Example.V E) = 0 ∧ z ≠ w ∧ Complex.normSq (z - w) = d}
+def Ising.Three.sigma : List (Ising.Bond ℕ) → ℝ :=
+fun E => Ising.Three.sumW (Ising.Three.pair 0 1 E) (Ising.Three.pair 1 2 E) (Ising.Three.pair 2 0 E)
+Ising.Three.exact_distances {E : List (Ising.Bond ℕ)} (he : Ising.Good E) (hv : Ising.Internal Ising.Example.V E)
+  (hs : Ising.Three.sigma E < 3) :
+  Ising.Three.distances E = {3 - Ising.Three.sigma E, (3 - Ising.Three.sigma E) * (1 + Ising.Three.sigma E)}
+Ising.Three.exact_minimum {E : List (Ising.Bond ℕ)} (he : Ising.Good E) (hv : Ising.Internal Ising.Example.V E)
+  (hs : Ising.Three.sigma E < 3) : IsLeast (Ising.Three.distances E) (3 - Ising.Three.sigma E)
+Ising.Three.equal_case : IsLeast (Ising.Three.distances Ising.Example.E) ((3 / 2) ^ 2)
+'Ising.Three.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.Three.exact_distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.Three.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.Three.equal_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose IsingThree
+replaying IsingThree
+SHA256 4089256b75c0854ae21ee14618aa96ff7a609d4da257bec6fbc8a12d8f00237f IsingThreeSharp.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingThreeSharp.olean IsingThreeSharp.lean
+$ leanchecker --verbose IsingThreeSharp
+replaying IsingThreeSharp
+SHA256 b0bcc7d6923537f19f45231ae0891c3020db6021197f313f7ec6777e3fccba18 IsingThreeEnd.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingThreeEnd.olean IsingThreeEnd.lean
+def Ising.Three.sharp : ℝ → ℝ :=
+fun t => (1 - t) * (3 + t)
+def Ising.Three.extremal : List (Ising.Bond ℕ) → ℝ → Prop :=
+fun E t =>
+  have a := Ising.Three.pair 0 1 E;
+  have b := Ising.Three.pair 1 2 E;
+  have c := Ising.Three.pair 2 0 E;
+  a = t ∧ b = t ∧ (c = 1 ∨ t = 0) ∨ b = t ∧ c = t ∧ (a = 1 ∨ t = 0) ∨ c = t ∧ a = t ∧ (b = 1 ∨ t = 0)
+def Ising.Three.path : ℝ → List (Ising.Bond ℕ) :=
+fun t => [{ u := 0, v := 1, t := t }, { u := 1, v := 2, t := t }]
+Ising.Three.sharp_gap {E : List (Ising.Bond ℕ)} (he : Ising.Good E) (hv : Ising.Internal Ising.Example.V E) {t : ℝ}
+  (ht : 0 ≤ t) (hu : t < 1) (hc : Ising.ConnectedAt Ising.Example.V E t) :
+  (∀ d ∈ Ising.Three.distances E, Ising.Three.sharp t ≤ d) ∧
+    (Ising.Three.sharp t ∈ Ising.Three.distances E ↔ Ising.Three.extremal E t)
+Ising.Three.sharp_path {t : ℝ} (ht : 0 ≤ t) (hu : t < 1) :
+  IsLeast (Ising.Three.distances (Ising.Three.path t)) (Ising.Three.sharp t)
+Ising.Three.sharp_over_models {t : ℝ} (ht : 0 ≤ t) (hu : t < 1) :
+  IsLeast
+    {d |
+      ∃ E,
+        Ising.Good E ∧
+          Ising.Internal Ising.Example.V E ∧ Ising.ConnectedAt Ising.Example.V E t ∧ d ∈ Ising.Three.distances E}
+    ((1 - t) * (3 + t))
+'Ising.Three.sharp_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.Three.sharp_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.Three.sharp_over_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose IsingThreeEnd
+replaying IsingThreeEnd
+SHA256 53bacaed376e4228a1402b87dbd3a2f0cdba61566e5781cb8c148403a485f7e2 IsingMass.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingMass.olean IsingMass.lean
+Ising.mass_difference.{u_1} {ι : Type u_1} [DecidableEq ι] {V : Finset ι} {E : List (Ising.Bond ι)}
+  (hv : Ising.Internal V E) (c r : ℕ) :
+  2 * (Ising.mass V E r - Ising.mass V E c) = (↑r - ↑c) * (↑r + ↑c + 1 - ↑V.card) * Ising.totalW V E
+Ising.optimal_center.{u_1} {ι : Type u_1} [DecidableEq ι] {V : Finset ι} {E : List (Ising.Bond ι)} (he : Ising.Good E)
+  (hv : Ising.Internal V E) (r : ℕ) : Ising.mass V E ((V.card - 1) / 2) ≤ Ising.mass V E r
+'Ising.mass_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.optimal_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.pair_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose IsingMass
+replaying IsingMass
+SHA256 ab1cf6bf4973b0d1691717acec4ecef731a3c098682e000eb5a1fbb5c32b2e63 IsingFast.lean
+$ lean -j 2 -s 65536 -M 5600 -o IsingFast.olean IsingFast.lean
+def Ising.block : ℕ → ℝ :=
+fun N => ↑(N / 2) * (↑N - ↑(N / 2))
+Ising.tree_total.{u_1} {ι : Type u_1} [DecidableEq ι] {V : Finset ι} {E : List (Ising.Bond ι)} (he : Ising.Good E)
+  (hV : V.Nonempty) {t : ℝ} (ht : 0 ≤ t) (hc : Ising.ConnectedAt V E t) : Ising.totalW V E ≤ 2 * (1 + t) ^ (V.card - 1)
+Ising.fast_gap.{u_1} {ι : Type u_1} [DecidableEq ι] {V : Finset ι} {E : List (Ising.Bond ι)} (he : Ising.Good E)
+  (hv : Ising.Internal V E) (hn : 2 ≤ V.card) {t : ℝ} (ht : 0 ≤ t) (hu : t < 1) (hc : Ising.ConnectedAt V E t) {z w : ℂ}
+  (hz : Polynomial.eval z (Ising.poly V E) = 0) (hw : Polynomial.eval w (Ising.poly V E) = 0) (hne : w ≠ z) :
+  (↑V.card * (1 - t) ^ (V.card - 1) / (Ising.block V.card * (1 + t) ^ (V.card - 1))) ^ 2 ≤ Complex.normSq (w - z)
+'Ising.tree_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.central_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.fast_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ising.fast_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose IsingFast
+replaying IsingFast
+PASS: 18 modules rebuilt and replayed. 39 targets checked.
+$ leanexport IsingFast -- Ising.inside_nonzero Ising.outside_nonzero Ising.circle Ising.eliminate Ising.enclosure Ising.improvement Ising.closed_enclosure Ising.closed_nonzero Ising.closed_disk Ising.align Ising.euler Ising.root_slope Ising.derivative_bound Ising.simple Ising.centered_energy Ising.slope_upper Ising.separation Ising.separation_ratio Ising.uniform_slope Ising.connected_simple Ising.uniform_gap Ising.Example.triangle_poly Ising.Example.triangle_gap Ising.Example.decoupled Ising.Example.sharp_pair Ising.Three.polynomial Ising.Three.exact_distances Ising.Three.exact_minimum Ising.Three.equal_case Ising.Three.sharp_gap Ising.Three.sharp_path Ising.Three.sharp_over_models Ising.mass_difference Ising.optimal_center Ising.pair_central Ising.tree_total Ising.central_mass Ising.fast_mass Ising.fast_gap
+Exported ising_exact.ndjson 59259854 bytes.

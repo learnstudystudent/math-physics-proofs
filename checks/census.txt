@@ -1,0 +1,50 @@
+PASS  SHA256SUMS (74 files)
+START small_bases
+PASS  small_bases   31 lines   4.9 s
+START cubic_graphs
+PASS  cubic_graphs   6 lines   1.2 s
+START cube_covers
+PASS  cube_covers   4 lines   0.7 s
+START cube_bound
+PASS  cube_bound   10 lines   0.8 s
+START audit_cube
+PASS  audit_cube   4 lines   2.7 s
+START prove_cubic
+PASS  prove_cubic   48 lines   6.1 s
+PASS  8-vertex polynomial table, byte for byte
+START audit_cubic
+PASS  audit_cubic   6 lines   12.0 s
+START fixed_coupling
+PASS  fixed_coupling   7 lines   11.1 s
+START audit_fixed
+PASS  audit_fixed   6 lines   3.3 s
+START extremal_edges
+PASS  extremal_edges   6 lines   0.2 s
+START small_proof
+PASS  small_proof   52 lines   191.3 s
+START audit_small
+PASS  audit_small   23 lines   158.3 s
+START switch_graph
+PASS  switch_graph   14 lines   1.0 s
+START switch_all
+PASS  switch_all   16 lines   147.0 s
+START audit_switch
+PASS  audit_switch   7 lines   129.1 s
+START phase_exclusion
+PASS  phase_exclusion   16 lines   232.7 s
+START phase_exclusion
+PASS  phase_exclusion   15 lines   233.4 s
+START phase_count
+PASS  phase_count   37 lines   4.3 s
+START audit_phase
+PASS  audit_phase   5 lines   14.6 s
+START check_constants
+PASS  check_constants   17 lines   0.7 s
+START check_identities
+PASS  check_identities   10 lines   3.5 s
+START check_rows
+PASS  check_rows   22 lines   137.4 s
+START check_finite
+PASS  check_finite   15 lines   122.5 s
+PASS  Selected computations reproduced in 1418.8 s.
+These are program checks. They do not verify all steps of the manuscripts.

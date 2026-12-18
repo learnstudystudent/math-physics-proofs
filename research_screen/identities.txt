@@ -1,0 +1,10 @@
+PASS: sign polynomial used by the row checker and three homogenized instances.
+PASS: centered discrete moments and degree-seven tail polynomial.
+PASS: complete sum identity, truncated quartic, discriminant, endpoint factor.
+Boundary numerator terms 205 l1 norm 117882 total degree 10
+Top n-coefficients [96, -128*c**2 - 128*c*r - 416*c - 16*r**2 - 176*r + 288]
+PASS: leading-coefficient sign identity.
+PASS: executable formulas for P, Q, both derivatives and curvature.
+PASS: pair coefficients through order six, log-ratios through order three.
+PASS: moment reduction, leading and first correction profiles.
+Second-order profile Q(s,m,H) = (108*H*m**2*s**6 + 60*H*m**2*s**4 - 3*H*m**2*s**2 - 72*H*m*s**3 + 36*H*m*s + 28*H*s**6 - 72*H*s**4 - 21*H*s**2 + 24*H - 336*m**4*s**2 + 576*m**3*s**3 - 570*m**2*s**4 + 435*m**2*s**2 + 192*m*s**5 - 528*m*s**3 - 36*m*s - 48*s**6 + 134*s**4 - 91*s**2 - 24)/(192*s**2)

@@ -1,0 +1,12 @@
+name = "franel_tail"
+version = "1.0.0"
+defaultTargets = ["FranelTail"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "FranelTail"
+roots = ["FranelCore", "FranelBinom", "FranelSum", "FranelNear", "FranelLayers", "FranelHom", "FranelTables", "FranelFar", "FranelPos", "FranelMain", "FranelInteger", "OrdinaryKernel", "OrdinarySum", "OrdinarySquare", "OrdinaryHigh", "OrdinaryGeneral", "OrdinaryClass"]

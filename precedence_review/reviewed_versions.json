@@ -1,0 +1,26 @@
+[
+  {
+    "path": "Research_milestone_private.zip",
+    "bytes": 1541845,
+    "sha256": "03eb1908fd393309b7b532fd94103a4a6552bfd29ce2252497314b8f45b4aba8",
+    "mtime_utc": "2026-12-16T05:19:15+00:00"
+  },
+  {
+    "path": "Research_milestone_private/inward_persistence/inward-threshold.tex",
+    "bytes": 64563,
+    "sha256": "6c50db83cbccdfc36305227fdfdb6c53850e8b21875b061ee122996a411a2493",
+    "mtime_utc": "2026-12-16T05:19:15+00:00"
+  },
+  {
+    "path": "Research_milestone_private/unbounded_switches/optimal-covers.tex",
+    "bytes": 50005,
+    "sha256": "0fec8bdc521f03680289484406e3d59a7e80f95d87210a957379108099e0bb41",
+    "mtime_utc": "2026-12-16T05:19:15+00:00"
+  },
+  {
+    "path": "Sun_cubic_proof.zip",
+    "bytes": 391201,
+    "sha256": "c10f2dfa340675afbff592b4dd76821644a000e754f655db751f628eb67db62c",
+    "mtime_utc": "2026-12-15T13:25:16+00:00"
+  }
+]

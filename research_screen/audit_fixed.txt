@@ -1,0 +1,6 @@
+PASS: base 1 competitors 164
+PASS: base 2 competitors 445
+PASS: base 3 competitors 166
+PASS: base 4 competitors 72
+PASS: base 5 competitors 147
+PASS: 994 competitors, 305 endpoint coefficients and 839930 comparison coefficients.

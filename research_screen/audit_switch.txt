@@ -1,0 +1,7 @@
+A (0, 0, 0, 3, 0, 0, 0) B (0, 0, 3, 0, 4, 0, 3)
+PASS: reachability and explicit fibre bijections, 279554 assignments and 23945 classes.
+verified 5000
+verified 10000
+verified 15000
+verified 20000
+PASS: independent spin certificates at all three couplings [('LLL', 23943), ('LWL', 1), ('WLW', 1)]

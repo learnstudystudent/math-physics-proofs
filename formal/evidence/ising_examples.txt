@@ -1,0 +1,17 @@
+Triangle, t=1/2
+coefficients 1 3/4 3/4 1
+center 1 mass 2 uncentered mass 15/4
+site 0 bound 3/8 order (1, 2)
+site 1 bound 3/8 order (0, 2)
+site 2 bound 3/8 order (0, 1)
+slope lower bound 9/8 gap certificate 9/16 decimal 0.5625
+Weighted graph with a loop and parallel edges
+coefficients 1 37/120 1/10 37/120 1
+center 1 mass 517/120 uncentered mass 281/40
+site 0 bound 133/216 order (2, 1, 3)
+site 1 bound 76/135 order (0, 2, 3)
+site 2 bound 133/216 order (0, 1, 3)
+site 3 bound 161/270 order (2, 0, 1)
+slope lower bound 1291/540 gap certificate 2582/4653 decimal 0.5549108102
+PASS: 64 graphs, 256 exact DP comparisons, 512 complex enclosures.
+PASS: triangle, locked and free pair, nonuniform multigraph.

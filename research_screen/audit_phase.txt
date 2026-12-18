@@ -1,0 +1,5 @@
+PASS 1 cells, derivative tests, depth 26 2 14 endpoints 2
+PASS 15 cells, derivative tests, depth 45 4 15 endpoints 2
+PASS 17 cells, derivative tests, depth 44 3 15 endpoints 2
+PASS 12 cells, derivative tests, depth 119 10 20 endpoints 4
+PASS: spin-side orientation and all ten endpoint tests.

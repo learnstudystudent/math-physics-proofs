@@ -1,0 +1,166 @@
+$ lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SHA256 b737625f7a0cfa5ec3a36f473966a354e05d25ae469bc015d0e313a8a3056a3b SquareCore.lean
+$ lean -j 2 -s 65536 -M 5600 -o SquareCore.olean SquareCore.lean
+$ leanchecker --verbose SquareCore
+replaying SquareCore
+SHA256 a74f16c238601c1d3a0db772ce8d6ea93c982bdcbe7ae8d65420320d5a9a4694 SquareBinom.lean
+$ lean -j 2 -s 65536 -M 5600 -o SquareBinom.olean SquareBinom.lean
+$ leanchecker --verbose SquareBinom
+replaying SquareBinom
+SHA256 cc01c646403f7b9e09f4d9cc67dedac0eb700da1818baf1a99011d48a73a1cac SquareEndpoint.lean
+$ lean -j 2 -s 65536 -M 5600 -o SquareEndpoint.olean SquareEndpoint.lean
+$ leanchecker --verbose SquareEndpoint
+replaying SquareEndpoint
+SHA256 672a8e12ed40b9ec748fa8fc57badf99153b25ac6e3af87fb4b9804a19ce1aee SquareSum.lean
+$ lean -j 2 -s 65536 -M 5600 -o SquareSum.olean SquareSum.lean
+$ leanchecker --verbose SquareSum
+replaying SquareSum
+SHA256 6c277a5f0eaa925965ad8876b37edf2a0f149c8d43bea51c1930e90f7547ee4e SquareInterior.lean
+$ lean -j 2 -s 65536 -M 5600 -o SquareInterior.olean SquareInterior.lean
+$ leanchecker --verbose SquareInterior
+replaying SquareInterior
+SHA256 5a50bd38a48b71ef67884533ffc6de22a9b3afe855b14c2971dbe4aed49e9ebf SquareEdge.lean
+$ lean -j 2 -s 65536 -M 5600 -o SquareEdge.olean SquareEdge.lean
+$ leanchecker --verbose SquareEdge
+replaying SquareEdge
+SHA256 e2bd183ab1404bbd4b971c0159d4e96e18b80f01599a09c8d77882c34d023a57 SquarePositive.lean
+$ lean -j 2 -s 65536 -M 5600 -o SquarePositive.olean SquarePositive.lean
+$ leanchecker --verbose SquarePositive
+replaying SquarePositive
+SHA256 bdcd0104055cb9b181c1f3fdda99d346c9300f9cf5019a577fc34247275da26e SquareMain.lean
+$ lean -j 2 -s 65536 -M 5600 -o SquareMain.olean SquareMain.lean
+'SunSquare.square_q_log_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunSquare.square_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose SquareMain
+replaying SquareMain
+SHA256 ec2d90e9dc7e435ccaa72296bd79bcb74054497e3debec87eaa38731931d5b1e SquareInteger.lean
+$ lean -j 2 -s 65536 -M 5600 -o SquareInteger.olean SquareInteger.lean
+def SunSquare.RZ : ℕ → Polynomial ℤ :=
+fun n => ∑ k ∈ Finset.range (n + 1), Polynomial.C (↑((n + k).choose k) ^ 2) * Polynomial.X ^ k
+SunSquare.sun_square (n j : ℕ) (hn : 0 < n) :
+  0 ≤ (SunSquare.RZ (n - 1) * SunSquare.RZ (n + 1) - SunSquare.RZ n ^ 2).coeff j
+SunSquare.sun_square_strict (n j : ℕ) (hn : 0 < n) :
+  0 < (SunSquare.RZ (n - 1) * SunSquare.RZ (n + 1) - SunSquare.RZ n ^ 2).coeff j ↔ 0 < j ∧ j ≤ 2 * n
+SunSquare.sun_square_zero (n j : ℕ) (hn : 0 < n) :
+  (SunSquare.RZ (n - 1) * SunSquare.RZ (n + 1) - SunSquare.RZ n ^ 2).coeff j = 0 ↔ j = 0 ∨ 2 * n < j
+'SunSquare.sun_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunSquare.sun_square_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunSquare.sun_square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose SquareInteger
+replaying SquareInteger
+SHA256 a62fa3af7e54592f24df500fd4d35c38937a8643f7b14882884884eb4231f9a0 Statement.lean
+$ lean -j 2 -s 65536 -M 5600 -o Statement.olean Statement.lean
+$ leanchecker --verbose Statement
+replaying Statement
+SHA256 87fac9f80560e9c1924d9773c4e56c9bc83296eeb3602222dd9be80abc533962 SunCubic.lean
+$ lean -j 2 -s 65536 -M 5600 -o SunCubic.olean SunCubic.lean
+'SunCubic.cubic_q_log_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCubic.cubic_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SunCubic.RZ : ℕ → Polynomial ℤ :=
+fun n => ∑ k ∈ Finset.range (n + 1), Polynomial.C (↑((n + k).choose k) ^ 3) * Polynomial.X ^ k
+SunCubic.sun_cubic (n j : ℕ) (hn : 0 < n) : 0 ≤ (SunCubic.RZ (n - 1) * SunCubic.RZ (n + 1) - SunCubic.RZ n ^ 2).coeff j
+SunCubic.sun_cubic_strict (n j : ℕ) (hn : 0 < n) :
+  0 < (SunCubic.RZ (n - 1) * SunCubic.RZ (n + 1) - SunCubic.RZ n ^ 2).coeff j ↔ 0 < j ∧ j ≤ 2 * n
+SunCubic.sun_cubic_zero (n j : ℕ) (hn : 0 < n) :
+  (SunCubic.RZ (n - 1) * SunCubic.RZ (n + 1) - SunCubic.RZ n ^ 2).coeff j = 0 ↔ j = 0 ∨ 2 * n < j
+'SunCubic.sun_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCubic.sun_cubic_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCubic.sun_cubic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sun_cubic_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose SunCubic
+replaying SunCubic
+SHA256 28383e742bc288c9de6b3b60cc3d9a87db9f6e38db6cee9d15949eefe9b92bb8 Bridge.lean
+$ lean -j 2 -s 65536 -M 5600 -o Bridge.olean Bridge.lean
+def Paper.R : ℕ → Polynomial ℤ :=
+fun r => ∑ k ∈ Finset.Icc 0 r, (Polynomial.monomial k) (↑((r + k).choose r) ^ 3)
+def Paper.Statement : Prop :=
+∀ (a j : ℕ),
+  have coefficient := (Paper.R a * Paper.R (a + 2) - Paper.R (a + 1) ^ 2).coeff j;
+  0 ≤ coefficient ∧ (0 < coefficient ↔ 1 ≤ j ∧ j ≤ 2 * (a + 1)) ∧ (coefficient = 0 ↔ j = 0 ∨ 2 * (a + 1) < j)
+Paper.main : Paper.Statement
+'Paper.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose Bridge
+replaying Bridge
+SHA256 f8fd6c163d05e3a4152270f4f20ad06cef8006dbc1088e74288acfe499eed549 Sharpness.lean
+$ lean -j 2 -s 65536 -M 5600 -o Sharpness.olean Sharpness.lean
+Sharpness.above_cubic (m n : ℕ) (hm : 4 ≤ m) (hn : 23 ≤ n) :
+  (Sharpness.R m (n - 1) * Sharpness.R m (n + 1) - Sharpness.R m n ^ 2).coeff 2 < 0
+'Sharpness.above_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose Sharpness
+replaying Sharpness
+SHA256 f71b5891511c4110185f8ea913d063c77bf01fbb23aedad4abcc181e863a1230 Results.lean
+$ lean -j 2 -s 65536 -M 5600 -o Results.olean Results.lean
+def Paper.Good : ℕ → Prop :=
+fun m => ∀ (n j : ℕ), 0 < n → 0 ≤ (Sharpness.R m (n - 1) * Sharpness.R m (n + 1) - Sharpness.R m n ^ 2).coeff j
+Paper.greatest : IsGreatest {m | 2 ≤ m ∧ Paper.Good m} 3
+'Paper.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose Results
+replaying Results
+SHA256 74c82a5b6f7b5dabd5a0895d940b14d9b740ae47d89f0d51d9878eaa06434fdf Classification.lean
+$ lean -j 2 -s 65536 -M 5600 -o Classification.olean Classification.lean
+def Paper.rising : ℕ → ℕ → Polynomial ℤ :=
+fun m r => ∑ k ∈ Finset.Icc 0 r, (Polynomial.monomial k) (↑((r + k).choose r) ^ m)
+Paper.classification (m : ℕ) :
+  (∀ (n j : ℕ), 0 < n → 0 ≤ (Paper.rising m (n - 1) * Paper.rising m (n + 1) - Paper.rising m n ^ 2).coeff j) ↔
+    m = 2 ∨ m = 3
+Paper.strict_support (m n j : ℕ) (hm : m = 2 ∨ m = 3) (hn : 0 < n) :
+  have t := (Paper.rising m (n - 1) * Paper.rising m (n + 1) - Paper.rising m n ^ 2).coeff j;
+  0 ≤ t ∧ (0 < t ↔ 1 ≤ j ∧ j ≤ 2 * n) ∧ (t = 0 ↔ j = 0 ∨ 2 * n < j)
+Paper.failure (m n : ℕ) (hm : 4 ≤ m) (hn : 23 ≤ n) :
+  (Paper.rising m (n - 1) * Paper.rising m (n + 1) - Paper.rising m n ^ 2).coeff 2 < 0
+'Paper.first_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.strict_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paper.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose Classification
+replaying Classification
+SHA256 7a7c21450fbf27d2e45b2ee4708f58f77bc2d5ca99226bcdaa63b425dd26f062 RisingRows.lean
+$ lean -j 2 -s 65536 -M 5600 -o RisingRows.olean RisingRows.lean
+$ leanchecker --verbose RisingRows
+replaying RisingRows
+SHA256 dacf4bf444849ae2c82d3004c8d462d39bc66c85ec23d7c25e5c23a1c4e2be9e RisingSmall.lean
+$ lean -j 2 -s 65536 -M 5600 -o RisingSmall.olean RisingSmall.lean
+$ leanchecker --verbose RisingSmall
+replaying RisingSmall
+SHA256 c5e7df0f0666e1e22a19435f945f673885dd803411216fe08a684615590fe0ed RisingWindow.lean
+$ lean -j 2 -s 65536 -M 5600 -o RisingWindow.olean RisingWindow.lean
+$ leanchecker --verbose RisingWindow
+replaying RisingWindow
+SHA256 f434476ec87c3d3f299275dd953da879bcef509a94c27311df80f862138ae127 RisingFailure.lean
+$ lean -j 2 -s 65536 -M 5600 -o RisingFailure.olean RisingFailure.lean
+$ leanchecker --verbose RisingFailure
+replaying RisingFailure
+SHA256 63557e9b8de7a393b0a244971968df670236f159553953675cc7cf4877510ba9 RisingClass.lean
+$ lean -j 2 -s 65536 -M 5600 -o RisingClass.olean RisingClass.lean
+def Rising.stop : ℕ → ℕ :=
+fun n => if n = 3 then 11 else if n = 4 then 7 else if n ≤ 6 then 6 else if n ≤ 22 then 5 else 4
+def Rising.firstBad : ℕ → ℕ :=
+fun m => if m = 4 then 23 else if m = 5 then 7 else if m = 6 then 5 else if m ≤ 10 then 4 else 3
+def Rising.allowed : ℕ → ℕ → Prop :=
+fun m n => 2 ≤ m ∧ (n ≤ 2 ∨ m < Rising.stop n)
+Rising.zero_power (n : ℕ) (hn : 0 < n) : (Rising.delta 0 n).coeff n = -1
+Rising.first_power (n : ℕ) (hn : 0 < n) : (Rising.delta 1 n).coeff n = -↑((n - 1 + n).choose n)
+Rising.explicit_rows (m n : ℕ) (hn : 0 < n) :
+  (∀ (j : ℕ), 0 ≤ (Paper.rising m (n - 1) * Paper.rising m (n + 1) - Paper.rising m n ^ 2).coeff j) ↔
+    m = 2 ∨ m = 3 ∨ 4 ≤ m ∧ n < Rising.firstBad m
+Rising.strict_support (m n j : ℕ) (hn : 0 < n) (hv : Rising.allowed m n) :
+  have t := (Paper.rising m (n - 1) * Paper.rising m (n + 1) - Paper.rising m n ^ 2).coeff j;
+  0 ≤ t ∧ (0 < t ↔ 1 ≤ j ∧ j ≤ 2 * n) ∧ (t = 0 ↔ j = 0 ∨ 2 * n < j)
+Rising.permanent_failure (m n : ℕ) (hm : 4 ≤ m) (hn : Rising.firstBad m ≤ n) :
+  (Paper.rising m (n - 1) * Paper.rising m (n + 1) - Paper.rising m n ^ 2).coeff 2 < 0
+Rising.tails (m s : ℕ) :
+  (∀ (r j : ℕ), s ≤ r → 0 ≤ (Paper.rising m r * Paper.rising m (r + 2) - Paper.rising m (r + 1) ^ 2).coeff j) ↔
+    m = 2 ∨ m = 3
+'Rising.zero_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rising.first_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rising.explicit_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rising.strict_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rising.permanent_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rising.tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose RisingClass
+replaying RisingClass
+PASS: 20 modules rebuilt and replayed. 21 targets checked.
+$ leanexport RisingClass -- SunCubic.sun_cubic SunCubic.sun_cubic_strict SunCubic.sun_cubic_zero sun_cubic_explicit Paper.main Sharpness.above_cubic Paper.greatest SunSquare.sun_square SunSquare.sun_square_strict SunSquare.sun_square_zero Paper.first_coeff Paper.complete Paper.classification Paper.strict_support Paper.failure Rising.zero_power Rising.first_power Rising.explicit_rows Rising.strict_support Rising.permanent_failure Rising.tails
+Exported rising_all.ndjson 317518170 bytes.

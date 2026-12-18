@@ -1,0 +1,11 @@
+PASS: direct convolution, m=2,3; n=1..200; 80400 positive coefficients.
+PASS: 4788 checks of q^2 at powers 4..24, rows 23..250.
+q^2 at m=4 n=22,23: 1119504 -2999950
+q^2 at m=5 n=7: -499140
+Row 6 degree 7 coefficient 6146208
+edge 34116192 2947671683/1296
+(2, 5) 24244416 4686760085/1296
+(3, 4) -52214400 41381725/162
+PASS: SymPy unscaled identity 1 terms 245
+PASS: SymPy unscaled identity 2 terms 93
+PASS: full symbolic check of the centered value and all 26 shifts.

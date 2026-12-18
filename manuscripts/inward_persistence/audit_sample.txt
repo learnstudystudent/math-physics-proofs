@@ -1,0 +1,11 @@
+PASS  Audited through 11 double negatives 3
+PASS  Audited through 45 double negatives 7
+PASS  Audited through 100 double negatives 18
+PASS  Audited through 250 double negatives 38
+PASS  Audited through 500 double negatives 84
+PASS  Audited through 1000 double negatives 162
+PASS  Audited through 1500 double negatives 252
+PASS  Audited through 2000 double negatives 339
+Passing rows by method {'direct': 584, 'upper bound': 1416}
+First indices of pairs by lag {1: [232, 368, 385, 853, 904, 955, 1338, 1406, 1423, 1440, 1457, 1789, 1908], 2: [], 6: []}
+PASS  All 2000 threshold and last-failure entries checked independently.

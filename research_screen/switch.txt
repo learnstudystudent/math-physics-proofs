@@ -1,0 +1,14 @@
+edges ((0, 2), (0, 7), (0, 8), (1, 4), (1, 8), (1, 11), (2, 7), (2, 11), (3, 9), (3, 10), (3, 11), (4, 5), (4, 10), (5, 6), (5, 9), (6, 7), (6, 8), (9, 10))
+total trees 6555 counts in edge order [3636, 3521, 4094, 4241, 4241, 4025, 3665, 4526, 3665, 3636, 4526, 3896, 4094, 4560, 4181, 4181, 3896, 3521]
+A = (5, 6) B = (2, 11) C = (3, 11) normalized labels (0, 0, 0, 3, 0, 0, 0) (4, 0, 3, 0, 4, 0, 3) (0, 0, 4, 0, 3, 0, 4)
+PASS: 18 twist polynomials by independent spin and edge counts.
+u 1 20 separator numerator 114730000000 over 10^12 extremal (2, 11)
+  (5, 6) root on grid 10^13 (1147066874950, 1147066874951)
+  (2, 11) root on grid 10^13 (1147433758081, 1147433758082)
+u 2 5 separator numerator 15300000000 over 10^12 extremal (5, 6)
+  (5, 6) root on grid 10^13 (153365416589, 153365416590)
+  (2, 11) root on grid 10^13 (152182616927, 152182616928)
+u 93 100 separator numerator 1783972000 over 10^12 extremal (2, 11)
+  (5, 6) root on grid 10^13 (17839658466, 17839658467)
+  (2, 11) root on grid 10^13 (17839788938, 17839788939)
+PASS: no universal single-edge maximum. Relative order switches at least twice.

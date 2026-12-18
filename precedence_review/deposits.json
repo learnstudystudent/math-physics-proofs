@@ -1,0 +1,357 @@
+{
+  "22288613": {
+    "title": "Polynomial Diagonals in a Pascal-Type Triangular Array",
+    "url": "https://doi.org/10.5281/zenodo.22288613",
+    "created": "2026-09-03T23:33:03.111685+00:00",
+    "modified": "2026-09-03T23:33:03.423257+00:00",
+    "date": "2026-09-04",
+    "matched_files": []
+  },
+  "22542574": {
+    "title": "Peaks and Gaussian Limits for Powered Binomial-Sum Ratios",
+    "url": "https://doi.org/10.5281/zenodo.22542574",
+    "created": "2026-09-06T15:03:54.900191+00:00",
+    "modified": "2026-09-06T15:03:55.110761+00:00",
+    "date": "2026-09-06",
+    "matched_files": [
+      {
+        "name": "powered-binomial-sum-peaks-v1.pdf",
+        "size": 111994,
+        "sha256": "09c08b47db80a0a17f600ef77d5e44630d0b4673d7c74f6bb186c1d197397661",
+        "md5_record": "md5:a22654180e5f4af94613ad0869809ec9",
+        "file_url": "https://zenodo.org/api/records/22542574/files/powered-binomial-sum-peaks-v1.pdf/content"
+      }
+    ]
+  },
+  "24437746": {
+    "title": "Sun's binomial-power q-log-convexity conjecture: m=2,3 proofs and m>=4 counterexamples",
+    "url": "https://doi.org/10.5281/zenodo.24437746",
+    "created": "2026-11-22T09:14:02.075767+00:00",
+    "modified": "2026-11-22T09:14:02.337044+00:00",
+    "date": "2026-11-22",
+    "matched_files": [
+      {
+        "name": "janahesse580-star/sun-binomial-q-log-convexity-untagged-b6eeee6f03a694861f4f.zip",
+        "size": 331237,
+        "sha256": "dc34d5d40fb8f090fd5193209a8e7771a66042bd70f8d66957aa4b5d99e3c0c1",
+        "md5_record": "md5:59758115f9637b2c34b6250399f662fa",
+        "file_url": "https://zenodo.org/api/records/24437746/files/janahesse580-star/sun-binomial-q-log-convexity-untagged-b6eeee6f03a694861f4f.zip/content"
+      }
+    ]
+  },
+  "24438493": {
+    "title": "Sun's binomial-power q-log-convexity conjecture: m=2,3 proofs and m>=4 counterexamples",
+    "url": "https://doi.org/10.5281/zenodo.24438493",
+    "created": "2026-11-22T10:00:15.303809+00:00",
+    "modified": "2026-11-22T10:00:15.530206+00:00",
+    "date": "2026-11-22",
+    "matched_files": [
+      {
+        "name": "janahesse580-star/sun-binomial-q-log-convexity-v1.0.2.zip",
+        "size": 321867,
+        "sha256": "7e88b9014fe5d02fed527ba3c74da6c656abb19c9dd829c7818bfa0d245ccb57",
+        "md5_record": "md5:61bcb0d592ee768f64beeacfe21cf993",
+        "file_url": "https://zenodo.org/api/records/24438493/files/janahesse580-star/sun-binomial-q-log-convexity-v1.0.2.zip/content"
+      }
+    ]
+  },
+  "24647198": {
+    "title": "The polynomials sum_k C(n+k,k)^m q^k are not q-log-convex for m >= 4: disproof of Sun's Conjecture 1.1(i) (code, Lean 4 formal proof and paper)",
+    "url": "https://doi.org/10.5281/zenodo.24647198",
+    "created": "2026-11-29T08:38:25.842285+00:00",
+    "modified": "2026-11-29T08:38:26.040243+00:00",
+    "date": "2026-11-29",
+    "matched_files": [
+      {
+        "name": "sntntHb/sun2026-conj1-1-disproof-v1.0.1.zip",
+        "size": 260486,
+        "sha256": "3f987d22aac99f5463a8c133a57008d926ebca0b10fa46494a61ae3c261c3947",
+        "md5_record": "md5:401a9d3b33c2de43755d25b3dd243597",
+        "file_url": "https://zenodo.org/api/records/24647198/files/sntntHb/sun2026-conj1-1-disproof-v1.0.1.zip/content"
+      }
+    ]
+  },
+  "24651115": {
+    "title": "Critical Phase Transitions, Jacobi Theta Parity, and Hankel Total Positivity Hierarchies for Hadamard Powers of Combinatorial Polynomials (Paper, Python Verification, and Lean 4 Formalization)",
+    "url": "https://doi.org/10.5281/zenodo.24651115",
+    "created": "2026-11-29T12:02:33.214108+00:00",
+    "modified": "2026-11-29T12:02:33.997472+00:00",
+    "date": "2026-11-29",
+    "matched_files": [
+      {
+        "name": "sntntHb/hadamard-qlogconvex-v1.0.1.zip",
+        "size": 81661,
+        "sha256": "7850ec04d38dd4af35590116a2aa33d7ca647774c3d6f98b47dc9baa70f29fc6",
+        "md5_record": "md5:d98d159e5e15d172d00ec75df2554107",
+        "file_url": "https://zenodo.org/api/records/24651115/files/sntntHb/hadamard-qlogconvex-v1.0.1.zip/content"
+      }
+    ]
+  },
+  "24801403": {
+    "title": "First Lee–Yang zeros of three-sheeted covers of K₃,₄ with five coupling parameters",
+    "url": "https://doi.org/10.5281/zenodo.24801403",
+    "created": "2026-12-03T22:14:00.520768+00:00",
+    "modified": "2026-12-03T22:14:01.089608+00:00",
+    "date": "2026-12-03",
+    "matched_files": [
+      {
+        "name": "FirstLeeYangZerosThreeSheetedCoversK34.pdf",
+        "size": 131235,
+        "sha256": "500eb85716d5898b71a4e731a6bf67c2207e3f27468dfd7d1aa2e7600a5d5807",
+        "md5_record": "md5:7eb66ec622aa07c6dd88269469270de2",
+        "file_url": "https://zenodo.org/api/records/24801403/files/FirstLeeYangZerosThreeSheetedCoversK34.pdf/content"
+      }
+    ]
+  },
+  "24807847": {
+    "title": "Coefficientwise log-convexity of truncated rising-binomial squares and cubes",
+    "url": "https://doi.org/10.5281/zenodo.24807847",
+    "created": "2026-12-04T01:52:21.505473+00:00",
+    "modified": "2026-12-04T01:52:21.812972+00:00",
+    "date": "2026-12-04",
+    "matched_files": [
+      {
+        "name": "Coefficientwise log-convexity of truncated rising-binomial squares and cubes.pdf",
+        "size": 104290,
+        "sha256": "1617c7dc605b5bdb3c11d8225fc9de86b36fb1132cf8a338812b16bcb57bfed7",
+        "md5_record": "md5:fdfdbf727f8ecb0bbc06f0ea88b405e0",
+        "file_url": "https://zenodo.org/api/records/24807847/files/Coefficientwise%20log-convexity%20of%20truncated%20rising-binomial%20squares%20and%20cubes.pdf/content"
+      }
+    ]
+  },
+  "24810657": {
+    "title": "The principal Lee--Yang zeros of the Ising model need not decrease with the coupling",
+    "url": "https://doi.org/10.5281/zenodo.24810657",
+    "created": "2026-12-04T03:12:20.217387+00:00",
+    "modified": "2026-12-04T03:12:20.590117+00:00",
+    "date": "2026-12-04",
+    "matched_files": [
+      {
+        "name": "leeyang.pdf",
+        "size": 415381,
+        "sha256": "7094e01a46d66d7d771904f0c2ba778505e8481371301d9029913ecd4ea3e924",
+        "md5_record": "md5:31d908094aa2c50dc7ae748c43b2e2af",
+        "file_url": "https://zenodo.org/api/records/24810657/files/leeyang.pdf/content"
+      }
+    ]
+  },
+  "25029829": {
+    "title": "Strict Turán coefficient positivity for the Apéry zeta(2) polynomials in Sun's Conjecture 4.7",
+    "url": "https://doi.org/10.5281/zenodo.25029829",
+    "created": "2026-12-10T23:13:55.421596+00:00",
+    "modified": "2026-12-10T23:13:55.761486+00:00",
+    "date": "2026-12-10",
+    "matched_files": [
+      {
+        "name": "Strict Turán coefficient positivity for the Apéry zeta(2) polynomials in Sun’s Conjecture 4.7.pdf",
+        "size": 379808,
+        "sha256": "c4381864381ff47e9bdee177e3fecb32285809df1260a7373f012de6c55fc4a8",
+        "md5_record": "md5:c138070d54bec513a6bcff0fabe025f2",
+        "file_url": "https://zenodo.org/api/records/25029829/files/Strict%20Tur%C3%A1n%20coefficient%20positivity%20for%20the%20Ap%C3%A9ry%20zeta(2)%20polynomials%20in%20Sun%E2%80%99s%20Conjecture%204.7.pdf/content"
+      }
+    ]
+  },
+  "25033427": {
+    "title": "The q-log-convexity of Sun's beta polynomials",
+    "url": "https://doi.org/10.5281/zenodo.25033427",
+    "created": "2026-12-10T04:52:05.726539+00:00",
+    "modified": "2026-12-10T09:53:09.720932+00:00",
+    "date": "2026-12-09",
+    "matched_files": [
+      {
+        "name": "Sun_Beta_Polynomials_q_Log_Convexity.pdf",
+        "size": 96821,
+        "sha256": "d80bdcaa0ca9cc4555248fb49d1735d9b582cd35b7d8063a0b04a3b8e4022eb4",
+        "md5_record": "md5:3e92178dc00e32beb418e2b58e40d9c4",
+        "file_url": "https://zenodo.org/api/records/25033427/files/Sun_Beta_Polynomials_q_Log_Convexity.pdf/content"
+      }
+    ]
+  },
+  "25033455": {
+    "title": "Strict log-convexity of truncated rising-binomial power sums",
+    "url": "https://doi.org/10.5281/zenodo.25033455",
+    "created": "2026-12-10T05:06:16.671568+00:00",
+    "modified": "2026-12-10T05:06:17.017029+00:00",
+    "date": "2026-12-10",
+    "matched_files": [
+      {
+        "name": "Strict log-convexity of truncated rising-binomial power sums.pdf",
+        "size": 198200,
+        "sha256": "b5240c1aec99ad8c20ba1d280002e572465031a86b0d4e7f1d002be6a5ccf618",
+        "md5_record": "md5:00fba9d7d702c29ca23e1e24ef9edcf3",
+        "file_url": "https://zenodo.org/api/records/25033455/files/Strict%20log-convexity%20of%20truncated%20rising-binomial%20power%20sums.pdf/content"
+      }
+    ]
+  },
+  "25065618": {
+    "title": "Vanishing positive pinned-phase margins on three-sheeted Ising covers",
+    "url": "https://doi.org/10.5281/zenodo.25065618",
+    "created": "2026-12-10T18:13:41.809996+00:00",
+    "modified": "2026-12-10T18:13:42.137586+00:00",
+    "date": "2026-12-10",
+    "matched_files": [
+      {
+        "name": "Vanishing positive pinned-phase margins on three-sheeted Ising covers.pdf",
+        "size": 81458,
+        "sha256": "437286deb0c4a33446e6d6b69507d4fa7e579967d5ecb768c3c98f72a5bf0f5c",
+        "md5_record": "md5:dc297befb270b25d70da39d2c608abd8",
+        "file_url": "https://zenodo.org/api/records/25065618/files/Vanishing%20positive%20pinned-phase%20margins%20on%20three-sheeted%20Ising%20covers.pdf/content"
+      }
+    ]
+  },
+  "25156159": {
+    "title": "Sharp susceptibility bounds for Lee–Yang zeros",
+    "url": "https://doi.org/10.5281/zenodo.25156159",
+    "created": "2026-12-13T13:48:26.050284+00:00",
+    "modified": "2026-12-13T13:48:26.454902+00:00",
+    "date": "2026-12-13",
+    "matched_files": [
+      {
+        "name": "susceptibility-and-lee-yang-zeros.pdf",
+        "size": 647828,
+        "sha256": "97b633cbb5890514c9cefb649c74a431243e1321a42138ea5a090834eea6da76",
+        "md5_record": "md5:0fa04e0b0037e03ee881e2e78ee40a64",
+        "file_url": "https://zenodo.org/api/records/25156159/files/susceptibility-and-lee-yang-zeros.pdf/content"
+      }
+    ]
+  },
+  "25167431": {
+    "title": "Exact Lee–Yang Zero Counts in Double Covers",
+    "url": "https://doi.org/10.5281/zenodo.25167431",
+    "created": "2026-12-13T21:51:33.256077+00:00",
+    "modified": "2026-12-13T21:51:33.924889+00:00",
+    "date": "2026-12-13",
+    "matched_files": [
+      {
+        "name": "Exact Lee-Yang Zero Counts in Double Covers.tex",
+        "size": 12391,
+        "sha256": "a1f5862e49d44ab8570e3c89ac6ca252fb499dd4ee8e99a98aa35f611a47e3e8",
+        "md5_record": "md5:65637dd39ea49adbf9906d6e4cb1679a",
+        "file_url": "https://zenodo.org/api/records/25167431/files/Exact%20Lee-Yang%20Zero%20Counts%20in%20Double%20Covers.tex/content"
+      },
+      {
+        "name": "Exact Lee-Yang Zero Counts in Double Covers.pdf",
+        "size": 75262,
+        "sha256": "b86b80a69015338964b1919610c0d49f14430901be505475797bfb5279e155a9",
+        "md5_record": "md5:b61cf5088f871d4c0e3be61b287457d7",
+        "file_url": "https://zenodo.org/api/records/25167431/files/Exact%20Lee-Yang%20Zero%20Counts%20in%20Double%20Covers.pdf/content"
+      }
+    ]
+  },
+  "25181048": {
+    "title": "Temperature reversals of early Lee–Yang zero counts in graph covers",
+    "url": "https://doi.org/10.5281/zenodo.25181048",
+    "created": "2026-12-14T09:06:58.003389+00:00",
+    "modified": "2026-12-14T09:06:58.298253+00:00",
+    "date": "2026-12-14",
+    "matched_files": [
+      {
+        "name": "Temperature reversals of early Lee–Yang zero counts in graph covers.pdf",
+        "size": 430588,
+        "sha256": "35490dceb69b40ee43bfa2c263aceee29614c43b81f0e327dc91e87cf18ba24f",
+        "md5_record": "md5:8bc889cbfb75c3705d315dffddfb280e",
+        "file_url": "https://zenodo.org/api/records/25181048/files/Temperature%20reversals%20of%20early%20Lee%E2%80%93Yang%20zero%20counts%20in%20graph%20covers.pdf/content"
+      }
+    ]
+  },
+  "25267007": {
+    "title": "The Universal Lee-Yang 2pi/3 Sector-Escape Theorem, Exact Product-Healing and Spectator Laws, and Certified Top-Tail Log-Concavity Failures for 3-AP-Free Independence Polynomials (N <= 124)",
+    "url": "https://doi.org/10.5281/zenodo.25267007",
+    "created": "2026-12-16T03:51:41.624734+00:00",
+    "modified": "2026-12-16T03:51:41.795583+00:00",
+    "date": "2026-12-16",
+    "matched_files": []
+  },
+  "25269660": {
+    "title": "Programmable motion of Lee–Yang zeros beyond the first",
+    "url": "https://doi.org/10.5281/zenodo.25269660",
+    "created": "2026-12-16T05:18:23.402885+00:00",
+    "modified": "2026-12-16T05:22:54.933455+00:00",
+    "date": "2026-12-16",
+    "matched_files": [
+      {
+        "name": "programmable-lee-yang-zeros.pdf",
+        "size": 487672,
+        "sha256": "a8638b93c16122fd341768ab6a92d0f38874830a68737e836db19e3558e63739",
+        "md5_record": "md5:e2969330fec31aa5ba37416a297f2f05",
+        "file_url": "https://zenodo.org/api/records/25269660/files/programmable-lee-yang-zeros.pdf/content"
+      }
+    ]
+  },
+  "25269854": {
+    "title": "One site versus two in the inverse Lee–Yang problem",
+    "url": "https://doi.org/10.5281/zenodo.25269854",
+    "created": "2026-12-16T05:19:35.976507+00:00",
+    "modified": "2026-12-16T05:23:05.330416+00:00",
+    "date": "2026-12-16",
+    "matched_files": [
+      {
+        "name": "one-site-versus-two.pdf",
+        "size": 525844,
+        "sha256": "a6490632346c4205c03d98d4224eff9644ae01c26ea2d22e8ed7cddd005937bf",
+        "md5_record": "md5:1f2548e6c87f427eccb1590f9b6474ad",
+        "file_url": "https://zenodo.org/api/records/25269854/files/one-site-versus-two.pdf/content"
+      }
+    ]
+  },
+  "25270017": {
+    "title": "Ising cumulants and the first Lee–Yang zero on random lifts",
+    "url": "https://doi.org/10.5281/zenodo.25270017",
+    "created": "2026-12-16T05:23:57.840247+00:00",
+    "modified": "2026-12-16T05:23:58.075422+00:00",
+    "date": "2026-12-16",
+    "matched_files": [
+      {
+        "name": "ising-cumulants-on-random-lifts.pdf",
+        "size": 509644,
+        "sha256": "dc75d73ac2469d542fb0b0225a6ddefe0ba752f47f57b73a07eab12f6f68eeb6",
+        "md5_record": "md5:9a8afa43ebb39d04a341dd0109a858ac",
+        "file_url": "https://zenodo.org/api/records/25270017/files/ising-cumulants-on-random-lifts.pdf/content"
+      }
+    ]
+  },
+  "25270058": {
+    "title": "Lee–Yang zeros on random lifts: a common random shift from criticality to the Airy edge",
+    "url": "https://doi.org/10.5281/zenodo.25270058",
+    "created": "2026-12-16T05:24:53.312185+00:00",
+    "modified": "2026-12-16T05:24:53.640824+00:00",
+    "date": "2026-12-16",
+    "matched_files": [
+      {
+        "name": "a-common-random-shift.pdf",
+        "size": 634429,
+        "sha256": "79f4c9a0feb7d36bf7f8b5b708e871092c395b5d429ee29af867b598a6268181",
+        "md5_record": "md5:6ec929add6edec28f34f34f7814d8a3f",
+        "file_url": "https://zenodo.org/api/records/25270058/files/a-common-random-shift.pdf/content"
+      }
+    ]
+  },
+  "fig_35214406": {
+    "title": "First Lee–Yang zeros in finite covers of wheel graphs",
+    "url": "https://doi.org/10.6084/m9.figshare.35214406.v2",
+    "date": "2026-12-04T17:02:48Z",
+    "matched_files": [
+      {
+        "name": "LY-WHEEL-v1-disclosure-corrected.pdf",
+        "size": 60592,
+        "sha256": "67d0550c2612d7e6d8c7b9286f135a38cd21238636b42c42828854cc24757f4c",
+        "md5_record": "md5:dbd083a2ab05eb398bc52d062b6e28c1",
+        "file_url": "https://ndownloader.figshare.com/files/72236035"
+      }
+    ]
+  },
+  "fig_35214409": {
+    "title": "Coupling regions for first Lee–Yang zeros in three-sheeted covers of K₃,₄",
+    "url": "https://doi.org/10.6084/m9.figshare.35214409.v2",
+    "date": "2026-12-04T17:02:52Z",
+    "matched_files": [
+      {
+        "name": "LY-K34-v1-disclosure-corrected.pdf",
+        "size": 60955,
+        "sha256": "556708d973cdbe4b3126e4ed908edc9de80c18cc765e8ca13e01bbf938770426",
+        "md5_record": "md5:83f73c6db1e9e4d0535e1caf0b450812",
+        "file_url": "https://ndownloader.figshare.com/files/72236041"
+      }
+    ]
+  }
+}

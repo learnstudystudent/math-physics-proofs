@@ -1,0 +1,144 @@
+$ python -B verify_all.py
+$ python -B finite.py
+c  first_passing_b  last_checked_b
+1 25 4095
+2 108 4094
+3 250 4093
+4 452 4092
+5 711 4091
+6 1029 4090
+7 1405 4089
+8 1841 4088
+9 2336 4087
+10 2888 4086
+11 3499 4085
+PASS. Range: 1 <= c < sqrt(n), 2 <= n <= 4096
+Rows: 172704 [top negative, witness negative, all positive, other negative]: [930, 141226, 30457, 91]
+
+$ python -B infinite.py
+P7 after rescaling: Bernstein lower bound 6670877/625000
+negative witness error ceiling = 1472 / 10^10, polynomial floor = 4691255 / 10^10
+critical derivative error ceiling = 30 / 10^10, polynomial floor = 327903461 / 10^10
+eventual positivity error ceiling = 29 / 10^10, polynomial floor = 3245597 / 10^10
+inner interval error ceiling = 490 / 10^10, polynomial floor = 2661593 / 10^10
+outer interval error ceiling = 676403400 / 10^10, polynomial floor = 1250280568 / 10^10
+PASS. All polynomial signs and error bounds verified.
+
+$ python -B sharp.py
+PASS. Minimum, constants, path inclusion and all small shifts.
+PASS. Complex-disc bounds and relative errors.
+minus w derivative >= 231999999 / 10^8
+s curvature >= 467876005 / 10^8
+w derivative >= -293176586 / 10^8
+before critical interval >= 535911 / 10^8
+upper value >= 452941 / 10^8
+signed slope -1 >= -389207 / 10^8
+signed slope 1 >= -3927893 / 10^8
+negative witness 23/25 >= 432607 / 10^8
+negative witness 71/50 >= 529827 / 10^8
+PASS. Uniform two-candidate bracket.
+
+$ python -B threshold.py --self-test
+PASS. Adjacent whole rows and exact fallbacks verified.
+
+$ python -B threshold.py 12 13 45 100 1000 10000 100000
+c=12 T=4169 candidates=(4169, 4170) tests(r,sign,precision)=[(155, 1, 96), (156, 1, 96)]
+c=13 T=4898 candidates=(4897, 4898) tests(r,sign,precision)=[(169, -1, 96)]
+c=45 T=59181 candidates=(59180, 59181) tests(r,sign,precision)=[(592, -1, 96), (593, 1, 96)]
+c=100 T=292793 candidates=(292793, 292794) tests(r,sign,precision)=[(1320, 1, 108), (1321, 1, 108)]
+c=1000 T=29319240 candidates=(29319239, 29319240) tests(r,sign,precision)=[(13232, -1, 132)]
+c=10000 T=2932322645 candidates=(2932322645, 2932322646) tests(r,sign,precision)=[(132347, 1, 160), (132348, 1, 160)]
+c=100000 T=293236251010 candidates=(293236251009, 293236251010) tests(r,sign,precision)=[(1323503, -1, 188)]
+
+$ python -B lattice.py
+PASS. Symmetric rational kernel through degree 6 and log-weight difference through degree 3.
+PASS. Endpoint correction, exact moments, F,P,Q and F derivatives.
+PASS. Both shifts, Taylor signs, lattice centre and completed square.
+s*       [1.22204365466972547529629662824825, 1.22204365466972547529629662824826]
+H*       [2.95767343766167080742730552388779, 2.95767343766167080742730552388780]
+m*       [1.40671131325188232585508753062318, 1.40671131325188232585508753062319]
+alpha    [0.18466765858215685055879090237492, 0.18466765858215685055879090237493]
+beta     [0.05847408965128829903621951674067, 0.05847408965128829903621951674068]
+A        [29.32366939447802213247571219384343, 29.32366939447802213247571219384344]
+B        [-4.42934974615489347229678949447393, -4.42934974615489347229678949447392]
+P        [0.16451232688914412996480478376479, 0.16451232688914412996480478376480]
+Q        [4.55730219154064951316173543371496, 4.55730219154064951316173543371497]
+Ps       [7.35979664406715063500523986863349, 7.35979664406715063500523986863350]
+Pw       [-3.38143670856677100759199056279994, -3.38143670856677100759199056279993]
+K        [3.09357110929760739990227825166481, 3.09357110929760739990227825166482]
+J        [7.24284846476457403693280083515214, 7.24284846476457403693280083515215]
+D        [4.35615653913321201925091520397572, 4.35615653913321201925091520397573]
+lambda   [0.25977408451925610097538841716869, 0.25977408451925610097538841716870]
+rho      [13.23505874339171418732718314376856, 13.23505874339171418732718314376857]
+eta      [-3.11516612675716855724973509016032, -3.11516612675716855724973509016031]
+v        [-0.34940398497620948503334837473431, -0.34940398497620948503334837473430]
+v2       [2.97717448896282445524218951293870, 2.97717448896282445524218951293871]
+v-v2/4   [-1.09369760721691559884389575296898, -1.09369760721691559884389575296897]
+v+1      [0.65059601502379051496665162526569, 0.65059601502379051496665162526570]
+PASS. Rational enclosures and sign tests.
+
+$ python -B last_failure.py
+PASS. Symmetric rational kernel through degree 6 and log-weight difference through degree 3.
+PASS. Endpoint correction, exact moments, F,P,Q and F derivatives.
+PASS  Last failure constants, off-grid margin = 17/400
+      limiting two-negative frequency [0.16794447280588780, 0.16794447280588781]
+      limiting mean displacement [-0.09750185905644486, -0.09750185905644485]
+      c = 1 negative deficits = [10]
+      c = 2 negative deficits = [23]
+      c = 3 negative deficits = [36, 37]
+      c = 4 negative deficits = [50]
+      c = 5 negative deficits = [63]
+      c = 6 negative deficits = [76]
+      c = 7 negative deficits = [89, 90]
+      c = 8 negative deficits = [103]
+      c = 9 negative deficits = [116]
+      c = 10 negative deficits = [129]
+      c = 11 negative deficits = [142, 143]
+PASS  c through 100 : one = 82 two = 18
+PASS  Last-row check. Frequency limits are proved analytically.
+
+$ python -B lag_check.py
+PASS  kappa 73/1000 tau 101/100 sign -1 lower x 10^8 = 874837
+PASS  kappa 73/1000 tau 133/100 sign -1 lower x 10^8 = 680620
+PASS  kappa 83/500 tau 83/100 sign 1 lower x 10^8 = 872529
+PASS  kappa 83/500 tau 151/100 sign 1 lower x 10^8 = 607868
+PASS. Symmetric rational kernel through degree 6 and log-weight difference through degree 3.
+PASS. Endpoint correction, exact moments, F,P,Q and F derivatives.
+      lag 1 joint density [0.0060574415661343, 0.0060574415661344]
+      lag 2 joint density [0.0000000000000000, 0.0000000000000000]
+      lag 4 joint density [0.0944791414351512, 0.0944791414351513]
+      lag 6 joint density [0.0000000000000000, 0.0000000000000000]
+PASS  Phase exclusion and lag constants.
+
+$ python -B cross_check.py --extended
+PASS  Symbolic low, tail and top identities
+PASS  Continuous profile F and correction P
+PASS  Grid moments through degree 76 at 1521 nodes
+PASS  Bernstein far 6670877/625000 / 1
+PASS  Bernstein witness 4691255 / 10000000000
+PASS  Bernstein radial derivative 327903461 / 10000000000
+PASS  Bernstein eventual 3245597 / 10000000000
+PASS  Bernstein inner 2661593 / 10000000000
+PASS  Bernstein outer 1250280568 / 10000000000
+PASS  Bernstein -p_w 231999999 / 100000000
+PASS  Bernstein p_ss 467876005 / 100000000
+PASS  Bernstein p_w -293176586 / 100000000
+PASS  Bernstein left 535911 / 100000000
+PASS  Bernstein upper 452941 / 100000000
+PASS  Bernstein negative slope -389207 / 100000000
+PASS  Bernstein positive slope -3927893 / 100000000
+PASS  Bernstein lower left 529827 / 100000000
+PASS  Bernstein lower right 432607 / 100000000
+PASS  Raw convolutions of all supported degrees in 3486 small rows
+PASS  Raw transition-window coefficients 504
+PASS  Scaled exact coefficients for c = 12 T = 4169
+PASS  Scaled exact coefficients for c = 17 T = 8399
+PASS  Scaled exact coefficients for c = 45 T = 59181
+PASS  Scaled exact coefficients for c = 64 T = 119826
+PASS  Scaled exact coefficients for c = 100 T = 292793
+PASS  Scaled exact coefficients for c = 149 T = 650355
+PASS  Scaled exact coefficients for c = 150 T = 659118
+PASS  Scaled exact coefficients for c = 175 T = 897262
+PASS  All cross-checks completed.
+
+PASS  All nine replay stages completed.

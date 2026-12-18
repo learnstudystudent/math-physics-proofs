@@ -1,0 +1,4 @@
+PASS: all 7776 choices by connectivity, explicitly verified 7682 isomorphisms.
+PASS: base + 73 cover polynomials by independent edge-subset enumeration.
+Maximum frontier size 8 bits.
+PASS: 4556 strict sign tests via direct rational substitution and a 12-place root grid.

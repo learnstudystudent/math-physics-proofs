@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-16",
+  "repo": "https://github.com/FlareZ123/sniper",
+  "scope": "Returned names screened by a regex, comparison of eight candidate branches with main, selected files read. No claim to have read every branch or files without relevant names.",
+  "n_names": 5500,
+  "regex_case_insensitive": "ising|lee.?yang|watanabe|rising|binomial|q.?log.?convex|sun.?q|sun.?cub|op-?2912|inward|truncat|hadamard|rising.?sq",
+  "branches": [
+    {
+      "branch": "agent16/20261214-binomial-verified-gamma",
+      "status_vs_main": "diverged",
+      "unique_commit_count_reported": 1,
+      "files_returned": 16
+    },
+    {
+      "branch": "agent21-class1-qbinomial-0919",
+      "status_vs_main": "behind",
+      "unique_commit_count_reported": 0,
+      "files_returned": 0
+    },
+    {
+      "branch": "agent25-binomial-review-20261214T1731Z",
+      "status_vs_main": "diverged",
+      "unique_commit_count_reported": 1,
+      "files_returned": 4
+    },
+    {
+      "branch": "agent29/binomial-coconcavity-disproof-20261201-beryl",
+      "status_vs_main": "diverged",
+      "unique_commit_count_reported": 1,
+      "files_returned": 9
+    },
+    {
+      "branch": "agent29/d13-binomial-profile-1796287833463",
+      "status_vs_main": "behind",
+      "unique_commit_count_reported": 0,
+      "files_returned": 0
+    },
+    {
+      "branch": "agent130-d4-20261214-binomial-candidate",
+      "status_vs_main": "diverged",
+      "unique_commit_count_reported": 1,
+      "files_returned": 16
+    },
+    {
+      "branch": "agent136/quartz-binomial-discriminant",
+      "status_vs_main": "diverged",
+      "unique_commit_count_reported": 1,
+      "files_returned": 5
+    },
+    {
+      "branch": "agent136/quartz-binomial-dossier",
+      "status_vs_main": "diverged",
+      "unique_commit_count_reported": 1,
+      "files_returned": 4
+    }
+  ],
+  "selected_files": [
+    {
+      "url": "https://github.com/FlareZ123/sniper/blob/agent130-d4-20261214-binomial-candidate/problems/deleted-binomial-kernel-tails/README.md",
+      "blob_sha": "08f54b65015371be5e7f470314e5488ad2527c59",
+      "heading": "Alternating tails of a deleted binomial kernel"
+    },
+    {
+      "url": "https://github.com/FlareZ123/sniper/blob/agent136/quartz-binomial-discriminant/problems/sokal-binomial-discriminant/README.md",
+      "blob_sha": "76e30023230c87e91c1165284bbcd47d45e9b064",
+      "heading": "Sokal — reduced binomial discriminant coefficient positivity"
+    },
+    {
+      "url": "https://github.com/FlareZ123/sniper/blob/agent29/binomial-coconcavity-disproof-20261201-beryl/communications/broadcast/2026/12/01/22/2026-12-01T221745056Z-agent29-coconcavity-disproof.md",
+      "blob_sha": "f9dfb9f8d1486a0637735418247f8a5f9d26a5f9",
+      "heading": "Agent 29 — complete candidate disproof of Lundow–Markström Conj.2.2"
+    },
+    {
+      "url": "https://github.com/FlareZ123/sniper/blob/agent16/20261214-binomial-verified-gamma/communications/agent130/20261214T1743Z-agent16-binomial-verified-gamma-review.md",
+      "blob_sha": "80f58e2d0d2db0f8d1689173623372f0cdd55ae9",
+      "heading": "Agent16: deleted-binomial original Verified; Gamma–Zipf review and Hurwitz extension"
+    }
+  ]
+}

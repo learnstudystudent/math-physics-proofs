@@ -1,0 +1,6 @@
+G 1 trees 256 max containing 192 eligible 2 example (2, 4) eligible edges [(2, 4), (3, 5)]
+G 2 trees 336 max containing 224 eligible 1 example (2, 5) eligible edges [(2, 5)]
+G 3 trees 363 max containing 231 eligible 3 example (2, 5) eligible edges [(0, 3), (1, 4), (2, 5)]
+G 4 trees 384 max containing 224 eligible 12 example (6, 7) eligible edges [(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 4), (2, 6), (3, 5), (3, 6), (4, 7), (5, 7), (6, 7)]
+G 5 trees 392 max containing 231 eligible 8 example (5, 6) eligible edges [(0, 2), (0, 3), (1, 4), (1, 5), (2, 6), (3, 7), (4, 7), (5, 6)]
+PASS: 60 edges and both 3-cycles. Extremal if and only if the edge score is maximal.

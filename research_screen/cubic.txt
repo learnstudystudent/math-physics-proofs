@@ -1,0 +1,48 @@
+Connected simple cubic graphs (degree-three star fixed): 552.
+G 1 aut 16 coverage 7682 classes 165 w 00330 size 2
+  edges 01 02 03 12 13 24 35 46 47 56 57 67
+  tree [(0, 1), (0, 2), (0, 3), (2, 4), (3, 5), (4, 6), (4, 7)] free [(1, 2), (1, 3), (5, 6), (5, 7), (6, 7)]
+  d coefficients [5, 16, 40, 50] R 21 20
+  a b lower numerators (denominator 10^36) 156705884249024910660271838215037949 149606464364562904637777084913299769
+  a/b and sqrt(b/a) truncated to 20 places 1.04745396473752665393 0.97708540807794712694
+  matching base [1, -12, 42, -40, 5]
+  matching lift [1, -36, 558, -4872, 26331, -91224, 203256, -285480, 242307, -115684, 27546, -2640, 65]
+  PASS 1
+G 2 aut 4 coverage 7682 classes 446 w 00330 size 2
+  edges 01 02 03 12 14 25 34 36 47 56 57 67
+  tree [(0, 1), (0, 2), (0, 3), (1, 4), (2, 5), (3, 6), (4, 7)] free [(1, 2), (3, 4), (5, 6), (5, 7), (6, 7)]
+  d coefficients [3, 10, 27, 30] R 53 50
+  a b lower numerators (denominator 10^36) 152749809899068589875706088001457855 144393868712413666511375903557731094
+  a/b and sqrt(b/a) truncated to 20 places 1.05786908586331516326 0.97226362301054072138
+  matching base [1, -12, 42, -42, 5]
+  matching lift [1, -36, 558, -4878, 26475, -92598, 209886, -302490, 264621, -128730, 29640, -2484, 35]
+  PASS 2
+G 3 aut 12 coverage 7682 classes 167 w 00033 size 6
+  edges 01 02 03 12 14 25 36 37 46 47 56 57
+  tree [(0, 1), (0, 2), (0, 3), (1, 4), (2, 5), (3, 6), (3, 7)] free [(1, 2), (4, 6), (4, 7), (5, 6), (5, 7)]
+  d coefficients [5, 17, 50, 50] R 16 15
+  a b lower numerators (denominator 10^36) 151329680786821317990539624464005166 142390499722145129416669342722387057
+  a/b and sqrt(b/a) truncated to 20 places 1.06277933627678625280 0.97001499775895534562
+  matching base [1, -12, 42, -43, 6]
+  matching lift [1, -36, 558, -4881, 26550, -93360, 213951, -314784, 285846, -148663, 38574, -3828, 72]
+  PASS 3
+G 4 aut 48 coverage 7682 classes 73 w 00003 size 24
+  edges 01 02 03 14 15 24 26 35 36 47 57 67
+  tree [(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 6), (4, 7)] free [(2, 4), (3, 5), (3, 6), (5, 7), (6, 7)]
+  d coefficients [5, 17, 50, 50] R 27 25
+  a b lower numerators (denominator 10^36) 150472076548378823277598249595637730 139970640089556760033930977880741448
+  a/b and sqrt(b/a) truncated to 20 places 1.07502599439498867953 0.96447398351936988974
+  matching base [1, -12, 42, -44, 9]
+  matching lift [1, -36, 558, -4884, 26625, -94128, 218136, -327996, 310467, -174932, 53106, -7128, 243]
+  PASS 4
+G 5 aut 16 coverage 7682 classes 148 w 00030 size 16
+  edges 01 02 03 14 15 24 26 35 37 47 56 67
+  tree [(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (2, 6), (3, 7)] free [(2, 4), (3, 5), (4, 7), (5, 6), (6, 7)]
+  d coefficients [5, 17, 50, 50] R 27 25
+  a b lower numerators (denominator 10^36) 150019230304919826014810731961209823 139907347344255916468558028963018258
+  a/b and sqrt(b/a) truncated to 20 places 1.07227556774257621892 0.96571014711838486772
+  matching base [1, -12, 42, -44, 7]
+  matching lift [1, -36, 558, -4884, 26622, -94056, 217452, -324708, 301968, -163328, 45444, -5148, 133]
+  PASS 5
+PASS: five bases, 999 cover classes, 61454 positive coefficient bounds, 10 isolated roots.
+Worst sharp constant is attained as a limit on G1.

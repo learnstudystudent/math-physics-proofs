@@ -1,0 +1,16 @@
+edges ((0, 2), (0, 7), (0, 8), (1, 4), (1, 8), (1, 11), (2, 7), (2, 11), (3, 9), (3, 10), (3, 11), (4, 5), (4, 10), (5, 6), (5, 9), (6, 7), (6, 8), (9, 10))
+total trees 6555 counts in edge order [3636, 3521, 4094, 4241, 4241, 4025, 3665, 4526, 3665, 3636, 4526, 3896, 4094, 4560, 4181, 4181, 3896, 3521]
+A = (5, 6) B = (2, 11) C = (3, 11) normalized labels (0, 0, 0, 3, 0, 0, 0) (4, 0, 3, 0, 4, 0, 3) (0, 0, 4, 0, 3, 0, 4)
+PASS: checked 279554 connected assignments in 23945 classes [(2, 53), (4, 520), (6, 516), (12, 22856)]
+expected representatives [(0, 0, 3, 0, 4, 0, 3), (0, 0, 0, 3, 0, 0, 0), (0, 0, 3, 0, 4, 0, 3)]
+tested 2500 exceptional 0
+tested 5000 exceptional 0
+tested 7500 exceptional 0
+tested 10000 exceptional 0
+tested 12500 exceptional 0
+tested 15000 exceptional 0
+tested 17500 exceptional 0
+tested 20000 exceptional 0
+tested 22500 exceptional 0
+outcomes [('LLL', 23943), ('LWL', 1), ('WLW', 1)] peak 2048
+PASS: three rational separators prove a change of the global maximizing class twice.

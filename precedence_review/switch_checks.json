@@ -1,0 +1,27 @@
+{
+  "integer_Laurent_identities": 36,
+  "lengths_inclusive": [
+    8,
+    15
+  ],
+  "checks_with_floating_trigonometry": 108,
+  "max_abs_scaled_error": 1.3909984275528586e-12,
+  "q_3_1": 3.0055093692001944,
+  "m480": [
+    {
+      "k": 1,
+      "q_star_over_m": 1.1026542919876983,
+      "limit": 1.1026577908435842
+    },
+    {
+      "k": 2,
+      "q_star_over_m": 1.2328039493669414,
+      "limit": 1.2328088881229997
+    },
+    {
+      "k": 5,
+      "q_star_over_m": 1.3046726073719173,
+      "limit": 1.3046822928174027
+    }
+  ]
+}

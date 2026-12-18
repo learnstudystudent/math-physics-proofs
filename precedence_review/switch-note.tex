@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{162E45}
+\definecolor{green}{HTML}{006961}
+\usepackage[colorlinks,linkcolor=green,citecolor=green,urlcolor=green,pdfauthor={Anonymous},pdftitle={Two thresholds for the first Lee-Yang zero of a doubled cycle}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}\renewcommand{\headrulewidth}{.3pt}
+\fancyhead[L]{\sffamily\footnotesize\color{ink}First Lee--Yang zeros on doubled cycles}
+\fancyhead[R]{\sffamily\footnotesize\color{green}PUBLIC RESEARCH NOTE}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Anonymous \quad 16 December 2026 \quad Independent review pending}
+\fancyfoot[R]{\sffamily\bfseries\small\thepage}
+\setlength{\parskip}{3pt plus 1pt}\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\newtheorem{theorem}{Theorem}
+\newcommand{\I}{\mathrm i}
+\newcommand{\sign}{\operatorname{sgn}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\subhead}[1]{\par\medskip\noindent{\sffamily\color{green}\bfseries #1}\par\nobreak}
+\begin{document}
+\noindent{\sffamily\bfseries\color{green}\small STATISTICAL MECHANICS \quad / \quad GRAPH COVERS}\par
+\vspace{3pt}
+\noindent{\fontsize{22}{24}\selectfont\bfseries\color{ink} Two thresholds for the first Lee--Yang\\zero of a doubled cycle}\par
+\vspace{5pt}
+\noindent\textbf{\color{green}Abstract.}
+A two-edge rewiring of a doubled cycle changes the first field zero in opposite directions at weak and strong coupling. We give the unique crossing in closed form and obtain the scaling limit proposed in AFTD problem OP-2912. A second, computer-assisted argument classifies the maximizers over all connected three-sheeted covers of the doubled triangle. Their transition occurs strictly before the pairwise crossing.
+
+\subhead{1 \quad A pair of cycles}
+For a nonempty finite loopless multigraph $G$ put $q=e^{2J}>1$ and define
+\[
+ Z_G(t,q)=\sum_{\sigma\in\{-1,1\}^{V(G)}}
+     \exp\left(J\sum_{ij\in E(G)}\sigma_i\sigma_j+\I t\sum_i\sigma_i\right),
+ \quad \theta_G(q)=\min\{t>0:Z_G(t,q)=0\}.
+\]
+The Lee--Yang theorem \cite[Theorem 2.1]{wat} ensures existence of the first positive zero. Parallel edges contribute separately. The field variable is $t$, half the angle in the circle variable $e^{2\I t}$. On vertices modulo $N$, double each edge of the cycle to get $H$. In $H'$ replace one copy each of $\{0,1\}$ and $\{L,L+1\}$ by $\{0,L+1\}$ and $\{L,1\}$. All couplings remain equal.
+
+\begin{theorem}\label{pair}
+Let $N\ge8$, $2\le L\le\lfloor N/2\rfloor$, and $x=\pi/N$. Define $Q>0$ by
+\begin{equation}\label{Q}
+ Q^2=\frac{\cos x-\sin x/\sin(Lx)}{1-\cos x}.
+\end{equation}
+Then $Q>1$. For all $q>1$,
+\[
+ \sign\big(\theta_{H'}(q)-\theta_H(q)\big)=\sign(q-Q).
+\]
+The crossing is transverse. For $N=3m$, $L=3k$ and each fixed $k\ge1$,
+\begin{equation}\label{limit}
+ \lim_{m\to\infty}\frac{Q}{m}=\frac{\sqrt{18-6/k}}{\pi}.
+\end{equation}
+\end{theorem}
+The specialization $N=3m$, $L=3k$ is precisely the rewiring in AFTD OP-2912 \cite{op}. Its register gives comparisons at sample couplings and proposes the limit. Watanabe \cite[Example 13.5]{wat} studied a local obstruction at $m=3$, $q=2$. The next page establishes the theorem analytically, including the first-zero condition. The global calculation in Sections 3 and 4 is separate.
+\newpage
+\subhead{2 \quad Proof of Theorem \ref{pair}}
+A doubled bond with half the field at each endpoint has transfer matrix
+\[
+ M=\begin{pmatrix}q e^{\I t}&q^{-1}\\q^{-1}&q e^{-\I t}\end{pmatrix},
+ \qquad D=\sqrt{q^2-q^{-2}},\qquad \alpha=x/2.
+\]
+Thus $Z_H=\tr M^N$. The eigenvalues of $M/D$ have product one and sum $2q\cos t/D$. Until $q\cos t/D$ falls to one, both are positive. They then have the form $e^{\pm\I\phi}$, with $\phi$ increasing from zero. The trace first vanishes at $\phi=\alpha$, so
+\begin{equation}\label{t0}
+ t_0=\theta_H(q)=\arccos\big(\sqrt{1-q^{-4}}\,\cos\alpha\big).
+\end{equation}
+At $t=t_0$ write $U_j=\sin(j\alpha)/\sin\alpha$. By Cayley--Hamilton,
+\[
+ D^{-j}M^j=\begin{pmatrix}A_j&B_j\\B_j&\overline A_j\end{pmatrix},
+ \quad A_j=\cos(j\alpha)+\I(q\sin t_0/D)U_j,\qquad B_j=U_j/(qD).
+\]
+
+Give the four cut endpoints $0,1,L,L+1$ spins $a,b,c,d$, respectively. A change in weight requires $c=-a$, $d=-b$, since the difference of the switched and original spin sums on the two bonds is $(a-c)(d-b)$. In this case the field from the missing halves cancels, and the combined weights on the two cuts change from $q^{2ab}$ to $1$. Put $r=L-1$, $s=N-L-1$. The remaining paths have weights $(M^r)_{b,-a}$ and $(M^s)_{-b,a}$. Summing the four cases gives
+\begin{align*}
+ \frac{Z_{H'}(t_0,q)}{2(1-q^{-2})D^{N-2}}
+ &=\Re(A_r\overline A_s)-q^2 B_rB_s\\
+ &=\cos((r-s)\alpha)-\frac{U_rU_s}{q^2+1}\\
+ &=\sin(Lx)-\frac{\sin(Lx)-\sin x}{(1-\cos x)(q^2+1)}
+ =\sin(Lx)\frac{q^2-Q^2}{q^2+1}.
+\end{align*}
+Here $Z_H(t_0,q)=0$, $q^2\sin^2 t_0=q^{-2}+D^2\sin^2\alpha$, and $2\sin(r\alpha)\sin(s\alpha)=\sin(Lx)-\sin x$.
+
+For $q<Q$, the value is negative, giving a zero strictly before $t_0$. For $q\ge Q$ we must exclude earlier zeros. Since $\cos x>9/10$ and $\sin(Lx)\ge\sin(2x)$, the numerator in \eqref{Q} exceeds $9/10-5/9>1/3$. Hence $Q>1$ and $q^{-4}\le Q^{-4}<9(1-\cos x)^2<1-\cos x$. In \eqref{t0} this gives $\cos^2t_0>\cos x\,(1+\cos x)/2>\cos^2x$, so $t_0<x$. Pairing opposite spins gives positive multiples of $\cos(jt)$ with $0\le j\le N$, including $j=N$. Their sum decreases strictly on $(0,x)$, with negative derivative. This proves the sign claim. At $Q$ the displayed evaluation has positive total derivative in $q$. Dividing by $-\partial_t Z_{H'}(t_0,Q)>0$ gives the derivative of $\theta_{H'}-\theta_H$. Finally \eqref{limit} follows from $1-\cos x\sim x^2/2$ and $\sin x/\sin(3kx)\to1/(3k)$. \hfill$\square$
+
+\newpage
+\subhead{3 \quad Global maximization on the doubled triangle}
+Here the base has vertices $0,1,2$ and two individually distinguished edges between each pair. Each lifted edge matches the fibres by a permutation. We identify covers by isomorphisms inducing the identity on the base, including its edges. Write $H$ for the doubled nine-cycle and $T$ for a lift in which just one base edge carries a 3-cycle and all others have identity matchings. There are six such classes, one for each choice of edge. We use $T$ for any of them.
+
+\begin{theorem}[Computer-assisted]\label{gl}
+Among connected three-sheeted covers of this base, the maximizing classes for $\theta$ are precisely
+\[
+ \begin{cases}
+ H & 1<q<q_*,\\
+ H\ \text{and all six }T & q=q_*,\\
+ \text{all six }T & q>q_*,
+ \end{cases}
+ \qquad q_*^6-3q_*^4+1=0,\quad q_*>1.
+\]
+The root is unique on this interval. For the pair of Theorem \ref{pair} with $(N,L)=(9,3)$ the two transition points are separated as follows.
+\[
+ 1.6968751402421<q_*<1.6968751402422,\qquad
+ 3.0055093692001<Q<3.0055093692002 .
+\]
+\end{theorem}
+
+\noindent\textbf{Context.}
+The use of a reduced polynomial and sign-definite resultants to compare a single twist with all other lifts has a direct precedent in a public $K_{3,4}$ computation \cite{k34}. Here a competitor actually crosses the proposed extremizer, and the base has parallel edges.
+
+\noindent\textbf{Enumeration.}
+Fix one edge on $0\to1$ and one on $1\to2$ as a spanning tree. By relabeling along the tree, set their permutations to the identity. The other four can be arbitrary elements of $S_3$. The residual action is simultaneous conjugation. On three letters a nontransitive tuple has a common fixed point. Thus $6^4-1-3(2^4-1)=1250$ tuples are connected. Direct orbit enumeration gives $235$ classes. As a check, Burnside's count is $(1250+2(3^4-1))/6$ because no transposition commutes with a transitive tuple and each 3-cycle centralizes its cyclic group.
+
+\noindent\textbf{Field polynomials.}
+Set $s=q^2$ and $X=\cos^2 t$. For a spin configuration let $e$ count like-spin edges and $j$ count negative spins. All degrees are even, so $e$ is even. Pairing global opposites gives
+\[
+ Z_G(t,q)=2e^{-18J}\cos t\,P_G(s,X),\qquad
+ P_G(s,X)=\sum_{\sigma:\,j\le4}s^{e/2}\,
+                 \frac{\mathcal T_{9-2j}(\sqrt X)}{\sqrt X},
+\]
+where $\mathcal T_i$ denotes a Chebyshev polynomial of the first kind. The degrees in $s,X$ are at most $9,4$, respectively. By the Lee--Yang theorem \cite[Theorem 2.1]{wat} the four roots in $X$ are in $[0,1]$ with multiplicity. Indeed the circle coordinate $z=e^{2\I t}$ gives $X=(2+z+1/z)/4$. The smallest first angle corresponds to the largest $X$; the maximizing cover minimizes its largest root. These roots vary continuously for $s>1$, as also follows from \cite[Lemma 2.17]{wat}. Enumeration gives 25 distinct polynomials. Exactly two tuples give $P_H$ and twelve give $P_T$, forming the classes stated above.
+\newpage
+\subhead{4 \quad Certificate for Theorem \ref{gl}}
+The single-twist polynomial has a linear factor shared by some competitors. Removing it is essential. Direct spin summation gives
+\begin{align*}
+ P_T&=s^2(4s^2X-3s^2+3)C,\\
+ C&=64s^5X^3+96(s^3-s^5)X^2+(36s^5-84s^3+24s^2+24s)X\\
+ &\qquad -3s^5+3s^4+6s^3-6s^2-3s+3 .
+\end{align*}
+At the root $w=3(s^2-1)/(4s^2)$ of the linear factor,
+\[
+ C(s,w)=-3(s-1)^3(s+1)(s^2+s+3)/s<0 .
+\]
+The leading coefficient is positive, so the largest root of $P_T$ belongs to $C$. A tie with $G$ requires $\Res_X(C,P_G)=0$. For the 23 polynomials other than $P_T,P_H$, each resultant expanded in $s-1$ is nonzero with all nonzero coefficients of the same sign. For $H$ we obtain
+\[
+ \Res_X(C,P_H)=-1358954496\,s^{23}(s-1)^{12}(s+1)^4(s^2+s+3)
+                         (s^3-3s^2+1).
+\]
+The last factor decreases up to $s=2$ on $s>1$ and then increases, with just one root there. Testing two rational parameters completes the comparison by continuity. The table gives the two smallest largest roots, rounded for display. Each of the other 23 values is larger at both parameters.
+\begin{center}
+\begin{tabular}{@{}lccr@{}}\toprule
+ $q$ & $H$ & $T$ & Maximizer\\\midrule
+ $3/2$ & 0.778271730562 & 0.783086679530 & $H$\\
+ $2$ & 0.909230915993 & 0.904956676670 & $T$\\\bottomrule
+\end{tabular}
+\end{center}
+In particular $T$ beats all 23 remaining polynomials at every $q>1$. Thus the unique possible tie of $H$ and $T$ is necessary and the stated classification follows. \hfill$\square$
+
+\subhead{Verification and scope}
+\small
+Run \texttt{python -B check\_all\_couplings.py} with \texttt{check\_examples.py} alongside. Each cubic--quartic resultant has $s$-degree at most $4\cdot5+3\cdot9=47$. Interpolation at $s=1,\ldots,48$ suffices. For the two quartics of $H,H'$ the bound is $72$, and $73$ values verify that only the factor $f=3s^3-27s^2-3s+19$ vanishes for $s>1$. Since $f(1)<0$ and $f'$ changes sign just once there, the unique root is $Q^2$ by Theorem \ref{pair}. A sign change across an interval of width $10^{-14}$ and positive Taylor coefficients at its right endpoint certify each tabulated largest root. This note was developed with OpenAI Codex assistance and has not undergone peer review.
+\begin{thebibliography}{3}
+\setlength{\itemsep}{1pt}
+\bibitem{op} AFTD problem register. \href{https://rainwangphy.github.io/aftd-platform/problems/\#OP-2912}{OP-2912, Ising doubled-cycle switch crossover}. \href{https://github.com/rainwangphy/aftd-platform/blob/498cfdb26781895238ad56353e8a641e43a99a9e/web/data/kb.json.gz}{Data snapshot}, 15 December 2026.
+\bibitem{wat} Y. Watanabe. \href{https://arxiv.org/html/2612.02542v1}{A covering conjecture for the first Lee--Yang zero of the ferromagnetic Ising model}. arXiv:2612.02542v1, 2026.
+\bibitem{k34} Lee-Yang-Werner project. \href{https://github.com/aon253286-design/Lee-Yang-Werner/blob/04ab73b50f00d1635d4afdc9ed947d9dcf93e755/Research-Review.md\#L12-L28}{Three-sheeted covers of $K_{3,4}$, research review, Section 1}. Public repository, revision 04ab73b5, 2026.
+\end{thebibliography}
+\end{document}

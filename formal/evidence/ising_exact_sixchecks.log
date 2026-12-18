@@ -1,0 +1,26 @@
+Metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'}}
+SHA256 6720ed56c54d5e822897b62e7a4393fcb224fc75864fdb40da24e07ab604fbb8 bytes 59259854 lines 1133433
+Declarations {'inductive': 444, 'def': 3423, 'quot': 4, 'thm': 7634, 'axiom': 3, 'opaque': 2}
+Requested targets ['Ising.Example.decoupled', 'Ising.Example.sharp_pair', 'Ising.Example.triangle_gap', 'Ising.Example.triangle_poly', 'Ising.Three.equal_case', 'Ising.Three.exact_distances', 'Ising.Three.exact_minimum', 'Ising.Three.polynomial', 'Ising.Three.sharp_gap', 'Ising.Three.sharp_over_models', 'Ising.Three.sharp_path', 'Ising.align', 'Ising.centered_energy', 'Ising.central_mass', 'Ising.circle', 'Ising.closed_disk', 'Ising.closed_enclosure', 'Ising.closed_nonzero', 'Ising.connected_simple', 'Ising.derivative_bound', 'Ising.eliminate', 'Ising.enclosure', 'Ising.euler', 'Ising.fast_gap', 'Ising.fast_mass', 'Ising.improvement', 'Ising.inside_nonzero', 'Ising.mass_difference', 'Ising.optimal_center', 'Ising.outside_nonzero', 'Ising.pair_central', 'Ising.root_slope', 'Ising.separation', 'Ising.separation_ratio', 'Ising.simple', 'Ising.slope_upper', 'Ising.tree_total', 'Ising.uniform_gap', 'Ising.uniform_slope']
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+PASS: all target names and exactly three expected axioms.
+Running leanchecker
+Lean default kernel accepts the solution
+leanchecker exit 0
+Running leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Running con-ron
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 11506 declarations (--verified)
+con-ron exit 0
+Running con-leche
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 11506 declarations (--verified)
+con-leche exit 0
+Running nanoda_bin
+nanoda_bin exit 0
+Running lean4lean
+checked 11507 declarations
+lean4lean exit 0
+PASS: six checker runs on one export.
